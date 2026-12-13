@@ -7,26 +7,27 @@
 <link rel="icon" href="media/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.dataset.theme = localStorage.theme || "dark";</script>
 </head>
 <body>
 
 <header>
-  <button id="burger" aria-label="Menu">☰</button>
+  <button id="burger" class="icon" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
   <a class="logo" href="#/overview"><img src="media/icon.png" alt=""><span>NuclearReactors Deluxe</span><em>wiki</em></a>
   <nav class="top">
-    <a href="#/overview">Guide</a>
-    <a href="#/fuel">Fuel</a>
-    <a href="#/repairs">Repairs</a>
-    <a href="#/items">Items</a>
-    <a href="#/screenshots">Gallery</a>
-    <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest">Download</a>
+    <a href="#/overview"><i class="fa-solid fa-book-open"></i><span>Guide</span></a>
+    <a href="#/fuel"><i class="fa-solid fa-radiation"></i><span>Fuel</span></a>
+    <a href="#/repairs"><i class="fa-solid fa-wrench"></i><span>Repairs</span></a>
+    <a href="#/items"><i class="fa-solid fa-boxes-stacked"></i><span>Items</span></a>
+    <a href="#/screenshots"><i class="fa-solid fa-images"></i><span>Gallery</span></a>
+    <a class="dl-link" href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest"><i class="fa-solid fa-download"></i><span>Download</span></a>
   </nav>
   <div class="grow"></div>
-  <button id="searchBtn" class="search"><span>Search wiki &amp; items…</span><kbd>Ctrl K</kbd></button>
-  <button id="theme" class="icon" title="Toggle dark / light theme">☾</button>
-  <a class="icon" href="https://github.com/Yanoee/NuclearReactorsDeluxe" title="GitHub Repository"><svg viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <button id="searchBtn" class="search"><i class="fa-solid fa-magnifying-glass"></i><span>Search wiki &amp; items…</span><kbd>Ctrl K</kbd></button>
+  <button id="theme" class="icon theme-btn" title="Toggle dark / light theme"><i class="fa-solid fa-moon"></i></button>
+  <a class="icon gh-btn" href="https://github.com/Yanoee/NuclearReactorsDeluxe" title="GitHub Repository"><i class="fa-brands fa-github"></i></a>
 </header>
 
 <div class="layout">
@@ -35,45 +36,49 @@
     <article id="page"></article>
     <div class="pager" id="pager"></div>
     <footer class="wiki-footer">
-      <span>NuclearReactors Deluxe Wiki · Made with help from AI agents.</span>
-      <span><a href="https://github.com/Yanoee/NuclearReactorsDeluxe">GitHub</a> · <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/issues">Report Issue</a> · <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest">Releases</a></span>
+      <span><i class="fa-solid fa-atom"></i> NuclearReactors Deluxe Wiki · Made with help from AI agents.</span>
+      <span>
+        <a href="https://github.com/Yanoee/NuclearReactorsDeluxe"><i class="fa-brands fa-github"></i> GitHub</a> ·
+        <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/issues"><i class="fa-solid fa-bug"></i> Report Issue</a> ·
+        <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest"><i class="fa-solid fa-tag"></i> Releases</a>
+      </span>
     </footer>
   </main>
-  <aside class="toc"><b>On this page</b><nav id="toc"></nav></aside>
+  <aside class="toc"><b><i class="fa-solid fa-list-ul"></i> On this page</b><nav id="toc"></nav></aside>
 </div>
 
-<div id="palette"><div class="pal"><input id="q" placeholder="Search pages, fault codes, items…" autocomplete="off"><div id="results"></div></div></div>
+<div id="palette"><div class="pal"><div class="pal-input"><i class="fa-solid fa-magnifying-glass"></i><input id="q" placeholder="Search pages, fault codes, items…" autocomplete="off"></div><div id="results"></div></div></div>
 <div id="lightbox"><img alt=""></div>
 
 <!-- ==================== GETTING STARTED ==================== -->
-<template id="overview" data-title="Overview" data-group="Getting Started">
+<template id="overview" data-title="Overview" data-group="Getting Started" data-icon="fa-solid fa-radiation">
   <h1>NuclearReactors Deluxe</h1>
   <p class="lead">A pressurised-water reactor (PWR) overhaul for Barotrauma 1.15+. Replaces the vanilla reactor with a full two-loop thermal-hydraulic plant, radiation &amp; decontamination systems, ship-wide 1MC alarms, and fault diagnostics.</p>
-  <div class="callout warn"><b>Beta 1.0.0_b.</b> Active development — back up your saves and report any issues on <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/issues">GitHub Issues</a>.</div>
+  <div class="callout warn"><i class="fa-solid fa-triangle-exclamation callout-ico"></i><div><b>Beta 1.0.0_b.</b> Active development — back up your saves and report any issues on <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/issues">GitHub Issues</a>.</div></div>
   <img class="shot" src="media/00-plant.png" alt="NuclearReactors Deluxe plant overview">
   <h2 id="contents">Wiki Directory</h2>
   <div class="cards">
-    <a href="#/quickstart"><b>Quick Start</b><span>Cold start, diesel generator, loading fuel</span></a>
-    <a href="#/plant"><b>Plant Layout</b><span>Interactive PWR diagram &amp; pump power chain</span></a>
-    <a href="#/startup"><b>Start-up &amp; Shutdown</b><span>Manual start, AUTO regulator, normal stop</span></a>
-    <a href="#/controls"><b>Controls &amp; SKALA</b><span>Console, switchboard, SKALA commands, bridge</span></a>
-    <a href="#/fuel"><b>Fuel Types</b><span>LEU, HALEU, MOX family, HEU specs &amp; margin</span></a>
-    <a href="#/upgrades"><b>Upgrades</b><span>All 11 outpost reactor upgrades &amp; prices</span></a>
-    <a href="#/radiation"><b>Radiation &amp; Gear</b><span>Gamma shine, suits, instruments, medicines</span></a>
-    <a href="#/contamination"><b>Contamination &amp; Decon</b><span>Solo vs team decon, vent filters, hot fuel</span></a>
-    <a href="#/repairs"><b>Faults &amp; Repairs</b><span>TEST → ID lookup table &amp; fitting controls</span></a>
-    <a href="#/items"><b>Item Index</b><span>Searchable catalog of all 58 mod items</span></a>
+    <a href="#/quickstart"><span class="card-ico ico-bolt"><i class="fa-solid fa-bolt"></i></span><b>Quick Start</b><span>Cold start, diesel generator, loading fuel</span></a>
+    <a href="#/plant"><span class="card-ico ico-pulse"><i class="fa-solid fa-diagram-project"></i></span><b>Plant Layout</b><span>Interactive PWR diagram &amp; pump power chain</span></a>
+    <a href="#/startup"><span class="card-ico ico-pulse"><i class="fa-solid fa-power-off"></i></span><b>Start-up &amp; Shutdown</b><span>Manual start, AUTO regulator, normal stop</span></a>
+    <a href="#/controls"><span class="card-ico ico-tilt"><i class="fa-solid fa-sliders"></i></span><b>Controls &amp; SKALA</b><span>Console, switchboard, SKALA commands, bridge</span></a>
+    <a href="#/fuel"><span class="card-ico ico-spin"><i class="fa-solid fa-radiation"></i></span><b>Fuel Types</b><span>LEU, HALEU, MOX family, HEU specs &amp; margin</span></a>
+    <a href="#/upgrades"><span class="card-ico ico-lift"><i class="fa-solid fa-arrow-up-right-dots"></i></span><b>Upgrades</b><span>All 11 outpost reactor upgrades &amp; prices</span></a>
+    <a href="#/radiation"><span class="card-ico ico-pulse"><i class="fa-solid fa-shield-halved"></i></span><b>Radiation &amp; Gear</b><span>Gamma shine, suits, instruments, medicines</span></a>
+    <a href="#/contamination"><span class="card-ico ico-tilt"><i class="fa-solid fa-spray-can-sparkles"></i></span><b>Contamination &amp; Decon</b><span>Solo vs team decon, vent filters, hot fuel</span></a>
+    <a href="#/repairs"><span class="card-ico ico-wiggle"><i class="fa-solid fa-wrench"></i></span><b>Faults &amp; Repairs</b><span>TEST → ID lookup table &amp; fitting controls</span></a>
+    <a href="#/items"><span class="card-ico ico-lift"><i class="fa-solid fa-boxes-stacked"></i></span><b>Item Index</b><span>Searchable catalog of all 58 mod items</span></a>
   </div>
   <h2 id="numbers">At a Glance</h2>
   <div class="stats">
-    <div><b>58</b>Items &amp; Gear</div>
-    <div><b>11</b>Reactor Upgrades</div>
-    <div><b>13</b>Diagnosable Faults</div>
-    <div><b>5</b>In-Game Manuals</div>
+    <div><i class="fa-solid fa-boxes-stacked stat-ico"></i><b>58</b>Items &amp; Gear</div>
+    <div><i class="fa-solid fa-arrow-up-right-dots stat-ico"></i><b>11</b>Reactor Upgrades</div>
+    <div><i class="fa-solid fa-triangle-exclamation stat-ico"></i><b>13</b>Diagnosable Faults</div>
+    <div><i class="fa-solid fa-book-open stat-ico"></i><b>5</b>In-Game Manuals</div>
   </div>
 </template>
 
-<template id="install" data-title="Install & Compatibility" data-group="Getting Started">
+<template id="install" data-title="Install & Compatibility" data-group="Getting Started" data-icon="fa-solid fa-download">
   <h1>Install &amp; Compatibility</h1>
   <h2 id="install-steps">Installation</h2>
   <ol class="steps">
@@ -96,7 +101,7 @@
   </table></div>
 </template>
 
-<template id="quickstart" data-title="Quick Start" data-group="Getting Started">
+<template id="quickstart" data-title="Quick Start" data-group="Getting Started" data-icon="fa-solid fa-bolt">
   <h1>Quick Start</h1>
   <p class="lead">A new submarine starts <b>cold and dark</b>. Follow these three steps to get power online.</p>
   <h2 id="cold-wake">1. Wake the Dark Plant</h2>
@@ -120,7 +125,7 @@
 </template>
 
 <!-- ==================== THE PLANT ==================== -->
-<template id="plant" data-title="Plant Layout" data-group="The Plant">
+<template id="plant" data-title="Plant Layout" data-group="The Plant" data-icon="fa-solid fa-diagram-project">
   <h1>Plant Layout</h1>
   <p class="lead">Click any component in the diagram to inspect its role in the two-loop PWR.</p>
   <div class="plant">
@@ -158,7 +163,7 @@
   <div class="callout danger"><b>No cooling after shutdown</b> → steam generator boils dry → cladding failure (&gt; 800 °C) → meltdown (&gt; 1,200 °C). Keep pumps on SLOW after a trip.</div>
 </template>
 
-<template id="startup" data-title="Start-up & Shutdown" data-group="The Plant">
+<template id="startup" data-title="Start-up & Shutdown" data-group="The Plant" data-icon="fa-solid fa-power-off">
   <h1>Start-up &amp; Shutdown</h1>
   <h2 id="cold">1. Cold Start (Dark Plant)</h2>
   <p>A cold reactor starts with <code>PowerSource = NONE</code> and its internal battery isolated. Rods, central rod, reset, AUTO, and turbine start are locked until auxiliary power is supplied:</p>
@@ -189,7 +194,7 @@
   <div class="callout">Always leave at least one pump on <b>SLOW</b> after shutdown to remove decay heat.</div>
 </template>
 
-<template id="physics" data-title="Reactivity & Xenon" data-group="The Plant">
+<template id="physics" data-title="Reactivity & Xenon" data-group="The Plant" data-icon="fa-solid fa-atom">
   <h1>Reactivity &amp; Xenon</h1>
   <h2 id="states">Core States</h2>
   <div class="table-wrap"><table>
@@ -218,10 +223,18 @@
 </template>
 
 <!-- ==================== OPERATION ==================== -->
-<template id="controls" data-title="Controls & SKALA" data-group="Operation">
+<template id="controls" data-title="Controls & SKALA" data-group="Operation" data-icon="fa-solid fa-sliders">
   <h1>Controls &amp; SKALA</h1>
   <div class="tabs">
-    <div class="tabbar"><button class="on">Reactor</button><button>Switchboard</button><button>SKALA</button><button>Core Map</button><button>Alarms</button><button>Bridge</button><button>PDA</button></div>
+    <div class="tabbar">
+      <button class="on"><i class="fa-solid fa-gauge-high"></i> Reactor</button>
+      <button><i class="fa-solid fa-toggle-on"></i> Switchboard</button>
+      <button><i class="fa-solid fa-terminal"></i> SKALA</button>
+      <button><i class="fa-solid fa-table-cells"></i> Core Map</button>
+      <button><i class="fa-solid fa-bell"></i> Alarms</button>
+      <button><i class="fa-solid fa-compass"></i> Bridge</button>
+      <button><i class="fa-solid fa-mobile-screen-button"></i> PDA</button>
+    </div>
     <div class="tab on"><img class="shot" src="media/01-console.png" alt="Reactor tab"><p>Six analog dials, live plant diagram, RODS / FLOW / TURBINE levers, SCRAM, STOP REACTOR, and the core / blanket / heavy water fuel strip.</p></div>
     <div class="tab"><img class="shot" src="media/02-switchboard.png" alt="Switchboard tab"><p><b>Door A:</b> Central rod, AUTO &amp; setpoint, SCRAM RESET, overdrive, pumps A/B, Battle Short. · <b>Door B:</b> TG-1 START/TRIP, V.1/V.2/V.3 steam valves, accumulator, generator meters. · <b>Door C:</b> Emergency generator &amp; diesel slots, SHIP PWR breaker, fire suppression, vent flaps (Circle William), Sea Flood.</p></div>
     <div class="tab"><img class="shot" src="media/03-skala.png" alt="SKALA tab"><p>Plant computer with <b>always-true readings</b> (use to verify drifting panel sensors), F1–F6 pages, full command line, fault testing, and event log.</p></div>
@@ -247,7 +260,7 @@
   <p>Engineers (or anyone with Electrical 50+) have full console control. Unqualified crew get <code>LOOK ONLY</code>, but <b>anyone</b> may SCRAM, run the generator, fight fire, shut vents, or run TEST/ID/part fits.</p>
 </template>
 
-<template id="alarms" data-title="Trips & Alarms" data-group="Operation">
+<template id="alarms" data-title="Trips & Alarms" data-group="Operation" data-icon="fa-solid fa-bell">
   <h1>Trips &amp; Alarms</h1>
   <h2 id="tiles">Annunciator Reference</h2>
   <p>Hover or click any tile to inspect its meaning.</p>
@@ -274,18 +287,18 @@
 </template>
 
 <!-- ==================== FUEL & UPGRADES ==================== -->
-<template id="fuel" data-title="Fuel Types" data-group="Fuel & Upgrades">
+<template id="fuel" data-title="Fuel Types" data-group="Fuel & Upgrades" data-icon="fa-solid fa-fire-flame-simple">
   <h1>Fuel Types</h1>
   <div class="fuelrow" id="fuelrow"></div>
   <h2 id="specs">Fuel Comparison Table</h2>
   <div class="table-wrap"><table>
     <tr><th>Fuel</th><th>Power / Can</th><th>Rod Margin (+Hafnium)</th><th>Full-Draw Life</th><th>Licence</th><th>Character</th></tr>
-    <tr><td><b>LEU</b></td><td>1,500 kW</td><td>3 (4)</td><td>9 min</td><td>None</td><td>Cheap starter fuel; load 2–3 on Tier 1 subs. Stalls in xenon when old.</td></tr>
-    <tr><td><b>HALEU</b></td><td>2,600 kW</td><td>2 (3)</td><td>18 min</td><td>None</td><td>Tier 2+ default; 2 carry ~5,200 kW. Twice the life of LEU.</td></tr>
-    <tr><td><b>MOX</b></td><td>2,200 kW</td><td>3 (4)</td><td>30 min</td><td>Lv. 1</td><td>Crafted from spent fuel + plutonium. Gentle on xenon; alpha dust if damaged.</td></tr>
-    <tr><td><b>Th-MOX</b></td><td>2,400 kW</td><td>3 (4)</td><td>35 min</td><td>Lv. 1</td><td>Longest-lived MOX fuel; steady burn.</td></tr>
-    <tr><td><b>Fu-MOX</b></td><td>3,500 kW</td><td>2 (3)</td><td>25 min</td><td>Lv. 1</td><td>High output, low Beta — very fast/twitchy on the rods.</td></tr>
-    <tr><td><b>HEU</b></td><td>5,500 kW</td><td>1 (2)</td><td>40 min</td><td>Lv. 2</td><td>Naval fuel (bought only). One runs a big boat; never stalls in xenon.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_leu.png" alt=""><b>LEU</b></div></td><td>1,500 kW</td><td>3 (4)</td><td>9 min</td><td>None</td><td>Cheap starter fuel; load 2–3 on Tier 1 subs. Stalls in xenon when old.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_haleu.png" alt=""><b>HALEU</b></div></td><td>2,600 kW</td><td>2 (3)</td><td>18 min</td><td>None</td><td>Tier 2+ default; 2 carry ~5,200 kW. Twice the life of LEU.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_mox.png" alt=""><b>MOX</b></div></td><td>2,200 kW</td><td>3 (4)</td><td>30 min</td><td>Lv. 1</td><td>Crafted from spent fuel + plutonium. Gentle on xenon; alpha dust if damaged.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_thmox.png" alt=""><b>Th-MOX</b></div></td><td>2,400 kW</td><td>3 (4)</td><td>35 min</td><td>Lv. 1</td><td>Longest-lived MOX fuel; steady burn.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_fumox.png" alt=""><b>Fu-MOX</b></div></td><td>3,500 kW</td><td>2 (3)</td><td>25 min</td><td>Lv. 1</td><td>High output, low Beta — very fast/twitchy on the rods.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_heu.png" alt=""><b>HEU</b></div></td><td>5,500 kW</td><td>1 (2)</td><td>40 min</td><td>Lv. 2</td><td>Naval fuel (bought only). One runs a big boat; never stalls in xenon.</td></tr>
   </table></div>
   <h2 id="margin">Rod Margin &amp; Efficiency</h2>
   <p>Your sub receives the lesser of the reactor's rated output and the combined kW of loaded canisters. Loading more canisters up to <b>Margin</b> gives full power and spreads the burn so each canister lasts longer. Exceeding Margin causes hot spots and accelerated wear.</p>
@@ -295,7 +308,7 @@
   <p>With the <b>Breeder Blanket</b> upgrade, Depleted Uranium blankets placed beside a running core (&gt; 10 % power) slowly breed plutonium. Each blanket costs 600 pcm of reactivity and comes out hot.</p>
 </template>
 
-<template id="refuel" data-title="Refuelling & Spent Fuel" data-group="Fuel & Upgrades">
+<template id="refuel" data-title="Refuelling & Spent Fuel" data-group="Fuel & Upgrades" data-icon="fa-solid fa-arrows-rotate">
   <h1>Refuelling &amp; Spent Fuel</h1>
   <h2 id="glow">Canister Heat States</h2>
   <div class="glows">
@@ -320,27 +333,27 @@
   <p>Running dirties the primary water, reducing output. Ballast flora accelerates fouling — use <b>Reactor Cleaner</b> first, then run <code>EXCHANGE</code> (requires MAINT ON, empty core, cold, depressurised).</p>
 </template>
 
-<template id="upgrades" data-title="Upgrades" data-group="Fuel & Upgrades">
+<template id="upgrades" data-title="Upgrades" data-group="Fuel & Upgrades" data-icon="fa-solid fa-arrow-up-right-dots">
   <h1>Reactor Upgrades</h1>
   <p class="lead">Purchased at outpost submarine upgrade stations under the <b>Reactors</b> category.</p>
   <div class="table-wrap"><table>
     <tr><th>Upgrade</th><th>Max Lv</th><th>Base Price</th><th>Effect</th></tr>
-    <tr><td><b>Automatic Regulator</b></td><td>1</td><td>2,500 mk</td><td>Unlocks the <b>AUTO</b> switch (holds T-avg &amp; follows load). Recommended first buy.</td></tr>
-    <tr><td><b>Bigger Generator</b></td><td>2</td><td>2,000 mk</td><td>Adds 2nd and 3rd diesel slots to the Emergency Generator.</td></tr>
-    <tr><td><b>Generator Auto Start</b></td><td>1</td><td>3,000 mk</td><td>Automatically starts the diesel on turbine loss and stops it when turbine returns.</td></tr>
-    <tr><td><b>Lead Shielding</b></td><td>3</td><td>3,000 mk</td><td>Halves reactor room gamma radiation per level.</td></tr>
-    <tr><td><b>Steam Accumulator</b></td><td>3</td><td>3,500 mk</td><td>Stores spare steam; keeps turbine running 60 s (at full power) per level after a scram.</td></tr>
-    <tr><td><b>Air Vent Radiation Dust Filter</b></td><td>1</td><td>3,500 mk</td><td>HEPA &amp; charcoal duct filters: cuts radioactive dust spreading through vents by <b>65 %</b> and scrubs airborne dust.</td></tr>
-    <tr><td><b>Coolant Pumps</b></td><td>3</td><td>4,000 mk</td><td>+15 % pump flow per level: higher heat margin and faster cooldown.</td></tr>
-    <tr><td><b>Heavy Water Slots</b></td><td>1</td><td>6,000 mk</td><td>2 heavy water slots beside the core: livelier core and shorter xenon pits.</td></tr>
-    <tr><td><b>Breeder Blanket</b></td><td>1</td><td>7,000 mk</td><td>2 blanket slots to breed plutonium from depleted uranium.</td></tr>
-    <tr><td><b>Fuel Licence</b></td><td>2</td><td>7,000 mk</td><td>Lv. 1 allows MOX family; Lv. 2 allows HEU.</td></tr>
-    <tr><td><b>Hafnium Control Rods</b></td><td>1</td><td>9,000 mk</td><td>Opens the 4th fuel channel and adds +1 rod Margin to every fuel type.</td></tr>
+    <tr><td><div class="icon-cell"><span class="upg-ico ico-pulse"><i class="fa-solid fa-microchip"></i></span><b>Automatic Regulator</b></div></td><td>1</td><td>2,500 mk</td><td>Unlocks the <b>AUTO</b> switch (holds T-avg &amp; follows load). Recommended first buy.</td></tr>
+    <tr><td><div class="icon-cell"><span class="upg-ico ico-tilt"><i class="fa-solid fa-gas-pump"></i></span><b>Bigger Generator</b></div></td><td>2</td><td>2,000 mk</td><td>Adds 2nd and 3rd diesel slots to the Emergency Generator.</td></tr>
+    <tr><td><div class="icon-cell"><span class="upg-ico ico-bolt"><i class="fa-solid fa-bolt"></i></span><b>Generator Auto Start</b></div></td><td>1</td><td>3,000 mk</td><td>Automatically starts the diesel on turbine loss and stops it when turbine returns.</td></tr>
+    <tr><td><div class="icon-cell"><span class="upg-ico ico-pulse"><i class="fa-solid fa-shield-halved"></i></span><b>Lead Shielding</b></div></td><td>3</td><td>3,000 mk</td><td>Halves reactor room gamma radiation per level.</td></tr>
+    <tr><td><div class="icon-cell"><span class="upg-ico ico-tilt"><i class="fa-solid fa-gauge-high"></i></span><b>Steam Accumulator</b></div></td><td>3</td><td>3,500 mk</td><td>Stores spare steam; keeps turbine running 60 s (at full power) per level after a scram.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon upg-img" src="media/upgrades/vent_filter.png" alt=""><b>Air Vent Radiation Dust Filter</b></div></td><td>1</td><td>3,500 mk</td><td>HEPA &amp; charcoal duct filters: cuts radioactive dust spreading through vents by <b>65 %</b> and scrubs airborne dust.</td></tr>
+    <tr><td><div class="icon-cell"><span class="upg-ico ico-spin"><i class="fa-solid fa-fan"></i></span><b>Coolant Pumps</b></div></td><td>3</td><td>4,000 mk</td><td>+15 % pump flow per level: higher heat margin and faster cooldown.</td></tr>
+    <tr><td><div class="icon-cell"><span class="upg-ico ico-lift"><i class="fa-solid fa-droplet"></i></span><b>Heavy Water Slots</b></div></td><td>1</td><td>6,000 mk</td><td>2 heavy water slots beside the core: livelier core and shorter xenon pits.</td></tr>
+    <tr><td><div class="icon-cell"><span class="upg-ico ico-spin"><i class="fa-solid fa-atom"></i></span><b>Breeder Blanket</b></div></td><td>1</td><td>7,000 mk</td><td>2 blanket slots to breed plutonium from depleted uranium.</td></tr>
+    <tr><td><div class="icon-cell"><span class="upg-ico ico-tilt"><i class="fa-solid fa-id-card"></i></span><b>Fuel Licence</b></div></td><td>2</td><td>7,000 mk</td><td>Lv. 1 allows MOX family; Lv. 2 allows HEU.</td></tr>
+    <tr><td><div class="icon-cell"><span class="upg-ico ico-lift"><i class="fa-solid fa-layer-group"></i></span><b>Hafnium Control Rods</b></div></td><td>1</td><td>9,000 mk</td><td>Opens the 4th fuel channel and adds +1 rod Margin to every fuel type.</td></tr>
   </table></div>
 </template>
 
 <!-- ==================== SAFETY ==================== -->
-<template id="radiation" data-title="Radiation & Suits" data-group="Safety">
+<template id="radiation" data-title="Radiation & Suits" data-group="Safety" data-icon="fa-solid fa-shield-halved">
   <h1>Radiation &amp; Suits</h1>
   <h2 id="kinds">Gamma Shine vs Radioactive Dust</h2>
   <div class="table-wrap"><table>
@@ -351,11 +364,11 @@
   <h2 id="suits">Suits &amp; Protection</h2>
   <div class="table-wrap"><table>
     <tr><th>Gear</th><th>Gamma Stop</th><th>Dust Stop</th><th>Notes</th></tr>
-    <tr><td><b>Dust Mask</b></td><td>0 %</td><td>Lungs only</td><td>Stops inhalation; provides no oxygen.</td></tr>
-    <tr><td><b>NUC-3 Hazmat Coverall</b></td><td>40 %</td><td>95 % on air (70 % off)</td><td>40 % burn resistance. Battery powers dust-highlighting visor.</td></tr>
-    <tr><td><b>NUC-7 Liquidator Suit</b></td><td>80 %</td><td>98 % on air (70 % off)</td><td>75 % burn resistance. Builds <b>Heat Stress</b> — work in shifts or cool in Decon Booth.</td></tr>
-    <tr><td><b>Radioprotector</b></td><td>Halves harm</td><td>—</td><td>~10 min duration; stacks with suits.</td></tr>
-    <tr><td><b>Potassium Iodide (KI)</b></td><td>—</td><td>Halves breathed intake</td><td>Take <b>before</b> entering a dirty compartment.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_dustmask.png" alt=""><b>Dust Mask</b></div></td><td>0 %</td><td>Lungs only</td><td>Stops inhalation; provides no oxygen.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_hazmat.png" alt=""><b>NUC-3 Hazmat Coverall</b></div></td><td>40 %</td><td>95 % on air (70 % off)</td><td>40 % burn resistance. Battery powers dust-highlighting visor.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_hazmat_heavy.png" alt=""><b>NUC-7 Liquidator Suit</b></div></td><td>80 %</td><td>98 % on air (70 % off)</td><td>75 % burn resistance. Builds <b>Heat Stress</b> — work in shifts or cool in Decon Booth.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_radioprotector.png" alt=""><b>Radioprotector</b></div></td><td>Halves harm</td><td>—</td><td>~10 min duration; stacks with suits.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_ki.png" alt=""><b>Potassium Iodide (KI)</b></div></td><td>—</td><td>Halves breathed intake</td><td>Take <b>before</b> entering a dirty compartment.</td></tr>
   </table></div>
   <h2 id="instruments">Instruments &amp; Medicine</h2>
   <ul>
@@ -366,7 +379,7 @@
   </ul>
 </template>
 
-<template id="contamination" data-title="Contamination & Decon" data-group="Safety">
+<template id="contamination" data-title="Contamination & Decon" data-group="Safety" data-icon="fa-solid fa-spray-can-sparkles">
   <h1>Contamination &amp; Decontamination</h1>
   <h2 id="contain">1. Contain the Spread</h2>
   <ol class="steps">
@@ -377,25 +390,25 @@
   <h2 id="clean">2. Solo vs Team Decontamination</h2>
   <div class="table-wrap"><table>
     <tr><th>Item</th><th>Use</th><th>Controls &amp; Effect</th></tr>
-    <tr><td><b>Decon Lance + Sprayer Pack</b></td><td>Rooms &amp; Team</td><td>Wear Pack (2 Soap + 1 O2), hold Lance, <b>hold LMB</b>. Washes glowing dust motes in the spray cone, cleans rooms &amp; alpha dust to zero, and washes <b>other</b> crewmates (not yourself).</td></tr>
-    <tr><td><b>Decon Booth</b></td><td>Solo &amp; Full Wash</td><td>Mount with wrench, load Soap Water (10 washes). Auto-washes suited crew; press <b>E</b> without suit. 8 s wash clears 95 % skin &amp; suit dust and cools NUC-7 heat stress.</td></tr>
-    <tr><td><b>Decon Spray Bottle</b></td><td>Solo or Team</td><td><b>LMB</b> (5 squirts). Removes 50 % of skin &amp; suit dust from your target or yourself.</td></tr>
-    <tr><td><b>Decon Wipes</b></td><td>Quick Solo</td><td>Pack of 10. Removes dust without a booth and leaves a dirty <b>Used Wipe</b> (store in Waste Bag, Cask, or deconstruct).</td></tr>
-    <tr><td><b>Radioactive Waste Bag</b></td><td>Containment</td><td>Holds 6 dirty items and seals their dust inside. Research outposts buy full bags.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_sprayer.png" alt=""><b>Decon Lance + Sprayer Pack</b></div></td><td>Rooms &amp; Team</td><td>Wear Pack (2 Soap + 1 O2), hold Lance, <b>hold LMB</b>. Washes glowing dust motes in the spray cone, cleans rooms &amp; alpha dust to zero, and washes <b>other</b> crewmates (not yourself).</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_decon.png" alt=""><b>Decon Booth</b></div></td><td>Solo &amp; Full Wash</td><td>Mount with wrench, load Soap Water (10 washes). Auto-washes suited crew; press <b>E</b> without suit. 8 s wash clears 95 % skin &amp; suit dust and cools NUC-7 heat stress.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_spraybottle.png" alt=""><b>Decon Spray Bottle</b></div></td><td>Solo or Team</td><td><b>LMB</b> (5 squirts). Removes 50 % of skin &amp; suit dust from your target or yourself.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_wipes.png" alt=""><b>Decon Wipes</b></div></td><td>Quick Solo</td><td>Pack of 10. Removes dust without a booth and leaves a dirty <b>Used Wipe</b> (store in Waste Bag, Cask, or deconstruct).</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_wastebag.png" alt=""><b>Radioactive Waste Bag</b></div></td><td>Containment</td><td>Holds 6 dirty items and seals their dust inside. Research outposts buy full bags.</td></tr>
   </table></div>
   <div class="callout">Wear a working Survey Radiometer or a battery-powered Hazmat Suit so you can see the glowing contamination dust while walking around spraying.</div>
 </template>
 
-<template id="fire" data-title="Fire & 1MC" data-group="Safety">
+<template id="fire" data-title="Fire & 1MC" data-group="Safety" data-icon="fa-solid fa-fire-extinguisher">
   <h1>Fire &amp; 1MC Alarms</h1>
   <h2 id="suppression">Reactor Room Fixed Suppression</h2>
   <p>Two agent cylinders sit on Switchboard Door C. When armed, a reactor room fire triggers a 30 s evacuation countdown before flooding the compartment. Use <b>RELEASE</b> or <b>ABORT</b> on Door C or the Bridge Panel.</p>
   <div class="table-wrap"><table>
     <tr><th>Agent</th><th>Breathable?</th><th>Re-ignition Hold</th><th>Notes</th></tr>
-    <tr><td><b>CO2</b></td><td><span class="tag bad">Lethal</span></td><td>None</td><td>Default starter cylinder. Clear the room before discharge.</td></tr>
-    <tr><td><b>FM-200</b></td><td><span class="tag ok">Yes</span></td><td>Short</td><td>Clean agent; hot fires produce mild stinging fumes.</td></tr>
-    <tr><td><b>Novec 1230</b></td><td><span class="tag ok">Yes</span></td><td>Medium</td><td>Safer, longer hold, higher cost.</td></tr>
-    <tr><td><b>Halon</b></td><td><span class="tag ok">Yes</span></td><td>Longest</td><td>Salvage only (wrecks / pirate subs).</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_agent_co2.png" alt=""><b>CO2</b></div></td><td><span class="tag bad">Lethal</span></td><td>None</td><td>Default starter cylinder. Clear the room before discharge.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_agent_fm200.png" alt=""><b>FM-200</b></div></td><td><span class="tag ok">Yes</span></td><td>Short</td><td>Clean agent; hot fires produce mild stinging fumes.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_agent_novec.png" alt=""><b>Novec 1230</b></div></td><td><span class="tag ok">Yes</span></td><td>Medium</td><td>Safer, longer hold, higher cost.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_agent_halon.png" alt=""><b>Halon</b></div></td><td><span class="tag ok">Yes</span></td><td>Longest</td><td>Salvage only (wrecks / pirate subs).</td></tr>
   </table></div>
   <h2 id="metal">Metal Fires &amp; Steam Explosions</h2>
   <div class="callout danger"><b>Burning fuel cladding or a melted core is a Metal Fire.</b> Water makes it worse and fixed suppression won't keep it out — use the <b>Class D Extinguisher</b> (salt powder) on the reactor room wall. Hot fuel dropped in water causes a violent steam explosion after 3 seconds.</div>
@@ -410,7 +423,7 @@
 </template>
 
 <!-- ==================== MAINTENANCE ==================== -->
-<template id="repairs" data-title="Faults & Repairs" data-group="Maintenance">
+<template id="repairs" data-title="Faults & Repairs" data-group="Maintenance" data-icon="fa-solid fa-wrench">
   <h1>Faults &amp; Repairs</h1>
   <p class="lead">When <code>PLANT FAULT</code> lights, diagnose the system with <code>TEST</code>, submit the 2-character <code>ID</code>, repair it, and run <code>TEST</code> again to clear.</p>
   <p class="chain"><span>PLANT FAULT</span><span>TEST R/S/P/G/T</span><span>Match Table → ID</span><span>Fix / Fit Part</span><span class="ok">TEST ✓</span></p>
@@ -418,9 +431,9 @@
 
   <h2 id="fix-controls">How to Perform Each Repair</h2>
   <div class="kv-grid">
-    <div><small>SCREWDRIVER FAULTS</small><b>Press E</b><span>Equip screwdriver → press E on reactor to open Repair UI (R1, R2, S1, S2)</span></div>
-    <div><small>SPARE PART FAULTS</small><b>Hold LMB</b><span>Hold part in hand next to reactor → hold LMB (4 s right trade, 8 s wrong) → mini-game</span></div>
-    <div><small>STEAM LEAKS (T7/T8)</small><b>LMB on Flange</b><span>Shut V.1 or V.2 (Door B) → hold wrench → LMB-click leaking flange → bolt across</span></div>
+    <div><small><i class="fa-solid fa-screwdriver"></i> SCREWDRIVER FAULTS</small><b>Press E</b><span>Equip screwdriver → press E on reactor to open Repair UI (R1, R2, S1, S2)</span></div>
+    <div><small><i class="fa-solid fa-gears"></i> SPARE PART FAULTS</small><b>Hold LMB</b><span>Hold part in hand next to reactor → hold LMB (4 s right trade, 8 s wrong) → mini-game</span></div>
+    <div><small><i class="fa-solid fa-wrench"></i> STEAM LEAKS (T7/T8)</small><b>LMB on Flange</b><span>Shut V.1 or V.2 (Door B) → hold wrench → LMB-click leaking flange → bolt across</span></div>
   </div>
 
   <h2 id="fault-table">Complete Fault Lookup Table (TEST → ID)</h2>
@@ -430,13 +443,13 @@
     <tr><td><code>R2</code></td><td>"speed normal, rod 4 does not move"</td><td>One rod stuck</td><td>Engineer · Screwdriver (<b>E</b>)</td></tr>
     <tr><td><code>S1</code></td><td>"T-avg A reads 14 °C above B"</td><td>T-avg channel drift</td><td>Engineer · Screwdriver (<b>E</b>)</td></tr>
     <tr><td><code>S2</code></td><td>"power N1 reads 40 % below N2"</td><td>Power channel low</td><td>Engineer · Screwdriver (<b>E</b>)</td></tr>
-    <tr><td><code>S3</code></td><td>"open circuit, no signal from head"</td><td>Sensor head failed (<code>---- °C</code>)</td><td>Engineer · <b>Sensor Head</b> (hold <b>LMB</b>)</td></tr>
-    <tr><td><code>P1</code></td><td>"9 mm/s vibration"</td><td>Pump B bearing worn</td><td>Mechanic · <b>Ball Bearing</b> (hold <b>LMB</b>)</td></tr>
-    <tr><td><code>P2</code></td><td>"quiet, discharge pressure low"</td><td>Pump B impeller worn</td><td>Mechanic · <b>Pump Impeller</b> (hold <b>LMB</b>)</td></tr>
-    <tr><td><code>G1</code></td><td>"60 % of clean, silt on tubes"</td><td>Steam generator fouled</td><td>Mechanic · <b>Descaling Compound</b> (hold <b>LMB</b>)</td></tr>
-    <tr><td><code>T1</code></td><td>"speed swings ±3 %"</td><td>Governor hunting</td><td>Mechanic · <b>Governor Servo Valve</b> (hold <b>LMB</b>)</td></tr>
-    <tr><td><code>T2</code></td><td>"11 mm/s at aft bearing"</td><td>Turbine bearing worn</td><td>Mechanic · <b>Ball Bearing</b> (hold <b>LMB</b>)</td></tr>
-    <tr><td><code>T4</code></td><td>"vacuum 0.62 bar"</td><td>Condenser vacuum low</td><td>Mechanic · <b>Steam Pipe Sealant</b> (hold <b>LMB</b>)</td></tr>
+    <tr><td><code>S3</code></td><td>"open circuit, no signal from head"</td><td>Sensor head failed (<code>---- °C</code>)</td><td><div class="icon-cell"><img class="mini-icon sm" src="media/items/nuc_part_sensorhead.png" alt=""><span>Engineer · <b>Sensor Head</b> (hold <b>LMB</b>)</span></div></td></tr>
+    <tr><td><code>P1</code></td><td>"9 mm/s vibration"</td><td>Pump B bearing worn</td><td><div class="icon-cell"><img class="mini-icon sm" src="media/items/nuc_part_bearing.png" alt=""><span>Mechanic · <b>Ball Bearing</b> (hold <b>LMB</b>)</span></div></td></tr>
+    <tr><td><code>P2</code></td><td>"quiet, discharge pressure low"</td><td>Pump B impeller worn</td><td><div class="icon-cell"><img class="mini-icon sm" src="media/items/nuc_part_impeller.png" alt=""><span>Mechanic · <b>Pump Impeller</b> (hold <b>LMB</b>)</span></div></td></tr>
+    <tr><td><code>G1</code></td><td>"60 % of clean, silt on tubes"</td><td>Steam generator fouled</td><td><div class="icon-cell"><img class="mini-icon sm" src="media/items/nuc_part_descaler.png" alt=""><span>Mechanic · <b>Descaling Compound</b> (hold <b>LMB</b>)</span></div></td></tr>
+    <tr><td><code>T1</code></td><td>"speed swings ±3 %"</td><td>Governor hunting</td><td><div class="icon-cell"><img class="mini-icon sm" src="media/items/nuc_part_servo.png" alt=""><span>Mechanic · <b>Governor Servo Valve</b> (hold <b>LMB</b>)</span></div></td></tr>
+    <tr><td><code>T2</code></td><td>"11 mm/s at aft bearing"</td><td>Turbine bearing worn</td><td><div class="icon-cell"><img class="mini-icon sm" src="media/items/nuc_part_bearing.png" alt=""><span>Mechanic · <b>Ball Bearing</b> (hold <b>LMB</b>)</span></div></td></tr>
+    <tr><td><code>T4</code></td><td>"vacuum 0.62 bar"</td><td>Condenser vacuum low</td><td><div class="icon-cell"><img class="mini-icon sm" src="media/items/nuc_part_sealant.png" alt=""><span>Mechanic · <b>Steam Pipe Sealant</b> (hold <b>LMB</b>)</span></div></td></tr>
     <tr><td><code>T7</code></td><td>"leak at steam chest flange"</td><td>Main steam line leak</td><td>Mechanic · Shut <b>V.1</b> + Wrench (<b>LMB</b> flange)</td></tr>
     <tr><td><code>T8</code></td><td>"leak on crossover pipe"</td><td>Crossover pipe leak</td><td>Mechanic · Shut <b>V.2</b> + Wrench (<b>LMB</b> flange)</td></tr>
   </table></div>
@@ -452,16 +465,16 @@
   </ul>
 </template>
 
-<template id="items" data-title="Item Index" data-group="Reference">
+<template id="items" data-title="Item Index" data-group="Reference" data-icon="fa-solid fa-boxes-stacked">
   <h1>Item Index</h1>
   <div class="item-bar">
-    <input id="itemSearch" type="search" placeholder="Filter items by name or description…">
+    <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="itemSearch" type="search" placeholder="Filter items by name or description…"></div>
     <div class="filters" id="filters"></div>
   </div>
   <div class="items" id="itemGrid"></div>
 </template>
 
-<template id="screenshots" data-title="Gallery" data-group="Reference">
+<template id="screenshots" data-title="Gallery" data-group="Reference" data-icon="fa-solid fa-images">
   <h1>Gallery</h1>
   <p class="lead">Click any screenshot to zoom.</p>
   <div class="gallery" id="gallery"></div>

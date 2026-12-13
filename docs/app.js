@@ -1,15 +1,36 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const pages = $$("template").map(t => ({
-  id: t.id, title: t.dataset.title, group: t.dataset.group, tpl: t,
+  id: t.id, title: t.dataset.title, group: t.dataset.group,
+  icon: t.dataset.icon || "fa-solid fa-file-lines", tpl: t,
   text: t.content.textContent.replace(/\s+/g, " ").trim()
 }));
+
+const GROUP_ICONS = {
+  "Getting Started": "fa-solid fa-compass",
+  "The Plant": "fa-solid fa-industry",
+  "Operation": "fa-solid fa-gauge-high",
+  "Fuel & Upgrades": "fa-solid fa-radiation",
+  "Safety": "fa-solid fa-shield-halved",
+  "Maintenance": "fa-solid fa-screwdriver-wrench",
+  "Reference": "fa-solid fa-book"
+};
+
+const ITEM_GROUP_ICONS = {
+  "All": "fa-solid fa-layer-group",
+  "Fuel": "fa-solid fa-fire-flame-simple",
+  "Radiation Gear": "fa-solid fa-radiation",
+  "Medical And Decon": "fa-solid fa-spray-can-sparkles",
+  "Fire And Repair": "fa-solid fa-wrench",
+  "Books": "fa-solid fa-book-open"
+};
 
 // ---- sidebar ----
 let lastGroup = "";
 $("#nav").innerHTML = pages.map(p => {
-  const head = p.group !== lastGroup ? `<h6>${(lastGroup = p.group)}</h6>` : "";
-  return `${head}<a href="#/${p.id}" data-id="${p.id}">${p.title}</a>`;
+  const head = p.group !== lastGroup
+    ? `<h6><i class="${GROUP_ICONS[p.group] || "fa-solid fa-folder"}"></i>${(lastGroup = p.group)}</h6>` : "";
+  return `${head}<a href="#/${p.id}" data-id="${p.id}"><i class="${p.icon} nav-ico"></i><span>${p.title}</span></a>`;
 }).join("");
 
 // ---- router ----
@@ -20,7 +41,7 @@ function show() {
   const i = Math.max(0, pages.findIndex(p => p.id === id));
   const p = pages[i];
   const page = $("#page");
-  page.innerHTML = `<div class="crumb">${p.group} <span>›</span> ${p.title}</div>`;
+  page.innerHTML = `<div class="crumb"><i class="${GROUP_ICONS[p.group] || "fa-solid fa-folder"}"></i> ${p.group} <i class="fa-solid fa-chevron-right sep"></i> <i class="${p.icon}"></i> ${p.title}</div>`;
   page.appendChild(p.tpl.content.cloneNode(true));
   page.style.animation = "none"; page.offsetWidth; page.style.animation = "";
   document.title = `${p.title} · NuclearReactors Deluxe Wiki`;
@@ -28,8 +49,8 @@ function show() {
   $$("nav.top a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === `#/${p.id}`));
 
   const prev = pages[i - 1], next = pages[i + 1];
-  $("#pager").innerHTML = (prev ? `<a href="#/${prev.id}"><small>← Previous</small>${prev.title}</a>` : "<span></span>") +
-    (next ? `<a class="next" href="#/${next.id}"><small>Next →</small>${next.title}</a>` : "");
+  $("#pager").innerHTML = (prev ? `<a class="prev" href="#/${prev.id}"><small><i class="fa-solid fa-arrow-left"></i> Previous</small>${prev.title}</a>` : "<span></span>") +
+    (next ? `<a class="next" href="#/${next.id}"><small>Next <i class="fa-solid fa-arrow-right"></i></small>${next.title}</a>` : "");
 
   $("#toc").innerHTML = $$("h2[id]", page).map(h => `<a href="#/${p.id}#${h.id}" data-h="${h.id}">${h.textContent}</a>`).join("") || "<span style='color:var(--muted)'>—</span>";
   $$("#toc a").forEach(a => a.onclick = e => {
@@ -62,7 +83,7 @@ $("#burger").onclick = () => $("#side").classList.toggle("open");
 const setTheme = t => {
   document.documentElement.dataset.theme = t;
   localStorage.theme = t;
-  $("#theme").textContent = t === "dark" ? "☾" : "☀";
+  $("#theme").innerHTML = t === "dark" ? `<i class="fa-solid fa-moon"></i>` : `<i class="fa-solid fa-sun"></i>`;
 };
 setTheme(document.documentElement.dataset.theme);
 $("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
@@ -90,18 +111,21 @@ function find() {
     .map(p => {
       const at = s ? p.text.toLowerCase().indexOf(s) : -1;
       const snip = at >= 0 ? "…" + p.text.slice(Math.max(0, at - 36), at + 68).replace(re, m => `<mark>${m}</mark>`) + "…" : p.group;
-      return { href: `#/${p.id}`, title: p.title, sub: snip, badge: "Page" };
+      return { href: `#/${p.id}`, title: p.title, sub: snip, badge: "Page", icon: p.icon };
     });
 
   const itemHits = s ? DATA.items
     .filter(i => i.name.toLowerCase().includes(s) || i.text.toLowerCase().includes(s) || i.id.toLowerCase().includes(s))
     .slice(0, 6)
-    .map(i => ({ href: "#/items", title: i.name, sub: i.text.replace(re, m => `<mark>${m}</mark>`), badge: i.group, itemQuery: i.name })) : [];
+    .map(i => ({ href: "#/items", title: i.name, sub: i.text.replace(re, m => `<mark>${m}</mark>`), badge: i.group, itemQuery: i.name, thumb: `media/items/${i.id}.png` })) : [];
 
   const all = [...pageHits, ...itemHits];
-  $("#results").innerHTML = all.map((r, k) =>
-    `<a href="${r.href}" data-iq="${r.itemQuery || ""}" class="${k === sel ? "on" : ""}"><div><b>${r.title}</b><span class="badge">${r.badge}</span></div><small>${r.sub}</small></a>`
-  ).join("") || "<p style='padding:14px;color:var(--muted)'>Nothing found.</p>";
+  $("#results").innerHTML = all.map((r, k) => {
+    const lead = r.thumb
+      ? `<img class="res-thumb" src="${r.thumb}" alt="">`
+      : `<span class="res-ico"><i class="${r.icon}"></i></span>`;
+    return `<a href="${r.href}" data-iq="${r.itemQuery || ""}" class="${k === sel ? "on" : ""}">${lead}<div class="res-main"><div><b>${r.title}</b><span class="badge">${r.badge}</span></div><small>${r.sub}</small></div></a>`;
+  }).join("") || "<p style='padding:14px;color:var(--muted)'>Nothing found.</p>";
 
   $$("#results a").forEach(a => a.onclick = () => {
     pal.classList.remove("on");
@@ -132,6 +156,19 @@ document.addEventListener("click", e => {
 
 // ---- page widgets ----
 function widgets(page) {
+  // auto-add Font Awesome icon to callouts that don't already have one
+  $$(".callout", page).forEach(c => {
+    if (c.querySelector(".callout-ico")) return;
+    const ico = c.classList.contains("danger") ? "fa-solid fa-radiation"
+      : c.classList.contains("warn") ? "fa-solid fa-triangle-exclamation"
+      : "fa-solid fa-circle-info";
+    const wrap = document.createElement("div");
+    while (c.firstChild) wrap.appendChild(c.firstChild);
+    const iEl = document.createElement("i");
+    iEl.className = `${ico} callout-ico`;
+    c.appendChild(iEl);
+    c.appendChild(wrap);
+  });
   // interactive plant diagram
   const PARTS = {
     core: ["Reactor Core", "Holds up to 3 fuel canisters (4 with Hafnium Control Rods) plus the central rod and control bank. Produces decay heat even after shutdown."],
@@ -197,10 +234,12 @@ function widgets(page) {
         `<div class="item"><img src="media/items/${i.id}.png" alt=""><div class="item-body"><b>${i.name}</b><small>${i.group}</small><p>${i.text}</p></div></div>`
       ).join("") || "<p style='color:var(--muted)'>No matching items.</p>";
     };
-    $("#filters").innerHTML = groups.map(x => `<button class="${x === "All" ? "on" : ""}">${x}</button>`).join("");
+    $("#filters").innerHTML = groups.map(x =>
+      `<button data-g="${x}" class="${x === "All" ? "on" : ""}"><i class="${ITEM_GROUP_ICONS[x] || "fa-solid fa-tag"}"></i><span>${x}</span></button>`
+    ).join("");
     $$("#filters button").forEach(b => b.onclick = () => {
       $$("#filters button").forEach(x => x.classList.remove("on"));
-      b.classList.add("on"); group = b.textContent; fill();
+      b.classList.add("on"); group = b.dataset.g; fill();
     });
     $("#itemSearch").oninput = e => { term = e.target.value.trim().toLowerCase(); fill(); };
     fill();
