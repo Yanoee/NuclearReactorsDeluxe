@@ -7,7 +7,7 @@
 // @paper r,g,b   tints the pages. The binder is Items/Handbook/<book>_board.png, if there is one
 @paper 236,240,226
 @title FM-92 PLANT REPAIR MANUAL
-@subtitle FIELD MANUAL  ·  MAINTENANCE OF THE NUC-PLANT  ·  CHANGE 5
+@subtitle FIELD MANUAL  ·  MAINTENANCE OF THE NUC-PLANT  ·  REV. 6
 For the snipes: the mechanics and engineers who keep the plant turning. The watch finds the fault; you fix it.
 This manual supersedes all earlier changes, and the chief's napkin.
 >> the napkin was better
@@ -20,47 +20,45 @@ Running plant wears. Now and then SKALA finds something wrong: PLANT FAULT light
 @doodle burn | 287 -80
 __ A worn reactor, or one run flat out, breaks more. Usually one thing at a time; a hard-run plant can manage two.
 >> an engineer who really knows the plant names the fault just by sitting at the console. show-off.
-## Finding a fault
-1. FAULTS: see what was found.
-2. TEST the system. The reading tells look-alikes apart.
-3. ID the code. SKALA prints a WORK ORDER: what broke, whose job it is, and the part it takes. A wrong guess locks that system's tests for a while.
-4. Do the job (below).
-5. TEST again. It passes, the fault clears.
-The PDA's DIAG app does TEST and ID by radio too, and shows the open work orders.
-!! A screwdriver won't bite until the fault is identified.
-@sticky yellow | ID FIRST!!\nscrewdriver won't\nbite until SKALA\nknows the code
-## Why test first
-R1 and R2 read the same. So do S1 and S2, P1 and P2, and T1 and T4. TEST tells you which.
-~~ guess wrong and the tests lock you out. then you wait, the plant limps, and the chief asks why
-## Work orders
-ENGINEER, SCREWDRIVER: rods and channels. Repair the reactor.
-MECHANIC or ENGINEER, PART: fitted by hand. Chapter 3.
-Anyone can try anyone's job. The wrong trade is slow at it and gets no feel for it.
-Bots told to repair the reactor do the whole job themselves, parts and all.
+## Finding & identifying a fault
+1. PLANT FAULT lights (amber). The advice chip shows a *9a code (e.g. S9a, T9a) — that is an ADVICE code meaning "something is wrong in system S/T", NOT the fault ID.
+2. Run TEST <system> (PDA DIAG buttons, or SKALA: TEST R / S / P / G / T).
+3. Match the TEST readout against Chapter 2 below to get the 2-character Fault Code (e.g. S3, P1, T7).
+4. Submit ID <code> (PDA box + ID FAULT, or SKALA: ID S3). Wrong guess locks that system's tests for 20 s.
+5. Follow the WORK ORDER (see Controls below).
+6. Run TEST <system> again — it passes and clears the fault.
+!! A screwdriver won't fix a fault until it is identified with ID <code>.
+@sticky yellow | S9a = advice!\nRun TEST S,\nmatch Ch.2,\nthen ID S3!
+## Controls: how to actually fix it
+Three different fix types — use the right button:
+- SCREWDRIVER FAULTS (R1, R2, S1, S2): equip screwdriver, press E on the reactor to open Repair UI.
+- SPARE PART FAULTS (S3, P1, P2, G1, T1, T2, T4): hold the spare part in your hand next to the reactor and HOLD LMB (4 s right trade, 8 s wrong trade) to start the fitting mini-game.
+- STEAM LEAKS (T7, T8): shut V.1 or V.2 on Switchboard door B, hold a wrench, and LMB-click the leaking flange on the turbine.
+Bots ordered to repair the reactor do the whole job themselves, parts and all.
 
-# 2 FAULT CODES
-## The codes
-What it does, then the fix. The work order says the same, shorter.
-= R1 ROD DRIVE SLOW | the whole bank crawls. Engineer, screwdriver at the reactor.
-= R2 ONE ROD STUCK | one rod won't move. Engineer, screwdriver at the reactor.
-= S1 T-AVG CHANNEL DRIFT | the panel reads hot. Engineer, screwdriver.
-= S2 POWER CHANNEL FAILED LOW | the panel reads power low. Engineer, screwdriver.
-= S3 SENSOR HEAD FAILED | core temperature reads nothing. Engineer, a new sensor head.
-= P1 PUMP B BEARING | pump B shakes and falls short at FAST. Mechanic, a ball bearing.
-= P2 PUMP B IMPELLER WORN | pump B quiet but short. Mechanic, a pump impeller.
-= G1 STEAM GENERATOR FOULED | silt on the tubes, the core runs hotter. Mechanic, descaling compound.
-= T1 GOVERNOR HUNTING | the turbine can't settle. Mechanic, a governor servo valve.
-= T2 TURBINE BEARING | the turbine shakes and gives less. Mechanic, a ball bearing.
-= T4 CONDENSER VACUUM LOW | less output, earlier runback. Mechanic, steam pipe sealant.
-= T7 STEAM LEAK, MAIN STEAM LINE | the steam chest flange blows. Mechanic, wrench at the pipe. Chapter 4.
-= T8 STEAM LEAK, CROSSOVER | the pipe between the casings blows. Mechanic, wrench at the pipe. Chapter 4.
-~~ S1 and S2 never need a part. the panel lies, SKALA doesn't
-@sticky pink | P1 or P2?\nTEST P first.\nshaking = bearing
+# 2 FAULT CODES (TEST -> ID)
+## Match your TEST readout here
+Run TEST R/S/P/G/T, find the matching phrase, then enter ID <code>:
+= R1 | TEST: "half speed, every rod follows" -> ROD DRIVE SLOW. Engineer, screwdriver (E).
+= R2 | TEST: "speed normal, rod 4 does not move" -> ONE ROD STUCK. Engineer, screwdriver (E).
+= S1 | TEST: "T-avg A reads 14 °C above B" -> T-AVG DRIFT. Engineer, screwdriver (E).
+= S2 | TEST: "power N1 reads 40 % below N2" -> POWER CHANNEL LOW. Engineer, screwdriver (E).
+= S3 | TEST: "open circuit, no signal from head" -> SENSOR HEAD FAILED (---- °C). Engineer, Sensor Head (hold LMB).
+= P1 | TEST: "9 mm/s vibration" -> PUMP B BEARING. Mechanic, Ball Bearing (hold LMB).
+= P2 | TEST: "quiet, discharge pressure low" -> PUMP B IMPELLER. Mechanic, Pump Impeller (hold LMB).
+= G1 | TEST: "60 % of clean, silt on tubes" -> SG FOULED. Mechanic, Descaling Compound (hold LMB).
+= T1 | TEST: "speed swings ±3 %" -> GOVERNOR HUNTING. Mechanic, Governor Servo Valve (hold LMB).
+= T2 | TEST: "11 mm/s at aft bearing" -> TURBINE BEARING. Mechanic, Ball Bearing (hold LMB).
+= T4 | TEST: "vacuum 0.62 bar" -> CONDENSER VACUUM LOW. Mechanic, Steam Pipe Sealant (hold LMB).
+= T7 | TEST: "leak at steam chest flange" -> MAIN STEAM LEAK. Shut V.1 (door B), wrench + LMB on flange.
+= T8 | TEST: "leak on crossover pipe" -> CROSSOVER LEAK. Shut V.2 (door B), wrench + LMB on flange.
+~~ S1 and S2 never need a part. the panel lies, SKALA shows true numbers
+@sticky pink | P1 or P2?\nTEST P first.\nvibration = P1
 
 # 3 FITTING BY HAND
 ## Before you start
-Hold the part at the reactor and use it. It goes in, then you have to fit it by hand. A short job, but it wants your eyes the whole time.
-The right trade who knows the job gets a faint hint from the plant. Everyone else works blind.
+Hold the spare part in your hand next to the reactor and HOLD LMB (not E). After a few seconds the fitting mini-game opens (15 s limit).
+The right trade with skill 50+ gets a faint green hint. Everyone else works blind.
 !! Fit it wrong and the part is ruined and the fault stays. A broken part comes out either way: the deconstructor gets some of it back.
 >> the old hands get a little help from the plant. you'll get there
 ## Bolted parts

@@ -22,6 +22,12 @@ public static partial class MetalFire
     public static readonly List<Blaze> Blazes = [];
     const float BurnTime = 480f;
 
+    public static void Clear()
+    {
+        Blazes.Clear();
+        noClassD.Clear();
+    }
+
     static Vector2 Centre(Hull hull) => new(hull.WorldRect.Center.X, hull.WorldRect.Y - hull.WorldRect.Height / 2f);
 
     public static void Start(Hull hull, Vector2 worldPosition, float fuel, Item? source = null)

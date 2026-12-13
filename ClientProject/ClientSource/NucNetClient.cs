@@ -11,12 +11,14 @@ public static partial class Net
     {
         Game.RegisterHandler<NucHeader, PlantMsg>(NucHeader.Plant, msg =>
         {
+            if (!InRound) { return; }
             PlantMessages++;
             if (Entity.FindEntityByID(msg.Item) is Item item && item.GetComponent<NucReactor>() is NucReactor reactor) { reactor.Read(msg); }
         });
         Game.RegisterHandler<NucHeader, WorldMsg>(NucHeader.World, ReadWorld);
         Game.RegisterHandler<NucHeader, FxMsg>(NucHeader.Fx, msg =>
         {
+            if (!InRound) { return; }
             FxMessages++;
             if (Entity.FindEntityByID(msg.Item) is not Item item) { return; }
             foreach (var fx in item.Components.OfType<INucFx>()) { fx.Fx(msg.Kind); }
@@ -33,11 +35,17 @@ public static partial class Net
 
     static void ReadWorld(WorldMsg m)
     {
+        if (!InRound) { return; }
         WorldMessages++;
         Radiation.Contamination.Clear();
         for (int i = 0; i < m.Hulls.Length; i++)
         {
             if (Entity.FindEntityByID(m.Hulls[i]) is Hull hull) { Radiation.Contamination[hull] = m.Dirt[i]; }
+        }
+        Radiation.Alpha.Clear();
+        for (int i = 0; i < m.AlphaHulls.Length; i++)
+        {
+            if (Entity.FindEntityByID(m.AlphaHulls[i]) is Hull hull) { Radiation.Alpha[hull] = m.Alpha[i]; }
         }
         for (int i = 0; i < m.Fuels.Length; i++)
         {
@@ -45,8 +53,11 @@ public static partial class Net
             {
                 fuel.Heat = m.Heat[i];
                 fuel.Activity = m.Activity[i];
+                fuel.Xenon = m.FuelXenon[i];
+                fuel.Iodine = m.FuelIodine[i];
             }
         }
+        Radiation.Dose.Clear();
         for (int i = 0; i < m.People.Length; i++)
         {
             if (Entity.FindEntityByID(m.People[i]) is Character c) { Radiation.Dose[c] = m.Dose[i]; }
@@ -60,6 +71,13 @@ public static partial class Net
         for (int i = 0; i < m.FireHulls.Length; i++)
         {
             if (Entity.FindEntityByID(m.FireHulls[i]) is Hull hull) { MetalFire.Blazes.Add(new MetalFire.Blaze(hull, m.FireSpots[i], m.FireFuel[i])); }
+        }
+        for (int i = 0; i < m.Dosimeters.Length; i++)
+        {
+            if (Entity.FindEntityByID(m.Dosimeters[i]) is Item item && item.GetComponent<NucDosimeter>() is NucDosimeter dosi)
+            {
+                dosi.SyncReading(m.DosimeterReading[i]);
+            }
         }
     }
 }

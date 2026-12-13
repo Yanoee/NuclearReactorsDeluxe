@@ -13,11 +13,11 @@ public enum NucHeader { Plant, World, Act, Fx, Test }
 
 [NetworkSerialize]
 public readonly record struct PlantMsg(ushort Item, string State, bool FullMode, bool Wrecked, bool LimpMode, bool Generator, bool CircleWilliam,
-    bool Armed, float Countdown, string Faults, bool AutoTemp, bool PowerOn, bool Stopping, int LogTotal, string[] LogTail, bool ShipPower, bool GeneralAlarm) : INetSerializableStruct;
+    bool Armed, float Countdown, string Faults, bool AutoTemp, bool PowerOn, bool Stopping, int LogTotal, string[] LogTail, bool ShipPower, bool GeneralAlarm, string TestLocks) : INetSerializableStruct;
 
 [NetworkSerialize]
-public readonly record struct WorldMsg(ushort[] Hulls, float[] Dirt, ushort[] Fuels, float[] Heat, float[] Activity,
-    ushort[] People, float[] Dose, ushort[] FireHulls, Vector2[] FireSpots, float[] FireFuel, ushort[] Suits, float[] SuitDirt) : INetSerializableStruct;
+public readonly record struct WorldMsg(ushort[] Hulls, float[] Dirt, ushort[] AlphaHulls, float[] Alpha, ushort[] Fuels, float[] Heat, float[] Activity, float[] FuelXenon, float[] FuelIodine,
+    ushort[] People, float[] Dose, ushort[] FireHulls, Vector2[] FireSpots, float[] FireFuel, ushort[] Suits, float[] SuitDirt, ushort[] Dosimeters, float[] DosimeterReading) : INetSerializableStruct;
 
 [NetworkSerialize]
 public readonly record struct ActMsg(ushort Item, byte Action, float Value) : INetSerializableStruct;

@@ -13,6 +13,7 @@ public partial class NucPart : ItemComponent
     public string Part { get; set; } = "";
 
     float fitting;
+    double lastUse;
 #pragma warning disable CS0649
     static NucPart? playing;  // the mini-game open on this screen (set by the client)
 #pragma warning restore CS0649
@@ -42,7 +43,8 @@ public partial class NucPart : ItemComponent
             return false;
         }
         float needed = RightTrade(character, code) ? 4f : 8f;
-        fitting += deltaTime;
+        fitting = Timing.TotalTime - lastUse > 0.3 ? deltaTime : fitting + deltaTime;
+        lastUse = Timing.TotalTime;
         Progress(character, fitting / needed);
         if (fitting < needed) { return true; }
         fitting = 0f;

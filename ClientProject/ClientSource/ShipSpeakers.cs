@@ -11,7 +11,10 @@ namespace NuclearReactorsDeluxe;
 // the chime, the siren) follow the same rule while they play: behind a shut door the reactor is a faint rumble.
 static class ShipSpeakers
 {
-    public sealed record Speaker(Hull Hull, Vector2 At);
+    public sealed record Speaker(Hull? Hull, Vector2 Offset)
+    {
+        public Vector2 WorldPosition => Hull != null ? new Vector2(Hull.WorldRect.X + Offset.X, Hull.WorldRect.Y + Offset.Y) : Offset;
+    }
 
     public sealed class Part(Speaker speaker, double startAt, float weight)
     {
@@ -43,7 +46,7 @@ static class ShipSpeakers
     static readonly float[] Weights = [1f];
     const float Range = 3000f;  // full volume out to 40 % of this: a speaker fills its own room
     static readonly List<Announcement> playing = [];
-    static readonly List<(SoundChannel Channel, Vector2 At, float Gain)> tracked = [];
+    static readonly List<(SoundChannel Channel, Hull? Hull, Vector2 Offset, float Gain, float Range)> tracked = [];
     static List<Speaker> speakers = [];
     static Submarine? placedIn;
     static float refresh;
@@ -56,8 +59,8 @@ static class ShipSpeakers
         var list = new List<Speaker>();
         void Add(Hull hull, float x)
         {
-            var at = new Vector2(x, hull.WorldRect.Y - 28);
-            if (!list.Any(s => s.Hull == hull && Vector2.Distance(s.At, at) < 350f)) { list.Add(new Speaker(hull, at)); }
+            var offset = new Vector2(x - hull.WorldRect.X, -28f);
+            if (!list.Any(s => s.Hull == hull && Math.Abs(s.Offset.X - offset.X) < 350f)) { list.Add(new Speaker(hull, offset)); }
         }
         foreach (Item item in Item.ItemList.Where(i => i.Submarine == sub && i.CurrentHull != null))
         {
@@ -106,7 +109,9 @@ static class ShipSpeakers
         var (g, muffled) = Hearing(at, range);
         channel.Gain = gain * g;
         channel.Muffled = muffled;
-        tracked.Add((channel, at, gain));
+        Hull? hull = Hull.FindHull(at, null, true);
+        Vector2 offset = hull != null ? new Vector2(at.X - hull.WorldRect.X, at.Y - hull.WorldRect.Y) : at;
+        tracked.Add((channel, hull, offset, gain, range));
     }
 
     public static Announcement? Announce(Sound? sound, float gain, bool looping = false)
@@ -122,7 +127,8 @@ static class ShipSpeakers
         Vector2 ear = Ear;
         Hull? mine = Character.Controlled?.CurrentHull ?? Hull.FindHull(ear, null, true);
         var nearest = speakers
-            .Select(s => (s, d: mine == null ? Vector2.Distance(ear, s.At) : mine.GetApproximateDistance(ear, s.At, s.Hull, 5000f, 3f)))
+            .Where(s => s.Hull is not { Removed: true })
+            .Select(s => (s, d: mine == null ? Vector2.Distance(ear, s.WorldPosition) : mine.GetApproximateDistance(ear, s.WorldPosition, s.Hull!, 5000f, 3f)))
             .Where(x => x.d < float.MaxValue).OrderBy(x => x.d).Take(Weights.Length).ToList();
         for (int i = 0; i < nearest.Count; i++)
         {
@@ -152,27 +158,35 @@ static class ShipSpeakers
             }
             foreach (Part p in a.Parts)
             {
+                if (p.Speaker.Hull is { Removed: true }) { p.Channel?.FadeOutAndDispose(); continue; }
+                Vector2 at = p.Speaker.WorldPosition;
                 if (!p.Started && Timing.TotalTime >= p.StartAt)
                 {
                     p.Started = true;
-                    var (g, muffled) = Hearing(p.Speaker.At, Range);
-                    p.Channel = a.Sound.Play(a.Gain * a.Volume * p.Weight * g, Range, 1f, p.Speaker.At, muffle: muffled);
+                    var (g, muffled) = Hearing(at, Range);
+                    p.Channel = a.Sound.Play(a.Gain * a.Volume * p.Weight * g, Range, 1f, at, muffle: muffled);
                     if (p.Channel != null) { p.Channel.Looping = a.Looping; }
                 }
-                else if (p.Channel is { IsPlaying: true } c && p.Speaker.Hull != null && (check || deltaTime == 0f))
+                else if (p.Channel is { IsPlaying: true } c && p.Speaker.Hull != null)
                 {
-                    var (g, muffled) = Hearing(p.Speaker.At, Range);
-                    c.Gain = a.Gain * a.Volume * p.Weight * g;
-                    c.Muffled = muffled;
+                    c.Position = new Vector3(at, 0f);
+                    if (check || deltaTime == 0f)
+                    {
+                        var (g, muffled) = Hearing(at, Range);
+                        c.Gain = a.Gain * a.Volume * p.Weight * g;
+                        c.Muffled = muffled;
+                    }
                 }
                 else if (p.Channel is { IsPlaying: true } solo && p.Speaker.Hull == null) { solo.Gain = a.Gain * a.Volume; }
             }
         }
-        if (!check) { return; }
-        tracked.RemoveAll(t => !t.Channel.IsPlaying);
-        foreach (var (channel, at, gain) in tracked)
+        tracked.RemoveAll(t => !t.Channel.IsPlaying || t.Hull is { Removed: true });
+        foreach (var (channel, hull, offset, gain, range) in tracked)
         {
-            var (g, muffled) = Hearing(at, 1500f);
+            Vector2 at = hull != null ? new Vector2(hull.WorldRect.X + offset.X, hull.WorldRect.Y + offset.Y) : offset;
+            channel.Position = new Vector3(at, 0f);
+            if (!check) { continue; }
+            var (g, muffled) = Hearing(at, range);
             channel.Gain = gain * g;
             channel.Muffled = muffled;
         }
@@ -182,6 +196,7 @@ static class ShipSpeakers
     {
         foreach (Announcement a in playing) { a.Stop(); }
         playing.Clear();
+        foreach (var t in tracked) { t.Channel.FadeOutAndDispose(); }
         tracked.Clear();
         placedIn = null;
     }

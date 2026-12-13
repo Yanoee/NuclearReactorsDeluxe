@@ -20,16 +20,21 @@ static class AutoTest
     static Queue<SubmarineInfo>? subs;
     static StreamWriter? log;
     static bool consolesSaved;
+    static float triggerCheck;
 
     public static void Update(float deltaTime)
     {
         if (step >= 0) { Multiplayer(deltaTime); return; }
         if (subs == null)
         {
+            if (Screen.Selected != null && Screen.Selected != GameMain.MainMenuScreen) { return; }
+            if ((triggerCheck -= deltaTime) > 0f) { return; }
+            triggerCheck = 1f;
             string trigger = Path.Combine(ModDir, "nuc_autotest.txt");
             // Skip "press any key" after loading: the game only takes the key while its window is in front.
-            if (File.Exists(trigger)) { AccessTools.StaticFieldRefAccess<bool>(typeof(GameMain), "waitForKeyHit") = false; }
-            if (Screen.Selected == null || Screen.Selected != GameMain.MainMenuScreen || GameMain.GameScreen == null || !File.Exists(trigger)) { return; }
+            if (!File.Exists(trigger)) { return; }
+            AccessTools.StaticFieldRefAccess<bool>(typeof(GameMain), "waitForKeyHit") = false;
+            if (Screen.Selected != GameMain.MainMenuScreen || GameMain.GameScreen == null) { return; }
             string mode = File.ReadAllText(trigger).Trim();
             clicks = mode == "clicks";
             bool multiplayer = mode is "mp" or "clicks";

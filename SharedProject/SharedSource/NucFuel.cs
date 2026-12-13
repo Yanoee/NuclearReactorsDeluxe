@@ -116,7 +116,7 @@ public partial class NucFuel : ItemComponent
         foreach (Character c in Character.CharacterList.Where(c => !c.IsDead))
         {
             float near = 1f - Vector2.Distance(c.WorldPosition, cask.WorldPosition) / 800f;
-            if (near > 0f) { Radiation.Expose(c, 3000f * 3600f * near * near, 1f); }  // 3 Sv beside it
+            if (near > 0f) { Radiation.Expose(c, 3000f * 3600f * near * near, 1f, uncapped: true); }  // 3 Sv beside it
         }
         if (cask.CurrentHull is Hull room) { Radiation.Contaminate(room, 50f); }
     }
@@ -205,7 +205,7 @@ public partial class NucFuel : ItemComponent
     void Handle()
     {
         if (Fissioned && !item.HasTag(Tags.IgnoredByAI)) { item.AddTag(Tags.IgnoredByAI); }
-        if (!Fissioned || item.ParentInventory is not CharacterInventory { Owner: Character holder }) { return; }
+        if (!Fissioned || Shielded || InTongs || item.GetRootInventoryOwner() is not Character holder) { return; }
         Item? tongs = holder.HeldItems.FirstOrDefault(i => i.GetComponent<NucTongs>() is { Held: null });
         if (tongs?.OwnInventory?.TryPutItem(item, holder) == true) { return; }
         bool left = holder.Inventory.FindIndex(item) == holder.Inventory.FindLimbSlot(InvSlotType.LeftHand);

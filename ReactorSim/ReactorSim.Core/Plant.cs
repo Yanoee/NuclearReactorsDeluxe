@@ -117,7 +117,7 @@ public class Plant
     public double TurbineLowTime, ChargeHeat;  // s below the turbine trip limits; MW going into the accumulator
     public bool FaultDetected;                 // the game has a plant fault not yet repaired (the PLANT FAULT tile)
     public double OverdriveHeat;               // 0..1, at 1 overdrive is locked out until it cools to 0.2
-    public double PreviousTAvg = 300;
+    public double PreviousTAvg = 300, TAvgRate;
     public bool OverdriveCooling;
     public bool Melted => FuelDamage >= 1;
     public double StartupRate;                 // decades per minute, filtered like a real meter
@@ -289,7 +289,7 @@ public class Plant
         }
         bool blocked = RodBlock;
         double shutdownSpeed = 0.05;
-        if (ShutdownBankOut && !blocked) { ShutdownBank = Math.Min(1, ShutdownBank + shutdownSpeed * Dt); }
+        if (ShutdownBankOut && !blocked && HasPower) { ShutdownBank = Math.Min(1, ShutdownBank + shutdownSpeed * Dt); }
         if (!ShutdownBankOut) { ShutdownBank = Math.Max(0, ShutdownBank - shutdownSpeed * Dt); }
 
         // Out at 1 %/s, in at 1.5 %/s, half that in the last tenth at either end.
@@ -304,13 +304,12 @@ public class Plant
         {
             // Holds T-avg at 300 °C. It leads with the steam-vs-reactor mismatch so a load change doesn't wait for the temperature,
             // and eases off while power or T-avg are already moving the right way, so it doesn't overshoot and hunt.
-            double tAvgRate = (TAvg - PreviousTAvg) / Dt;
-            double error = (TAvgSetpoint - TAvg) - 20 * tAvgRate + 20 * (TurbineHeat + DumpHeat + ChargeHeat - CoreHeat) / RatedHeat - 3 * StartupRate;
+            double error = (TAvgSetpoint - TAvg) - 20 * TAvgRate + 20 * (TurbineHeat + DumpHeat + ChargeHeat - CoreHeat) / RatedHeat - 3 * StartupRate;
             speed = Math.Abs(error) < 0.5 ? 0 : Math.Clamp(0.004 * error, -AutoRodSpeed, AutoRodSpeed);
             if (speed > 0 && ((StartupRate > 1.5 && Power < 0.1) || ControlBank >= 0.9)) { speed = 0; }  // the startup-rate stop is for startups
             if (speed < 0 && ControlBank <= 0.1) { speed = 0; }
         }
-        if (speed > 0 && (blocked || (!InterlocksBypassed && ShutdownBank < 1))) { speed = 0; }  // nothing comes out until the central rod is all the way out
+        if (speed > 0 && (blocked || !HasPower || (!InterlocksBypassed && ShutdownBank < 1))) { speed = 0; }  // nothing comes out without power or until the central rod is out
         if (StickyRods) { speed /= 2; }
         ControlBank = Math.Clamp(ControlBank + speed * Dt, 0, 1);
     }
@@ -422,7 +421,7 @@ public class Plant
                 if (change > 0 && Power > 1.02) { change = 0; }  // the turbine never asks the reactor for more than ~100 %
                 // The turbine only takes what the core gives (AUTO, and by hand, where the rods lead): too little means low volts,
                 // not a drained, cooling plant. Only the old T-avg rod program (tests) lets the turbine lead.
-                if (change > 0 && (Automation || !AutoRods) && (Throttle * steamFlow > CoreHeat + 0.03 * RatedHeat || TAvg < TAvgSetpoint - 3)) { change = 0; }
+                if (change > 0 && (Automation || !AutoRods) && (Throttle * steamFlow > CoreHeat + 0.03 * RatedHeat || TAvg < RunbackTAvg)) { change = 0; }
                 if (AutoRods && ControlBank >= 0.89 && TAvg < TAvgSetpoint - 3) { change = Math.Min(change, -0.01 * Dt); }  // out of rod (xenon): back off, don't drain the plant
             }
             // Runback: short of steam the valve closes 5 %/s, unloading the turbine before it would trip.
@@ -476,6 +475,7 @@ public class Plant
     void StepPressurizer()
     {
         double expansion = 0.1 * (TAvg - PreviousTAvg);
+        TAvgRate = (TAvg - PreviousTAvg) / Dt;
         PreviousTAvg = TAvg;
         // The heaters warm the bubble at 6 °C/s: a cold plant takes under a minute to reach full pressure. Below that,
         // letdown and spray hold the pressure at what the bubble allows while the loop heats and swells.
@@ -500,40 +500,43 @@ public class Plant
     void Protect()
     {
         if (ProtectionDisabled) { return; }
-        if (Unlicensed > 0 && !ScramButton && !Flooded) { PreTrip = ""; return; }  // only a hand on the SCRAM button stops it
-        // Only what can't wait trips at once. The rest counts down first (PRE-TRIP), so the operator can still fix it:
-        // 8 s for flow and pressure, 15 s for temperatures and the steam generator.
-        string cause =
-            ScramButton ? "manual scram" :
-            Flooded ? "core flooded" :
-            Power > PowerCap + 0.1 ? "above the limp-mode limit" :
-            Power > 1.10 ? "high neutron power" :
-            // With the central rod all the way in, a rise is fuel going into the core multiplying the source, not a runaway.
-            StartupRate > 5 && ShutdownBank > 0.01 && Power is > 1e-6 and < 0.10 ? "high startup rate" :
-            HeatRemovalMargin < 1.0 && !TripsBypassed ? "heat removal margin gone" : "";
-        string fast = TripsBypassed ? "" :
-            Flow < 0.7 && Power > 0.15 ? "low coolant flow" :
-            PrimaryPressure > 16.6 ? "high primary pressure" :
-            PrimaryPressure < 13 && Power > 0.05 ? "low primary pressure" : "";
-        string slow = TripsBypassed ? "" :
-            THot > 330 ? "high T-hot" :
-            HeatRemovalMargin < 1.15 ? "low heat removal margin" :
-            SteamGeneratorLevel < 15 && Power > 0.05 ? "low steam generator level" : "";
-        string pending = ReactorTripped ? "" : fast != "" ? fast : slow;
-        if (pending == "") { PreTrip = ""; }
+        if (Unlicensed > 0 && !ScramButton && !Flooded) { PreTrip = ""; }
         else
         {
-            double delay = fast != "" ? 8 : 15;
-            PreTripLeft = (PreTrip == "" ? delay : Math.Min(PreTripLeft, delay)) - Dt;
-            PreTrip = pending;
-            if (PreTripLeft <= 0 && cause == "") { cause = pending; }
-        }
-        if (cause != "" && !ReactorTripped)
-        {
-            ReactorTripped = true;
-            TripCause = cause;
-            PreTrip = "";
-            ShutdownBankOut = false;  // the central rod switch drops to IN with the rods: a reset never pulls it by itself
+            // Only what can't wait trips at once. The rest counts down first (PRE-TRIP), so the operator can still fix it:
+            // 8 s for flow and pressure, 15 s for temperatures and the steam generator.
+            string cause =
+                ScramButton ? "manual scram" :
+                Flooded ? "core flooded" :
+                Power > PowerCap + 0.1 ? "above the limp-mode limit" :
+                Power > 1.10 ? "high neutron power" :
+                // With the central rod all the way in, a rise is fuel going into the core multiplying the source, not a runaway.
+                StartupRate > 5 && ShutdownBank > 0.01 && Power is > 1e-6 and < 0.10 ? "high startup rate" :
+                HeatRemovalMargin < 1.0 && !TripsBypassed ? "heat removal margin gone" : "";
+            string fast = TripsBypassed ? "" :
+                Flow < 0.7 && Power > 0.15 ? "low coolant flow" :
+                PrimaryPressure > 16.6 ? "high primary pressure" :
+                PrimaryPressure < 13 && Power > 0.05 ? "low primary pressure" : "";
+            string slow = TripsBypassed ? "" :
+                THot > 330 ? "high T-hot" :
+                HeatRemovalMargin < 1.15 ? "low heat removal margin" :
+                SteamGeneratorLevel < 15 && Power > 0.05 ? "low steam generator level" : "";
+            string pending = ReactorTripped ? "" : fast != "" ? fast : slow;
+            if (pending == "") { PreTrip = ""; }
+            else
+            {
+                double delay = fast != "" ? 8 : 15;
+                PreTripLeft = (PreTrip == "" ? delay : Math.Min(PreTripLeft, delay)) - Dt;
+                PreTrip = pending;
+                if (PreTripLeft <= 0 && cause == "") { cause = pending; }
+            }
+            if (cause != "" && !ReactorTripped)
+            {
+                ReactorTripped = true;
+                TripCause = cause;
+                PreTrip = "";
+                ShutdownBankOut = false;  // the central rod switch drops to IN with the rods: a reset never pulls it by itself
+            }
         }
 
         // Short of steam the accumulator takes over: the steam generator is isolated and the turbine keeps running.
@@ -595,7 +598,7 @@ public class Plant
         bool heatingUp = TAvg < TAvgSetpoint - 5 && TurbineTripped;
         // The control bank holds any core shut down by itself, so the central rod always comes straight out first.
         ShutdownBankOut = true;
-        AutoRods = Power >= 0.02 && !heatingUp && ShutdownBank >= 1;
+        AutoRods = (Power >= 0.02 || (!TurbineTripped && TAvg > 275)) && !heatingUp && ShutdownBank >= 1;
         if (ShutdownBank < 1) { ControlBankMove = 0; }
         else if (!AutoRods)
         {
@@ -608,7 +611,11 @@ public class Plant
         }
         else { ControlBankMove = 0; }
         // Roll the turbine as soon as it's hot enough: it takes the heat-up's overshoot instead of the rods burying it.
-        if (TurbineTripped && !ReactorTripped && ShutdownBank >= 1 && Power > 0.02 && SteamPressure > 5 && TAvg > 285) { StartTurbine(); }
+        if (TurbineTripped && !ReactorTripped && !InletShut && ShutdownBank >= 1 && Power > 0.02 && SteamPressure > 5 && TAvg > 285)
+        {
+            if (TurbineLimit < 0.05) { TurbineLimit = 1; }
+            StartTurbine();
+        }
     }
 
     // Cladding breaks above 800 °C (radioactive coolant); above 1,200 °C the fuel itself starts to melt. Either only after
@@ -638,7 +645,7 @@ public class Plant
     public bool SteamLeaking => (SteamLeak == 1 && !InletShut) || (SteamLeak == 2 && !CrossoverShut);
     public double LeakHeat;
 
-    public bool CanStartTurbine => TurbineTripped && !ReactorTripped && !InletShut && Power > 0.02 && (StartupRate > -0.1 || (ShutdownBank >= 1 && Power > 0.05)) && SteamPressure > 4 && TAvg > 285;
+    public bool CanStartTurbine => HasPower && TurbineTripped && !ReactorTripped && !InletShut && Power > 0.02 && (StartupRate > -0.1 || (ShutdownBank >= 1 && Power > 0.05)) && SteamPressure > 4 && TAvg > 285;
 
     public void StartTurbine()
     {

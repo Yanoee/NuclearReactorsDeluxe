@@ -111,14 +111,14 @@ static class MachineNoise
         float omega = (float)Math.Clamp(p.Omega, 0, 1.3);
         float pumps = (float)Math.Clamp(p.PumpFlow.Sum(), 0, 1.2);
         float electric = (float)Math.Clamp(p.ElectricOutput / Plant.RatedElectric, 0, 1.2);
-        Set(reactor, r, "mach_hum", 0.35f * electric * plant, Math.Max(0.5f, omega), 900f, deltaTime);
-        Set(reactor, r, "mach_turbine", 1f * MathF.Pow(omega, 0.7f) * plant, 0.25f + 0.75f * omega, 1500f, deltaTime);
-        Set(reactor, r, "mach_whine", 0.6f * Math.Clamp((omega - 0.3f) / 0.7f, 0f, 1f) * plant, 0.6f + 0.6f * omega, 1200f, deltaTime);
-        Set(reactor, r, "mach_pump", 0.35f * Math.Min(1f, pumps) * plant, 0.6f + 0.4f * pumps, 1000f, deltaTime);
-        Set(reactor, r, "mach_flow", 0.25f * (float)Math.Clamp(p.Flow, 0, 1.2) * plant, 1f, 800f, deltaTime);
-        Set(reactor, r, "mach_steam", p.ReliefValveOpen ? 0.8f : 0.6f * (float)Math.Clamp(p.SteamDump, 0, 1), 1f, 2000f, deltaTime);
-        Set(reactor, r, "mach_diesel", reactor.GeneratorRunning ? 0.9f : 0f, 1f, 2500f, deltaTime);
-        Set(reactor, r, "mach_room", reactor.PowerSource != "NONE" ? 0.3f : 0f, 1f, 1500f, deltaTime);  // the room's own fans and pumps: gone on a dark boat
+        Set(reactor, r, "mach_hum", 0.30f * electric * plant, Math.Max(0.5f, omega), 900f, deltaTime);
+        Set(reactor, r, "mach_turbine", 0.78f * MathF.Pow(omega, 0.7f) * plant, 0.25f + 0.75f * omega, 1500f, deltaTime);
+        Set(reactor, r, "mach_whine", 0.50f * Math.Clamp((omega - 0.3f) / 0.7f, 0f, 1f) * plant, 0.6f + 0.6f * omega, 1200f, deltaTime);
+        Set(reactor, r, "mach_pump", 0.32f * Math.Min(1f, pumps) * plant, 0.6f + 0.4f * pumps, 1000f, deltaTime);
+        Set(reactor, r, "mach_flow", 0.22f * (float)Math.Clamp(p.Flow, 0, 1.2) * plant, 1f, 800f, deltaTime);
+        Set(reactor, r, "mach_steam", p.ReliefValveOpen ? 0.70f : 0.52f * (float)Math.Clamp(p.SteamDump, 0, 1), 1f, 2000f, deltaTime);
+        Set(reactor, r, "mach_diesel", reactor.GeneratorRunning ? 0.72f : 0f, 1f, 2500f, deltaTime);
+        Set(reactor, r, "mach_room", reactor.PowerSource != "NONE" ? 0.26f : 0f, 1f, 1500f, deltaTime);  // the room's own fans and pumps: gone on a dark boat
 
         Vector2 at = reactor.Item.WorldPosition;
         Vector2 Near() => at + new Vector2(Rand.Range(-220f, 220f), Rand.Range(-70f, 70f));
@@ -130,33 +130,37 @@ static class MachineNoise
             r.TurbineTripped = p.TurbineTripped;
             if (!p.TurbineTripped)
             {
-                ShipAlarms.Play("steam_burst", 0.6f, at, 1500f);
-                ShipAlarms.Play("mach_start", 1f, at, 1800f);
+                ShipAlarms.Play("steam_burst", 0.75f, at, 1800f);
+                ShipAlarms.Play("mach_start", 1f, at, 2500f);
             }
             else if (omega > 0.5f) { ShipAlarms.Play("mach_rundown", 0.6f, at, 1500f); }
         }
 
         // Rods: the drive mechanism ratchets while the bank moves; the central rod swells out with a rumble and goes back in
         // with a hit; on a scram the central rod's fall is the one sound (the clip). A couple of seconds later the steam lines blow down.
-        if (Math.Abs(p.ControlBank - r.Rods) > 0.002 && !p.ReactorTripped) { r.RodsMoving = 0.3f; }
+        if (Math.Abs(p.ControlBank - r.Rods) > 0.0002 && !p.ReactorTripped) { r.RodsMoving = 0.3f; }
         r.Rods = p.ControlBank;
         r.RodsMoving -= deltaTime;
         Set(reactor, r, "rod_drive", r.RodsMoving > 0f ? 0.35f : 0f, 1f, 900f, deltaTime * 4f);
-        if (Rising(ref r.Tripped, p.ReactorTripped))
+        bool trippedNow = Rising(ref r.Tripped, p.ReactorTripped);
+        if (trippedNow)
         {
             r.Rods = p.ControlBank;
             if (p.SteamPressure > 2) { r.ReleaseIn = 2f; }
         }
         bool wasOut = r.CtrOut;
-        if (Rising(ref r.CtrOut, p.ShutdownBank >= 1) && p.Canisters > 0) { ShipAlarms.Play("reactor_start", 0.9f, at, 1500f); }  // a start-up begins
-        if (wasOut && !r.CtrOut) { ShipAlarms.Play("ctr_rod_in", 0.9f, at, 1500f); }
+        if (Rising(ref r.CtrOut, p.ShutdownBank >= 1) && p.Canisters > 0) { ShipAlarms.Play("reactor_start", 1f, at, 2400f); }  // a start-up begins
+        if ((wasOut && !r.CtrOut) || (trippedNow && !wasOut && (p.ShutdownBank > 0.05 || p.ControlBank > 0.05)))
+        {
+            ShipAlarms.Play("ctr_rod_in", 1f, at, 2500f);
+        }
 
         // Steam: a burst as the relief valve or the dump opens, little hisses off the pipework now and then, and a rarer
         // blow-off from a relief valve, more often when the steam runs high.
         bool venting = Venting(p);
-        if (venting && !r.Venting) { ShipAlarms.Play("steam_burst", 0.7f, at, 1500f); }
+        if (venting && !r.Venting) { ShipAlarms.Play("steam_burst", 0.65f, at, 1500f); }
         r.Venting = venting;
-        if (r.ReleaseIn > 0f && (r.ReleaseIn -= deltaTime) <= 0f) { ShipAlarms.Play("steam_release", 0.9f, Near(), 1800f); }
+        if (r.ReleaseIn > 0f && (r.ReleaseIn -= deltaTime) <= 0f) { ShipAlarms.Play("steam_release", 0.75f, Near(), 1800f); }
         if (p.SteamPressure > 2)
         {
             if ((r.NextHiss -= deltaTime) <= 0f) { r.NextHiss = Rand.Range(12f, 40f); ShipAlarms.Play("steam_hiss", Rand.Range(0.25f, 0.45f), Near(), 1000f); }
@@ -195,5 +199,17 @@ static class MachineNoise
         channel.Muffled = r.Muffled;
         channel.Gain += (gain * r.Hear - channel.Gain) * Math.Min(1f, deltaTime * 2f);
         channel.FrequencyMultiplier = Math.Clamp(channel.FrequencyMultiplier + (pitch - channel.FrequencyMultiplier) * Math.Min(1f, deltaTime * 2f), 0.3f, 2f);
+    }
+
+    public static void DisposeAll()
+    {
+        foreach (Running r in running.Values)
+        {
+            foreach (SoundChannel channel in r.Loops.Values) { channel.FadeOutAndDispose(); }
+        }
+        running.Clear();
+        strides.Clear();
+        breath?.FadeOutAndDispose();
+        breath = null;
     }
 }

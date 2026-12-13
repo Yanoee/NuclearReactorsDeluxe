@@ -7,7 +7,7 @@
 // @paper r,g,b   tints the pages. The binder is Items/Handbook/<book>_board.png, if there is one
 @paper 244,236,230
 @title CREW MANUAL LSA & FFA
-@subtitle LIFE-SAVING AND FIRE-FIGHTING  ·  YOU LIVE NEXT TO A REACTOR
+@subtitle LIFE-SAVING AND FIRE-FIGHTING  ·  REV. 5
 For every hand aboard, whatever your rate. You aren't paid to understand the reactor. You still live next to it.
 Read the first two chapters. The rest is for when it's on fire.
 >> doodles by engineering. complaints to the captain. the captain did the shark
@@ -66,7 +66,7 @@ Get out. The fixed suppression counts down and floods it. Chapter 3.
 ## The reactor room is flooding
 Hot fuel and water blow up. Get clear, then tell an engineer.
 ## There's a canister on the deck
-Don't touch it. Don't kick it. Clear the compartment and get an engineer with tongs.
+Don't touch it bare-handed (it burns and drops). Clear the compartment and get an engineer with Fuel Tongs — clicking the Cask or Cooling Chamber while holding loaded tongs drops it straight in.
 ## The lights go out
 Tell an engineer. The reactor's own lamp over the generator is the one to look for.
 @doodle evil | 200

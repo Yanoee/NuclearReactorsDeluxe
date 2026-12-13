@@ -70,7 +70,7 @@ const DATA = {
    "id": "nuc_cask",
    "name": "Spent Fuel Cask",
    "group": "Fuel",
-   "text": "Lead-lined drum for eight canisters. Shields spent fuel, but doesn't cool it: a hot canister cooks the lining."
+   "text": "Lead-lined, water-filled drum for eight canisters. Shields spent fuel and cools a hot canister in 2-3 minutes, though hot fuel wears the lining. Keep total fissile load at 6 or under to prevent a criticality flash."
   },
   {
    "id": "nuc_coolchamber",
@@ -82,19 +82,19 @@ const DATA = {
    "id": "nuc_tongs",
    "name": "Fuel Tongs",
    "group": "Fuel",
-   "text": "Long-reach tongs. The only safe way to move a used canister: put it in their jaws and they hold it out in front of you."
+   "text": "Long-reach tongs. The only safe way to move a used canister: put it in their jaws, and click a Cask or Cooling Chamber to place it straight inside."
   },
   {
    "id": "nuc_hazmat",
    "name": "NUC-3 Hazmat Coverall",
    "group": "Radiation Gear",
-   "text": "PVC coverall, boots, gloves and a gas mask. With an oxygen tank it's sealed against dust and smoke. Takes some of the heat off a fire. No help against the core's gamma."
+   "text": "PVC coverall, boots, gloves and a gas mask. Sealed against 95 % of dust on its air bottle, takes 40 % off burn, and stops 40 % of gamma."
   },
   {
    "id": "nuc_hazmat_heavy",
    "name": "NUC-7 Liquidator Suit",
    "group": "Radiation Gear",
-   "text": "Rubber coverall under a lead vest, with a full-face mask and air pack. Stops almost all dust, some gamma and most of a fire's heat, but it gets hot fast."
+   "text": "Rubber coverall under a lead vest, with a full-face mask and air pack. Stops 98 % of dust on air, 80 % of gamma, and 75 % of burn, but builds heat stress fast."
   },
   {
    "id": "nuc_oxygentank",
@@ -202,7 +202,7 @@ const DATA = {
    "id": "nuc_sprayer",
    "name": "Decon Lance",
    "group": "Medical And Decon",
-   "text": "Hand piece of the sprayer pack. Aim and use it to wash contamination off a room and anyone in the spray."
+   "text": "Hand piece of the sprayer pack. Hold LMB to wash away glowing contamination dust in rooms and clean other crewmates in the spray."
   },
   {
    "id": "nuc_wastebag",

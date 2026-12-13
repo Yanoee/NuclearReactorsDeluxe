@@ -32,9 +32,10 @@ public partial class Plugin : IBarotraumaPlugin
         PluginServiceProvider.GetService<IItemComponentRegistrar>().RegisterItemComponent<NucTongs>();
         PluginServiceProvider.GetService<IItemComponentRegistrar>().RegisterItemComponent<NucSuitLocker>();
         PluginServiceProvider.GetService<IItemComponentRegistrar>().RegisterItemComponent<NucSprayBottle>();
+        PluginServiceProvider.GetService<IItemComponentRegistrar>().RegisterItemComponent<NucWaste>();
         PluginServiceProvider.GetService<IHarmonyProvider>().PatchAll();
         var hooks = PluginServiceProvider.GetService<ISimpleHookService>();
-        hooks.RegisterHook<PluginRoundStartedDelegate>(_ => { MetalFire.Blazes.Clear(); Radiation.Forget(); PrintReactors(); });
+        hooks.RegisterHook<PluginRoundStartedDelegate>(_ => { MetalFire.Clear(); Radiation.Forget(); PrintReactors(); });
         hooks.RegisterHook<PluginOnPreUpdateDelegate>(Radiation.Update);
         hooks.RegisterHook<PluginOnPreUpdateDelegate>(MetalFire.Update);
         Net.Init();
@@ -49,9 +50,11 @@ public partial class Plugin : IBarotraumaPlugin
     }
 
     public partial void InitProjectSpecific();
+    partial void DisposeProjectSpecific();
 
     public void Dispose()
     {
+        DisposeProjectSpecific();
 #if DEBUG
         DebugConsole.DeregisterCommand("nuc_reactors");
         DebugConsole.DeregisterCommand("nuc_radiation");

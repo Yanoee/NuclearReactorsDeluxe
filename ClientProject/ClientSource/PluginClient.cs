@@ -7,10 +7,26 @@ public partial class Plugin
 {
     public partial void InitProjectSpecific()
     {
-        PluginServiceProvider.GetService<ISimpleHookService>().RegisterHook<PluginOnPreUpdateDelegate>(AutoTest.Update);
-        PluginServiceProvider.GetService<ISimpleHookService>().RegisterHook<PluginOnPreUpdateDelegate>(ShipAlarms.Update);
-        PluginServiceProvider.GetService<ISimpleHookService>().RegisterHook<PluginOnPreUpdateDelegate>(MachineNoise.Update);
-        PluginServiceProvider.GetService<ISimpleHookService>().RegisterHook<PluginHandleEscapeKeyDelegate>(NucHandbook.CloseOnEscape);
+        var hooks = PluginServiceProvider.GetService<ISimpleHookService>();
+        hooks.RegisterHook<PluginRoundStartedDelegate>(_ => { NucPart.ResetGame(); NavBridge.Reset(); NucHandbook.ResetOpen(); });
+        hooks.RegisterHook<PluginOnPreUpdateDelegate>(AutoTest.Update);
+        hooks.RegisterHook<PluginOnPreUpdateDelegate>(ShipAlarms.Update);
+        hooks.RegisterHook<PluginOnPreUpdateDelegate>(MachineNoise.Update);
+        hooks.RegisterHook<PluginHandleEscapeKeyDelegate>(NucHandbook.CloseOnEscape);
+        hooks.RegisterHook<PluginHandleEscapeKeyDelegate>(NavBridge.CloseOnEscape);
+        hooks.RegisterHook<PluginHandleEscapeKeyDelegate>(NucReactor.CloseFlangeOnEscape);
+    }
+
+    partial void DisposeProjectSpecific()
+    {
+        ShipAlarms.DisposeAll();
+        MachineNoise.DisposeAll();
+        RadDust.DisposeResources();
+        NucReactor.DisposeClientResources();
+        NucTongs.DisposeKit();
+        NucHandbook.DisposeResources();
+        NucPart.ResetGame();
+        NavBridge.Reset();
     }
 }
 

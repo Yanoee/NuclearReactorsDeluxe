@@ -32,10 +32,10 @@ public partial class NucReactor
     readonly Dictionary<string, float> shown = [];  // knob angles and cover lifts as drawn, easing to where they should be
     // The generator's pull starter: -1 when nobody is pulling, else the good pulls so far (three start it).
     int genPulls = -1;
-    double genSince, genStarted = -9;
+    double genSince, genLastPull, genStarted = -9;
 
     // No power on the plant: every lamp and display on the console is out.
-    static bool blackout;
+    bool blackout => PowerSource == "NONE";
 
     internal static class BoardArt
     {
@@ -333,10 +333,13 @@ public partial class NucReactor
     [HarmonyLib.HarmonyPatch(typeof(Inventory), nameof(Inventory.DrawFront))]
     static class TipOverSlots
     {
-        static void Postfix(SpriteBatch spriteBatch)
+        static void Postfix(Inventory __instance, SpriteBatch spriteBatch)
         {
-            if (tipOn is var (reactor, rect)) { reactor.DrawBoardTip(spriteBatch, rect); }
-            tipOn = null;
+            if (tipOn is var (reactor, rect) && __instance == reactor.item.OwnInventory)
+            {
+                reactor.DrawBoardTip(spriteBatch, rect);
+                tipOn = null;
+            }
         }
     }
 
@@ -354,7 +357,7 @@ public partial class NucReactor
         Engraved(d, font, "CENTRAL ROD", 140, 52);
         Rotary(d, font, 80, 114, 24, ["IN", "OUT"], p.ShutdownBankOut ? 1 : 0,
             "CENTRAL ROD\nOut before the other rods, all the way. In with a scram.",
-            () => { Act(Do.CentralRod, !p.ShutdownBankOut); Click("ui_switch"); }, manual && !p.ReactorTripped);
+            () => { Act(Do.CentralRod, !p.ShutdownBankOut); Click("ui_switch"); }, manual && !p.ReactorTripped && (!blackout || p.ShutdownBankOut));
         Pointed(d, "ctr", 56, 90, 104, 138);
         bool moving = p.ShutdownBank > 0.002 && p.ShutdownBank < 0.998, blink = Timing.TotalTime % 0.8 < 0.4;
         Pilot(d, font, 168, 106, LampGreen, p.ShutdownBank <= 0.002 || moving && !p.ShutdownBankOut && blink, "IN");
@@ -364,7 +367,7 @@ public partial class NucReactor
         if (HasRegulator)
         {
             Rotary(d, font, 318, 114, 24, ["MAN", "AUTO"], AutoTemp ? 1 : 0, "AUTO\nThe regulator takes the rods and holds T-avg.",
-                () => { Act(Do.Auto, !AutoTemp); Click("ui_switch"); });
+                () => { Act(Do.Auto, !AutoTemp); Click("ui_switch"); }, !blackout || AutoTemp);
             Readout(d, 360, 92, 450, 132, $"{p.TAvgSetpoint:0}", LampRed, 3, "T-AVG SETPOINT\nWhat AUTO holds, 290 to 310 °C.");
             Arrows(d, 456, 92, "T-AVG SETPOINT\nOne degree a click.", () => Act(Do.Setpoint, (float)p.TAvgSetpoint + 1), () => Act(Do.Setpoint, (float)p.TAvgSetpoint - 1), true);
             Say(d, font, "T-AVG SET °C", 405, 146, 9, Print);
@@ -375,12 +378,12 @@ public partial class NucReactor
         Seam(d, 168);
         Engraved(d, font, "SCRAM RESET", 105, 178);
         Lens(d, font, 66, 200, 78, LampAmber, p.ReactorTripped && Timing.TotalTime % 1.6 < 1.1, "RESET",
-            "SCRAM RESET\nClears a scram once its cause is gone. Dark: nothing to clear.", () => Act(Do.Reset), p.ReactorTripped || !PowerOn);
+            "SCRAM RESET\nClears a scram once its cause is gone. Dark: nothing to clear.", () => Act(Do.Reset), !blackout && (p.ReactorTripped || !PowerOn));
         Pointed(d, "reset", 66, 200, 144, 278);
         Say(d, pen, "lit = reset possible", 105, 294, 14, Ink2);
         Engraved(d, font, "OVERDRIVE", 270, 178);
         Rotary(d, font, 240, 238, 24, ["NORM", "120%"], p.Overdrive > 1 ? 1 : 0, "OVERDRIVE\nExtra output for a short spell. Wears the reactor.",
-            () => { Act(Do.Overdrive, !(p.Overdrive > 1)); Click("ui_switch"); }, !p.OverdriveCooling);
+            () => { Act(Do.Overdrive, !(p.Overdrive > 1)); Click("ui_switch"); }, (!p.OverdriveCooling && !blackout) || p.Overdrive > 1);
         Pilot(d, font, 306, 232, LampAmber, p.Overdrive > 1, p.OverdriveCooling ? "COOLING" : "ON");
         Taped(d, pen, 360, 190, 530, 296, -2, "RESTART:", "1. RESET", "2. CTR ROD OUT", "3. RODS UP SLOW", "(watch SUR!)");
 
@@ -407,7 +410,7 @@ public partial class NucReactor
         float kx = 70, ky = 510;
         Shadow(d, kx, ky, kx + 64, ky + 30, 3);
         Part(d, BoardArt.KeyUp, kx, ky, kx + 64, ky + 30);
-        Say(d, font, p.TripsBypassed ? "ON" : "OFF", kx + 32, ky + 15, 11, p.TripsBypassed ? LampRed : LampWhite);
+        Say(d, font, p.TripsBypassed ? "ON" : "OFF", kx + 32, ky + 15, 11, p.TripsBypassed ? LampRed : new Color(255, 220, 140));
         Guard(d, "battle", kx - 4, ky - 4, kx + 68, ky + 34, battleCoverOpen || p.TripsBypassed);
         Hit(d, kx - 4, ky - 4, kx + 68, ky + 34, "BATTLE SHORT\nEvery automatic trip off. Lift the cover, then the key.", () =>
         {
@@ -525,10 +528,10 @@ public partial class NucReactor
         Readout(d, 310, 286, 400, 314, batteries.Count == 0 ? "" : $"{batteries.Average(b => b.ChargePercentage):0}", LampRed, 3, $"SUB BATTERIES %\n{batteries.Count} on the grid. SKALA POWER lists them.");
         Say(d, font, "SUB BATT %", 406, 300, 9, Print, -1);
         if (PowerSource == "NONE" && Timing.TotalTime % 0.8 < 0.45) { Say(d, pen, "NO POWER!", 250, 300, 18, LampRed); }
-        Rotary(d, font, 512, 296, 12, ["OPEN", "SHUT"], ShipPower ? 1 : 0,
+        Rotary(d, font, 496, 296, 12, ["OPEN", "SHUT"], ShipPower ? 1 : 0,
             "SHIP POWER BREAKER\nShut: the pumps may run on the sub's batteries. Open: they need the turbine or the generator.",
             () => { Act(Do.ShipPower, !ShipPower); Click("ui_switch"); });
-        Say(d, font, "SHIP PWR", 512, 318, 8, Print);
+        Say(d, font, "SHIP PWR", 496, 318, 8, Print);
 
         Seam(d, 330);
         Engraved(d, font, "FIXED FIRE SUPPRESSION", 290, 340);
@@ -574,8 +577,8 @@ public partial class NucReactor
         Say(d, font, "CIRCLE WILLIAM", 92, 538, 8, Print);
 
         // SEA FLOOD on its stainless plate: lift the guard, then hold the key 3 s.
-        Part(d, BoardArt.Steel, 166, 466, 372, 544);
-        Engraved(d, font, "SEA FLOOD · CORE LOST", 269, 472, red: true, size: 9);
+        Part(d, BoardArt.Steel, 166, 466, 376, 544);
+        Engraved(d, font, "SEA FLOOD · CORE LOST", 271, 472, red: true, size: 9);
         Part(d, BoardArt.Drum, 182, 496, 242, 520);
         d.Box(188, 500, 236, 516, p.Flooded ? new Color(150, 24, 18) : new Color(40, 150, 90));
         Say(d, font, p.Flooded ? "FLOODED" : "DRY", 212, 508, 10, LampWhite);
@@ -585,8 +588,8 @@ public partial class NucReactor
         if (floodHold > 0) { d.Circle(296, 508, 17, LampRed * 0.9f, 4 * floodHold / 3f + 1); }
         Guard(d, "flood", 278, 492, 314, 526, floodCoverOpen || p.Flooded);
         Hit(d, 276, 476, 316, 528, floodTip, () => { if (!floodCoverOpen && !p.Flooded) { floodCoverOpen = true; Click("ui_guard"); } }, !p.Flooded);
-        Say(d, font, "LIFT", 340, 502, 8, Print);
-        Say(d, font, "HOLD 3 s", 340, 514, 8, Print);
+        Say(d, font, "LIFT", 346, 502, 8, Print);
+        Say(d, font, "HOLD 3 s", 346, 514, 8, Print);
 
         // Lamp test and the dimmer, on a dark plate in the corner.
         Part(d, BoardArt.Steel, 384, 466, 518, 544, new Color(120, 124, 126));
@@ -607,6 +610,7 @@ public partial class NucReactor
     {
         if (GeneratorRunning) { Act(Do.Generator); Click("ui_lever"); genPulls = -1; return; }
         if (genPulls < 0) { genPulls = 0; genSince = Timing.TotalTime; }
+        genLastPull = Timing.TotalTime;
         bool good = Math.Abs(GenNeedle - 0.5f) < GreenHalf;
         ShipAlarms.Play("gen_crank", good ? 0.9f : 0.4f);
         if (!good) { return; }
@@ -642,7 +646,7 @@ public partial class NucReactor
     {
         boardTip = null;
         lampTest = false;
-        if (genPulls >= 0 && (Timing.TotalTime - genSince > 15 || GeneratorRunning || !GeneratorTanks.Any())) { genPulls = -1; }  // gave up
+        if (genPulls >= 0 && (Timing.TotalTime - genLastPull > 15 || GeneratorRunning || !GeneratorTanks.Any())) { genPulls = -1; }  // gave up
         if (!PlayerInput.PrimaryMouseButtonHeld() && pressing != "") { Click(pressSound == "ui_latch" ? "ui_unlatch" : "ui_pop"); pressing = ""; pressed = default; }
         if (GUI.MouseOn != c) { floodHold = 0; return; }
         Vector2 mouse = PlayerInput.MousePosition;

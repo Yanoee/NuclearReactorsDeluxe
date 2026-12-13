@@ -10,9 +10,9 @@ sealed class Ink(SpriteBatch sb, Rectangle area, float width, float height)
 {
     public readonly SpriteBatch Batch = sb;
     public readonly Rectangle Area = area;
-    public readonly float Scale = Math.Min(area.Width / width, area.Height / height);
-    readonly Vector2 origin = new(area.X + (area.Width - width * Math.Min(area.Width / width, area.Height / height)) / 2,
-                                  area.Y + (area.Height - height * Math.Min(area.Width / width, area.Height / height)) / 2);
+    public readonly float Scale = Math.Max(0.001f, Math.Min(area.Width / width, area.Height / height));
+    readonly Vector2 origin = new(area.X + (area.Width - width * Math.Max(0.001f, Math.Min(area.Width / width, area.Height / height))) / 2,
+                                  area.Y + (area.Height - height * Math.Max(0.001f, Math.Min(area.Width / width, area.Height / height))) / 2);
 
     public static readonly Color Text = new(200, 212, 210), Dim = new(120, 132, 132), Amber = new(255, 176, 40), Red = new(230, 60, 46),
         Green = new(90, 220, 120), Teal = new(70, 200, 230), Hot = new(235, 110, 50), Cold = new(70, 140, 235), Steam = new(210, 214, 220),

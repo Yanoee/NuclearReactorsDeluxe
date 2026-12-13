@@ -55,9 +55,36 @@ public partial class NucHandbook
     int side = -1;  // what At() maps: -1 the whole book, 0 the left page, 1 the right page
     Vector2 origin;
 
+    protected override void RemoveComponentSpecific()
+    {
+        base.RemoveComponentSpecific();
+        if (reading == this) { reading = null; }
+        open = false;
+    }
+
+    public static void ResetOpen()
+    {
+        if (reading != null) { reading.open = false; reading = null; }
+    }
+
+    public static void DisposeResources()
+    {
+        ResetOpen();
+        texture?.Dispose(); texture = null;
+        doodles?.Dispose(); doodles = null;
+        foreach (Built b in books.Values) { b.Board?.Dispose(); }
+        books.Clear();
+        if (layout != null) { foreach (var f in new[] { layout.Body, layout.Bold, layout.Head, layout.Pen }) { f.Dispose(); } layout = null; }
+        if (screen != null) { foreach (var f in new[] { screen.Body, screen.Bold, screen.Head, screen.Pen }) { f.Dispose(); } screen = null; }
+    }
+
     public override void Update(float deltaTime, Camera cam)
     {
-        if (open && Character.Controlled?.HasEquippedItem(item) != true) { open = false; }
+        if (open && Character.Controlled?.HasEquippedItem(item) != true)
+        {
+            open = false;
+            if (reading == this) { reading = null; }
+        }
     }
 
     public override void UpdateHUDComponentSpecific(Character character, float deltaTime, Camera cam)
@@ -93,7 +120,13 @@ public partial class NucHandbook
         ShipAlarms.Play(open ? "book_open" : "book_close", 0.7f);
         if (!open) { return; }
         try { Load(); }
-        catch (Exception e) { Plugin.DebugConsole.NewMessage($"[NUC] handbook failed to load: {e.Message}", Color.Red); }
+        catch (Exception e)
+        {
+            open = false;
+            reading = null;
+            Plugin.DebugConsole.NewMessage($"[NUC] handbook failed to load: {e.Message}", Color.Red);
+            return;
+        }
         frame ??= new GUICustomComponent(new RectTransform(Vector2.One, GUI.Canvas), (sb, _) => Draw(sb)) { CanBeFocused = true };
         turn = 1f;
     }

@@ -56,6 +56,17 @@ public partial class NucDosimeter : ItemComponent
         else if (Rate > 0.1f && muted <= 0f) { beep = Rate > 10f ? 0.5f : 4f; Beep(1); }
     }
 
+    public void SyncReading(float value)
+    {
+        if (value < Reading - 0.5f)
+        {
+            windowStart = value;
+            window = 0f;
+            if (value <= 0f) { Rate = 0f; }
+        }
+        Reading = value;
+    }
+
     public override bool Use(float deltaTime, Character? character = null)
     {
         if (character == null) { return false; }
@@ -65,6 +76,9 @@ public partial class NucDosimeter : ItemComponent
         if (held > 3f && held - deltaTime <= 3f && character.GetSkillLevel("medical".ToIdentifier()) >= 30f)
         {
             Reading = 0f;
+            windowStart = 0f;
+            window = 0f;
+            Rate = 0f;
             Note.Show(character, "DOSIMETER CLEARED");
         }
         return true;
@@ -101,6 +115,7 @@ public partial class NucAlphaProbe : ItemComponent
 public partial class NucSampleKit : ItemComponent
 {
     float drawing;
+    double lastUse;
 
     public NucSampleKit(Item item, ContentXElement element) : base(item, element) { }
 
@@ -110,7 +125,8 @@ public partial class NucSampleKit : ItemComponent
         var reactor = Item.ItemList.Select(i => i.GetComponent<NucReactor>())
             .FirstOrDefault(r => r is { FullMode: true, Plant: not null } && Vector2.Distance(r.Item.WorldPosition, character.WorldPosition) < 450f);
         if (reactor?.Plant is not ReactorSim.Plant p) { return false; }
-        drawing += deltaTime;
+        drawing = Timing.TotalTime - lastUse > 0.3 ? deltaTime : drawing + deltaTime;
+        lastUse = Timing.TotalTime;
         if (drawing < 5f) { return true; }
         drawing = 0f;
         if (!Net.IsClient) { item.Condition -= item.MaxCondition * 0.1f; }
@@ -176,7 +192,8 @@ public partial class NucStill : ItemComponent
     [Serialize(0f, IsPropertySaveable.Yes)]
     public float Progress { get; set; }
 
-    public bool Running { get; private set; }
+    [Serialize(false, IsPropertySaveable.No)]
+    public bool Running { get; set; }
 
     public NucStill(Item item, ContentXElement element) : base(item, element) { IsActive = true; }
 

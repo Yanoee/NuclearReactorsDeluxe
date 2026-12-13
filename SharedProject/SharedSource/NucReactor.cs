@@ -76,6 +76,9 @@ public partial class NucReactor : Reactor
     [Serialize(0, IsPropertySaveable.No)]
     public int HeavyWaterSlots { get; set; }
 
+    [Serialize(0, IsPropertySaveable.No)]
+    public int VentFilter { get; set; }
+
     public string Placement { get; private set; } = "as saved";
 
     public NucReactor(Item item, ContentXElement element) : base(item, element) { }
@@ -132,6 +135,7 @@ public partial class NucReactor : Reactor
         Hafnium = item.GetUpgrade("nuc_hafnium".ToIdentifier())?.Level ?? 0;
         HeavyWaterSlots = item.GetUpgrade("nuc_heavywater".ToIdentifier())?.Level ?? 0;
         FuelLicence = item.GetUpgrade("nuc_fuellicence".ToIdentifier())?.Level ?? 0;
+        VentFilter = item.GetUpgrade("nuc_ventfilter".ToIdentifier())?.Level ?? 0;
     }
 
     // The sub's contamination and dirty suits, saved with the reactor so a save or the next campaign round keeps them.

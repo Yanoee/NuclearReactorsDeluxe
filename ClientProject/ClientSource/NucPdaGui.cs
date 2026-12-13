@@ -31,9 +31,11 @@ public partial class NucPda
     {
         refreshers.Clear();
         apps.Clear();
+        alarmsShown = diagShown = "";
+        logShown = -1;
         new GUICustomComponent(new RectTransform(Vector2.One, GuiFrame.RectTransform), (sb, c) =>
             ConsoleArt.Draw(sb, c.Rect, Case, null, ConsoleArt.Texture("pda_case.png"))) { CanBeFocused = false };
-        int edge = (int)(Case.Border * Math.Max(0.6f, ConsoleArt.Scale)) - 6;
+        int edge = (int)(Case.Border * Math.Max(0.6f, GUI.Scale)) - 6;
         var content = new GUIFrame(new RectTransform(GuiFrame.Rect.Size - new Point(edge * 2), GuiFrame.RectTransform, Anchor.Center), style: null);
         CloseButton(GuiFrame, edge / 2);
         var layout = new GUILayoutGroup(new RectTransform(Vector2.One, content.RectTransform)) { Stretch = true, RelativeSpacing = 0.01f };
@@ -343,6 +345,10 @@ public partial class NucPda
 
     public static void ReopenAfterPutAway(GUIComponent frame)
     {
+        if (shownAt.Count > 16)
+        {
+            foreach (var old in shownAt.Keys.Where(k => Timing.TotalTime - shownAt[k] > 60).ToList()) { shownAt.Remove(old); }
+        }
         if (Timing.TotalTime - shownAt.GetValueOrDefault(frame, -9) > 0.5) { frame.Visible = true; }
         shownAt[frame] = Timing.TotalTime;
     }

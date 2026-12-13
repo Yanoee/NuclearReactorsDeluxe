@@ -17,7 +17,7 @@ public partial class NucPart
     static GUICustomComponent? frame;
     NucReactor? reactor;
     string code = "";
-    bool hint, pumping, clicked;
+    bool hint, pumping, clicked, released;
     Kind kind;
     float time, value, goal, held;
     int bolts, misses;
@@ -41,7 +41,7 @@ public partial class NucPart
         bolts = Part == "servo" ? 6 : 8;
         time = held = 0f;
         misses = 0;
-        pumping = clicked = false;
+        pumping = clicked = released = false;
         done.Clear();
         value = kind == Kind.Sealant ? 0.3f : kind == Kind.Knob ? Rand.Range(0f, 100f) : 0f;
         goal = kind switch { Kind.Bearing => Rand.Range(0f, 360f), Kind.Descale => Rand.Range(4f, 8f), Kind.Knob => Rand.Range(15f, 85f), _ => 0f };
@@ -114,9 +114,13 @@ public partial class NucPart
                 else if (value >= 1f) { Finish(false, "TOO MUCH PRESSURE: SEALANT BLOWN OUT"); }
                 break;
             case Kind.Descale:
-                if (PlayerInput.PrimaryMouseButtonHeld()) { pumping = true; held += deltaTime; }
+                if (!released)
+                {
+                    if (!PlayerInput.PrimaryMouseButtonHeld()) { released = true; }
+                }
+                else if (PlayerInput.PrimaryMouseButtonHeld()) { pumping = true; held += deltaTime; }
                 else if (pumping) { Finish(MathF.Abs(held - goal) < 1.2f, MathF.Abs(held - goal) < 1.2f ? "TUBES CLEAN" : held < goal ? "STOPPED EARLY: SCALE STILL IN" : "PUMPED TOO LONG: ATE THE PIPE"); }
-                if (held > goal + 2.5f) { Finish(false, "PUMPED TOO LONG: ATE THE PIPE"); }
+                if (playing == this && held > goal + 2.5f) { Finish(false, "PUMPED TOO LONG: ATE THE PIPE"); }
                 break;
             case Kind.Knob:
                 value = Math.Clamp(value + Turn(deltaTime, 1.5f, 25f), 0f, 100f);
@@ -124,6 +128,14 @@ public partial class NucPart
                 break;
         }
         if (playing == this && time > Limit) { Finish(false, "TOO SLOW: PART RUINED"); }
+    }
+
+    public static void ResetGame() => playing = null;
+
+    protected override void RemoveComponentSpecific()
+    {
+        base.RemoveComponentSpecific();
+        if (playing == this) { playing = null; }
     }
 
     void Finish(bool ok, string text)

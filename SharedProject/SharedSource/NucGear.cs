@@ -86,13 +86,34 @@ public partial class NucTongs : ItemComponent
         warned.RemoveWhere(c => c.Removed);
         if (warned.Add(who)) { Note.Show(who, "Too hot to hold. Use the fuel tongs.", true); }
     }
+
+    // Clicking a cask or cooling chamber while holding tongs with a used/hot canister puts it straight in without dropping the tongs.
+    [HarmonyLib.HarmonyPatch(typeof(Item), nameof(Item.TryInteract))]
+    static class TongsIntoCask
+    {
+        static bool Prefix(Item __instance, Character user, ref bool __result)
+        {
+            if (user == null || !(__instance.HasTag("nuc_cask".ToIdentifier()) || __instance.HasTag("nuc_coolchamber".ToIdentifier())) || __instance.OwnInventory == null) { return true; }
+            NucTongs? tongs = user.HeldItems.Select(i => i.GetComponent<NucTongs>()).FirstOrDefault(t => t?.Held?.GetComponent<NucFuel>() is { Fissioned: true });
+            if (tongs?.Held is not Item canister) { return true; }
+            if (__instance.OwnInventory.TryPutItem(canister, user))
+            {
+                __result = true;
+                Note.Show(user, $"Placed {canister.Name} into {__instance.Name}.");
+                return false;
+            }
+            Note.Show(user, $"{__instance.Name} is full.", true);
+            __result = false;
+            return false;
+        }
+    }
 }
 
 // Decon booth (design/14, 15, 25): a walk-in shower you hang anywhere. Step in wearing a hazmat suit and it washes you on its
 // own; without a suit, Use it. An 8 second wash takes 95 % of the dust off skin and suit, cools off the heavy suit's heat and
 // washes the floor under it. The dirty water goes into the soap canister, which then leaks a little where it stands.
 // Each wash takes a tenth of the canister. The monitor on its post lights green or red for whoever stands inside.
-public partial class NucDecon : ItemComponent, INucFx
+public partial class NucDecon : ItemComponent, INucActor, INucFx
 {
     const float WashTime = 8f, Clean = 0.05f;
 
@@ -115,8 +136,14 @@ public partial class NucDecon : ItemComponent, INucFx
     public override bool Select(Character character)
     {
         if (washLeft <= 0f && Soap == null) { Say(character, "nuc.decon.nosoap"); }
+        else if (Net.IsClient) { Net.Act(item, 0); }
         else { StartWash(); }
         return false;
+    }
+
+    public void Act(Character who, byte action, float value)
+    {
+        if (action == 0) { StartWash(); }
     }
 
     void StartWash()
@@ -193,7 +220,7 @@ public partial class NucSprayer : ItemComponent
 
     public override bool Use(float deltaTime, Character? character = null)
     {
-        if (character == null || !character.IsKeyDown(InputType.Aim)) { return false; }
+        if (character == null) { return false; }
         Item? pack = Pack(character), soap = Soap(pack), air = Air(pack);
         Vector2 dir = character.CursorWorldPosition - item.WorldPosition;
         dir = dir.LengthSquared() > 1f ? Vector2.Normalize(dir) : Vector2.UnitX;
@@ -204,9 +231,19 @@ public partial class NucSprayer : ItemComponent
 
         soap!.Condition -= soap.MaxCondition * 0.015f * deltaTime;  // a full tank sprays about a minute
         air!.Condition -= air.MaxCondition * 0.01f * deltaTime;     // a full bottle pushes 100 s
-        Hull? hull = Hull.FindHull(nozzle + dir * Reach * 0.6f, character.CurrentHull);
-        if (hull != null && Radiation.Contamination.TryGetValue(hull, out float c)) { Radiation.Contamination[hull] = c * (1f - 0.15f * deltaTime); }
-        if (hull != null && Radiation.Alpha.TryGetValue(hull, out float a)) { Radiation.Alpha[hull] = a * (1f - 0.15f * deltaTime); }
+        Hull? hull = Hull.FindHull(nozzle + dir * Reach * 0.6f, character.CurrentHull) ?? character.CurrentHull;
+        if (hull != null && Radiation.Contamination.TryGetValue(hull, out float c))
+        {
+            float next = c * MathF.Pow(0.55f, deltaTime) - 0.15f * deltaTime;
+            if (next < 0.04f) { Radiation.Contamination.Remove(hull); }
+            else { Radiation.Contamination[hull] = next; }
+        }
+        if (hull != null && Radiation.Alpha.TryGetValue(hull, out float a))
+        {
+            float next = a * MathF.Pow(0.55f, deltaTime) - 0.05f * deltaTime;
+            if (next < 0.01f) { Radiation.Alpha.Remove(hull); }
+            else { Radiation.Alpha[hull] = next; }
+        }
         foreach (Character other in Character.CharacterList)
         {
             if (other == character || other.Removed) { continue; }

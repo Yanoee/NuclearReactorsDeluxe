@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NuclearReactors Deluxe · Docs</title>
+<title>NuclearReactors Deluxe · Wiki</title>
 <link rel="icon" href="media/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -11,77 +11,118 @@
 <script>document.documentElement.dataset.theme = localStorage.theme || "dark";</script>
 </head>
 <body>
-<canvas id="sea"></canvas>
-<audio id="water" src="media/baro_water_out.mp3" loop preload="auto"></audio>
 
 <header>
   <button id="burger" aria-label="Menu">☰</button>
-  <a class="logo" href="#/overview"><img src="media/icon.png" alt=""><span>NuclearReactors Deluxe</span><em>beta</em></a>
-  <nav class="top"><a href="#/overview">Docs</a><a href="#/items">Items</a><a href="#/screenshots">Screenshots</a><a href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest">Download</a></nav>
+  <a class="logo" href="#/overview"><img src="media/icon.png" alt=""><span>NuclearReactors Deluxe</span><em>wiki</em></a>
+  <nav class="top">
+    <a href="#/overview">Guide</a>
+    <a href="#/fuel">Fuel</a>
+    <a href="#/repairs">Repairs</a>
+    <a href="#/items">Items</a>
+    <a href="#/screenshots">Gallery</a>
+    <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest">Download</a>
+  </nav>
   <div class="grow"></div>
-  <button id="searchBtn" class="search"><span>Search docs…</span><kbd>Ctrl K</kbd></button>
-  <button id="sound" class="icon" title="Underwater sound">🔈</button>
-  <button id="theme" class="icon" title="Dark / light">☾</button>
-  <a class="icon" href="https://github.com/Yanoee/NuclearReactorsDeluxe" title="GitHub"><svg viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <button id="searchBtn" class="search"><span>Search wiki &amp; items…</span><kbd>Ctrl K</kbd></button>
+  <button id="theme" class="icon" title="Toggle dark / light theme">☾</button>
+  <a class="icon" href="https://github.com/Yanoee/NuclearReactorsDeluxe" title="GitHub Repository"><svg viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
 </header>
 
 <div class="layout">
   <aside id="side"><nav id="nav"></nav></aside>
-  <main><article id="page"></article><div class="pager" id="pager"></div>
-    </main>
+  <main>
+    <article id="page"></article>
+    <div class="pager" id="pager"></div>
+    <footer class="wiki-footer">
+      <span>NuclearReactors Deluxe Wiki · Made with help from AI agents.</span>
+      <span><a href="https://github.com/Yanoee/NuclearReactorsDeluxe">GitHub</a> · <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/issues">Report Issue</a> · <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest">Releases</a></span>
+    </footer>
+  </main>
   <aside class="toc"><b>On this page</b><nav id="toc"></nav></aside>
 </div>
 
-<div id="palette"><div class="pal"><input id="q" placeholder="Search docs…" autocomplete="off"><div id="results"></div></div></div>
+<div id="palette"><div class="pal"><input id="q" placeholder="Search pages, fault codes, items…" autocomplete="off"><div id="results"></div></div></div>
 <div id="lightbox"><img alt=""></div>
 
-<!-- One template per page. data-group = sidebar section. -->
-<template id="overview" data-title="Overview" data-group="Getting started">
+<!-- ==================== GETTING STARTED ==================== -->
+<template id="overview" data-title="Overview" data-group="Getting Started">
   <h1>NuclearReactors Deluxe</h1>
-  <p class="lead">A pressurised-water reactor plant for Barotrauma. Replaces the vanilla reactor.</p>
-  <div class="callout warn"><b>Beta 1.0.0_b.</b> Not 100 % finished. Expect bugs and balance issues. Report anything in <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/issues">Issues</a>. Fixed as fast as possible. Back up your saves.</div>
-  <img class="shot" src="media/00-plant.png" alt="">
-  <h2 id="features">Features</h2>
+  <p class="lead">A pressurised-water reactor (PWR) overhaul for Barotrauma 1.15+. Replaces the vanilla reactor with a full two-loop thermal-hydraulic plant, radiation &amp; decontamination systems, ship-wide 1MC alarms, and fault diagnostics.</p>
+  <div class="callout warn"><b>Beta 1.0.0_b.</b> Active development — back up your saves and report any issues on <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/issues">GitHub Issues</a>.</div>
+  <img class="shot" src="media/00-plant.png" alt="NuclearReactors Deluxe plant overview">
+  <h2 id="contents">Wiki Directory</h2>
   <div class="cards">
-    <a href="#/plant"><b>Plant</b><span>Core, pumps, steam generator, turbine</span></a>
-    <a href="#/physics"><b>Physics</b><span>Delayed neutrons, temperature, xenon, decay heat</span></a>
-    <a href="#/controls"><b>Controls</b><span>Console, switchboard, SKALA, bridge panel</span></a>
-    <a href="#/fuel"><b>Fuel</b><span>LEU to HEU, MOX family, licences</span></a>
-    <a href="#/radiation"><b>Radiation</b><span>Shine, dust, suits, decon</span></a>
-    <a href="#/fire"><b>Fire</b><span>Suppression, agents, metal fires</span></a>
-    <a href="#/repairs"><b>Repairs</b><span>Fault codes, tests, hand-fitted parts</span></a>
-    <a href="#/items"><b>Items</b><span>58 items</span></a>
-    <a href="#/simulator"><b>Simulator</b><span>Try the core in your browser</span></a>
+    <a href="#/quickstart"><b>Quick Start</b><span>Cold start, diesel generator, loading fuel</span></a>
+    <a href="#/plant"><b>Plant Layout</b><span>Interactive PWR diagram &amp; pump power chain</span></a>
+    <a href="#/startup"><b>Start-up &amp; Shutdown</b><span>Manual start, AUTO regulator, normal stop</span></a>
+    <a href="#/controls"><b>Controls &amp; SKALA</b><span>Console, switchboard, SKALA commands, bridge</span></a>
+    <a href="#/fuel"><b>Fuel Types</b><span>LEU, HALEU, MOX family, HEU specs &amp; margin</span></a>
+    <a href="#/upgrades"><b>Upgrades</b><span>All 11 outpost reactor upgrades &amp; prices</span></a>
+    <a href="#/radiation"><b>Radiation &amp; Gear</b><span>Gamma shine, suits, instruments, medicines</span></a>
+    <a href="#/contamination"><b>Contamination &amp; Decon</b><span>Solo vs team decon, vent filters, hot fuel</span></a>
+    <a href="#/repairs"><b>Faults &amp; Repairs</b><span>TEST → ID lookup table &amp; fitting controls</span></a>
+    <a href="#/items"><b>Item Index</b><span>Searchable catalog of all 58 mod items</span></a>
   </div>
-  <h2 id="numbers">In numbers</h2>
-  <div class="stats"><div><b>17</b>vanilla subs tested</div><div><b>58</b>items</div><div><b>29</b>alarm tiles</div><div><b>5</b>in-game manuals</div></div>
+  <h2 id="numbers">At a Glance</h2>
+  <div class="stats">
+    <div><b>58</b>Items &amp; Gear</div>
+    <div><b>11</b>Reactor Upgrades</div>
+    <div><b>13</b>Diagnosable Faults</div>
+    <div><b>5</b>In-Game Manuals</div>
+  </div>
 </template>
 
-<template id="install" data-title="Install" data-group="Getting started">
-  <h1>Install</h1>
-  <ol class="steps"><li>Subscribe on the Steam Workshop, or unzip the <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest">release</a> into <code>Barotrauma/LocalMods/</code></li><li>Enable it in Mods</li><li>Approve the C# plugin when asked</li></ol>
+<template id="install" data-title="Install & Compatibility" data-group="Getting Started">
+  <h1>Install &amp; Compatibility</h1>
+  <h2 id="install-steps">Installation</h2>
+  <ol class="steps">
+    <li>Subscribe on the Steam Workshop, or unzip the <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest">latest release</a> into <code>Barotrauma/LocalMods/</code>.</li>
+    <li>Enable <b>NuclearReactors Deluxe</b> in the Mods menu.</li>
+    <li>Approve the C# plugin prompt when Barotrauma loads.</li>
+  </ol>
   <h2 id="requirements">Requirements</h2>
-  <ul><li>Barotrauma 1.15+</li><li>No other mods needed</li></ul>
+  <ul>
+    <li><b>Barotrauma 1.15+</b> with vanilla C# plugin support (no Lua required).</li>
+    <li>Standalone — no other mods required.</li>
+  </ul>
   <h2 id="compatibility">Compatibility</h2>
-  <table><tr><th>What</th><th>Status</th></tr>
-    <tr><td>Vanilla and custom subs with the vanilla reactor</td><td><span class="tag ok">Yes</span></td></tr>
-    <tr><td>Outposts, pirates, beacons</td><td><span class="tag">Vanilla until touched</span></td></tr>
-    <tr><td>Multiplayer</td><td><span class="tag">Works, less tested</span></td></tr>
-    <tr><td>Other mods</td><td><span class="tag bad">Not supported yet</span></td></tr></table>
+  <div class="table-wrap"><table>
+    <tr><th>Target</th><th>Status</th><th>Notes</th></tr>
+    <tr><td>Vanilla &amp; custom subs</td><td><span class="tag ok">Supported</span></td><td>Any sub using the vanilla <code>reactor1</code></td></tr>
+    <tr><td>Outposts, pirates, beacons</td><td><span class="tag">Vanilla</span></td><td>Stay vanilla until directly interacted with</td></tr>
+    <tr><td>Multiplayer</td><td><span class="tag amber">Supported</span></td><td>Server-authoritative sync; report MP edge cases</td></tr>
+    <tr><td>Other reactor/overhaul mods</td><td><span class="tag bad">Unsupported</span></td><td>Run standalone for best stability</td></tr>
+  </table></div>
 </template>
 
-<template id="quickstart" data-title="Quick start" data-group="Getting started">
-  <h1>Quick start</h1>
-  <h2 id="kit">Your kit</h2>
-  <p>Reactor cabinet: PDA, Geiger counter, fuel ×2, tongs, dust masks ×4, waste bags.</p>
-  <h2 id="auto">Start with AUTO</h2>
-  <ol class="steps"><li>Fuel in the core</li><li>Both pumps FAST</li><li>SCRAM RESET if tripped</li><li>AUTO ON</li></ol>
-  <div class="callout">No regulator yet? Put a bot on the console, or start by hand: <a href="#/startup">Start-up</a>.</div>
+<template id="quickstart" data-title="Quick Start" data-group="Getting Started">
+  <h1>Quick Start</h1>
+  <p class="lead">A new submarine starts <b>cold and dark</b>. Follow these three steps to get power online.</p>
+  <h2 id="cold-wake">1. Wake the Dark Plant</h2>
+  <p>With no electrical power (<code>NO POWER</code>), dials sit on their stops, SKALA is off, and the central rod, rods lever, reset, AUTO, and turbine start are <b>locked</b>.</p>
+  <ol class="steps">
+    <li>Open the reactor console → go to <b>SWITCHBOARD</b> (Door C, top-left).</li>
+    <li>Place a <b>Diesel Can</b> in the Emergency Generator slot and pull the T-handle <b>3 times while the needle is in the green</b>.</li>
+    <li><i>Alternative:</i> Close the <b>SHIP PWR</b> breaker (Door C) to borrow power from charged submarine batteries.</li>
+  </ol>
+  <h2 id="load-fuel">2. Load Enough Fuel</h2>
+  <div class="callout warn"><b>Don't run a full sub on 1 LEU.</b> Each LEU canister only carries <b>1,500 kW</b>. Load <b>2–3 LEU</b> on Tier 1 subs (or 1–2 HALEU on Tier 2+) to cover your sub's load while staying within rod <b>MARGIN</b>.</div>
+  <p>Check <code>sub gets X of Y kW</code> on the REACTOR fuel strip (or type <code>FUEL</code> in SKALA). More canisters within margin give full output <b>and</b> slower burn per canister.</p>
+  <h2 id="bring-online">3. Bring the Core &amp; Turbine Online</h2>
+  <ol class="steps">
+    <li><b>Pumps A &amp; B → FAST</b> (Switchboard, Door A). Wait for primary pressure to pass <b>13 MPa</b> (or keep power below 5 % while pressurizer heaters warm up).</li>
+    <li><b>CENTRAL ROD → OUT</b> (Door A). Wait until it reaches 100 % out (the RODS lever unlocks automatically).</li>
+    <li>Raise the <b>RODS</b> lever slowly until power climbs on its own (critical), then hold and heat up to <b>&gt; 285 °C</b> and <b>&gt; 4 MPa</b> steam.</li>
+    <li>Press <b>TG-1 START</b> (Door B). Hold T-avg near <b>300 °C</b> (or switch <b>AUTO</b> on if you have the Automatic Regulator upgrade).</li>
+  </ol>
+  <div class="callout">No Automatic Regulator yet? Ordering an engineer bot to operate the reactor enables AUTO while the bot stays at the console.</div>
 </template>
 
-<template id="plant" data-title="Plant layout" data-group="The plant">
-  <h1>Plant layout</h1>
-  <p class="lead">Click a part.</p>
+<!-- ==================== THE PLANT ==================== -->
+<template id="plant" data-title="Plant Layout" data-group="The Plant">
+  <h1>Plant Layout</h1>
+  <p class="lead">Click any component in the diagram to inspect its role in the two-loop PWR.</p>
   <div class="plant">
     <svg id="plantSvg" viewBox="0 0 900 420">
       <defs><linearGradient id="hot" x1="0" x2="1"><stop offset="0" stop-color="#ff5a2a"/><stop offset="1" stop-color="#ffb02a"/></linearGradient>
@@ -101,156 +142,328 @@
       <path class="pipe thin" d="M700 200 H740"/>
       <g class="part" data-k="cond"><rect x="720" y="300" width="90" height="60" rx="10"/><text x="765" y="390">CONDENSER</text></g>
     </svg>
-    <div class="card" id="plantCard"><b>Plant</b><p>Core heat boils water in the steam generator. Steam spins the turbine. Loops never mix.</p></div>
+    <div class="card" id="plantCard"><b>Two-Loop PWR</b><p>Pressurised primary water heats the steam generator without boiling. Secondary steam drives the turbine. The two loops never mix.</p></div>
   </div>
-  <h2 id="parts">Parts</h2>
-  <table><tr><th>Part</th><th>Job</th></tr><tr><td>Core</td><td>Fuel canisters and rods. Makes heat.</td></tr><tr><td>Primary loop</td><td>2 pumps, pressurizer. Never boils.</td></tr><tr><td>Steam generator</td><td>Primary heat boils secondary water</td></tr><tr><td>Turbine</td><td>Steam in, power out</td></tr><tr><td>Condenser</td><td>Steam back to water</td></tr><tr><td>Battery</td><td>Last-ditch pump power</td></tr><tr><td>Emergency generator</td><td>Diesel, pull-start</td></tr></table>
-  <h2 id="power">Pump power</h2>
-  <p class="chain"><span>Turbine</span><span>Emergency generator</span><span>Sub batteries</span><span>Reactor battery</span><span class="bad">Dark</span></p>
-  <div class="callout danger"><b>No cooling</b> → steam generator boils dry → fuel damage → meltdown.</div>
-</template>
-
-<template id="startup" data-title="Start-up and shutdown" data-group="The plant">
-  <h1>Start-up and shutdown</h1>
-  <h2 id="auto">AUTO</h2><p>Needs the automatic regulator upgrade.</p>
-  <ol class="steps"><li>Fuel in the core</li><li>Both pumps FAST</li><li>SCRAM RESET if tripped</li><li>AUTO ON</li><li>Wait: critical → heat-up → turbine → load</li></ol>
-  <h2 id="hand">By hand</h2>
-  <ol class="steps"><li>Fuel, pumps FAST, RESET</li><li>Central rod, then the bank. Small steps.</li><li>Critical → let it heat</li><li>Steam ready → turbine, raise load</li></ol>
-  <h2 id="cold">From cold</h2><ul><li>Diesel in a generator slot. Pull the handle in the green.</li><li>Or shut SHIP POWER and borrow the sub's batteries.</li></ul>
-  <h2 id="shutdown">Shutdown</h2><ul><li>STOP REACTOR, or load down → turbine trip → rods in</li><li>Emergency: SCRAM</li></ul>
-  <div class="callout">Pumps stay on after shutdown. Decay heat.</div>
-</template>
-
-<template id="physics" data-title="Reactivity and xenon" data-group="The plant">
-  <h1>Reactivity and xenon</h1>
-  <h2 id="states">Core states</h2>
-  <table><tr><th>State</th><th>Meaning</th></tr><tr><td>Critical</td><td>Steady. "Reactor on line."</td></tr><tr><td>Supercritical</td><td>Power rising</td></tr><tr><td>Subcritical</td><td>Power falling</td></tr><tr><td>Prompt critical</td><td>Far too fast. Fast-rise trip prevents it.</td></tr></table>
-  <h2 id="feedback">Feedback</h2>
-  <ul><li><b>Delayed neutrons</b> make it steerable. Plutonium, fulgurium: twitchy.</li><li><b>Temperature:</b> hotter water → power falls. Cold core is livelier.</li><li><b>Decay heat:</b> a few % after a trip, fading over minutes.</li></ul>
-  <h2 id="xenon">Xenon pit</h2>
-  <p>Trip → xenon builds, peaks minutes later, fades slowly. The core may not restart.</p>
-  <table><tr><th>Fuel</th><th>Stall</th></tr><tr><td>Fresh</td><td>Barely</td></tr><tr><td>Mid-life</td><td>Restart fast or wait</td></tr><tr><td>Old</td><td>Long</td></tr><tr><td>MOX</td><td>Barely</td></tr></table>
-  <div class="callout">Try it: <a href="#/simulator">Simulator</a>.</div>
-</template>
-
-<template id="simulator" data-title="Simulator" data-group="The plant">
-  <h1>Simulator</h1>
-  <p class="lead">Toy model, 4× speed. ~80 % rods = full power. Pull too fast: trip. Trip from full power: xenon pit.</p>
-  <div class="sim">
-    <div class="ctl">
-      <label>Rods withdrawn <output id="rodsOut">0 %</output></label><input id="rods" type="range" min="0" max="100" value="0">
-      <label>Pumps</label><div class="seg" id="pumps"><button data-v="0">OFF</button><button data-v="0.5">SLOW</button><button data-v="1" class="on">FAST</button></div>
-      <div class="row"><button id="scram" class="scram">SCRAM</button><button id="reset" class="btn">RESET</button></div>
-      <div class="lamps"><span><i id="lOn"></i>On line</span><span><i id="lTrip"></i>Scram</span><span><i id="lXe"></i>Xenon</span></div>
-      <code id="firstOut">FIRST OUT: -</code>
-    </div>
-    <div class="view">
-      <div class="gauges"><div><canvas id="gP" width="160" height="160"></canvas>Power %</div><div><canvas id="gT" width="160" height="160"></canvas>T-avg °C</div><div><canvas id="gX" width="160" height="160"></canvas>Xenon</div></div>
-      <canvas id="trend" width="900" height="200"></canvas>
-    </div>
+  <h2 id="normal-values">Normal Operating Values</h2>
+  <div class="kv-grid">
+    <div><small>T-AVG</small><b>300 °C</b><span>295–305 °C band</span></div>
+    <div><small>PRIMARY PRESSURE</small><b>15.5 MPa</b><span>Trip &lt; 13 / &gt; 16.6 MPa</span></div>
+    <div><small>T-HOT / T-COLD</small><b>317 / 282 °C</b><span>At 100 % power</span></div>
+    <div><small>STEAM PRESSURE</small><b>5.5–8.5 MPa</b><span>Start &gt; 4 MPa</span></div>
+    <div><small>SG LEVEL</small><b>~50 %</b><span>Trip &lt; 15 %</span></div>
+    <div><small>VOLTAGE</small><b>1.00</b><span>Junctions burn &gt; 2.0</span></div>
   </div>
+  <h2 id="power">Plant Auxiliary Power Priority</h2>
+  <p class="chain"><span>Turbine</span><span>Emergency Generator</span><span>Sub Batteries (SHIP PWR)</span><span>Reactor Battery</span><span class="bad">Dark (Locked)</span></p>
+  <div class="callout danger"><b>No cooling after shutdown</b> → steam generator boils dry → cladding failure (&gt; 800 °C) → meltdown (&gt; 1,200 °C). Keep pumps on SLOW after a trip.</div>
 </template>
 
-<template id="alarms" data-title="Trips and alarms" data-group="Operation">
-  <h1>Trips and alarms</h1>
-  <h2 id="tiles">Annunciator</h2><p>Hover a tile.</p>
-  <div class="annun" id="annun"></div><div id="tileInfo" class="tileinfo">-</div>
-  <table><tr><th>Colour</th><th>Meaning</th><th>Sound</th></tr><tr><td><span class="tag bad">Red</span></td><td>Act now</td><td>Buzzer until acknowledged</td></tr><tr><td><span class="tag amber">Amber</span></td><td>Look into it</td><td>One short buzz</td></tr><tr><td><span class="tag">White</span></td><td>Info</td><td>Tick</td></tr></table>
-  <h2 id="trips">Trips</h2>
-  <table><tr><td>Instant</td><td>SCRAM, flooded core, overpower, very fast rise, no margin</td></tr><tr><td>PRE-TRIP (seconds)</td><td>Low flow, primary pressure</td></tr><tr><td>Longer</td><td>Temperatures, SG level</td></tr></table>
-  <h2 id="after">After a trip</h2><ol class="steps"><li>ALARMS → FIRST OUT. Fix it.</li><li>Pumps on</li><li>RESET → AUTO</li></ol>
-  <h2 id="advice">Advice codes</h2>
-  <table><tr><th>Letter</th><th>System</th></tr><tr><td>C</td><td>Core, temperatures</td></tr><tr><td>R</td><td>Rods, start-up</td></tr><tr><td>T</td><td>Turbine, steam</td></tr><tr><td>E</td><td>Electrical</td></tr><tr><td>P</td><td>Pumps</td></tr><tr><td>F</td><td>Fuel</td></tr><tr><td>X</td><td>Xenon</td></tr><tr><td>H</td><td>Hazards</td></tr></table>
-  <p>0 = everyday. 9 = sick, fault unknown. Red flashing = now.</p>
+<template id="startup" data-title="Start-up & Shutdown" data-group="The Plant">
+  <h1>Start-up &amp; Shutdown</h1>
+  <h2 id="cold">1. Cold Start (Dark Plant)</h2>
+  <p>A cold reactor starts with <code>PowerSource = NONE</code> and its internal battery isolated. Rods, central rod, reset, AUTO, and turbine start are locked until auxiliary power is supplied:</p>
+  <ul>
+    <li><b>Emergency Generator (Door C):</b> Load a diesel can (~6 min runtime) and pull the T-handle 3× in the green.</li>
+    <li><b>SHIP PWR Breaker (Door C):</b> Close it to draw pump/heater power from charged submarine batteries. Opens automatically once the turbine carries the plant.</li>
+  </ul>
+  <h2 id="hand">2. Manual Start-up</h2>
+  <ol class="steps">
+    <li>Load fuel canisters suited to your sub's load &amp; margin. Set <b>Pumps A &amp; B → FAST</b>.</li>
+    <li>Wait for primary pressure &gt; 13 MPa (or keep power &lt; 5 % while pressurizer heaters heat up).</li>
+    <li>Switch <b>CENTRAL ROD → OUT</b> and wait for 100 %.</li>
+    <li>Raise <b>RODS</b> in small steps until power rises steadily (watch SUR: &gt; 3 DPM triggers ROD BLOCK, &gt; 5 DPM trips).</li>
+    <li>Heat smoothly to <b>T-avg &gt; 285 °C</b> and <b>Steam &gt; 4 MPa</b>, then press <b>TG-1 START</b> (Door B).</li>
+  </ol>
+  <h2 id="auto">3. Automatic Start-up (AUTO)</h2>
+  <p>Requires the <b>Automatic Regulator</b> upgrade (or an engineer bot at the console):</p>
+  <ol class="steps">
+    <li>Supply plant power (generator or SHIP PWR) and load fuel.</li>
+    <li>Press <b>SCRAM RESET</b> if tripped, then switch <b>AUTO REGULATOR → AUTO</b>.</li>
+    <li>AUTO manages pumps, central rod, safe startup rate, turbine start, and load following.</li>
+  </ol>
+  <h2 id="shutdown">4. Shutdown</h2>
+  <ul>
+    <li><b>Normal stop:</b> Press <b>STOP REACTOR</b> on the REACTOR tab (or type <code>STOP</code> in SKALA). Unloads &amp; trips the turbine, drives rods in, drops central rod, keeps pumps running. Press again to cancel.</li>
+    <li><b>Emergency:</b> Lift guard and press <b>SCRAM</b> (console, bridge panel, or SKALA <code>SCRAM</code>).</li>
+  </ul>
+  <div class="callout">Always leave at least one pump on <b>SLOW</b> after shutdown to remove decay heat.</div>
 </template>
 
-<template id="controls" data-title="Controls" data-group="Operation">
-  <h1>Controls</h1>
-  <div class="tabs"><div class="tabbar"><button class="on">Reactor</button><button>Switchboard</button><button>SKALA</button><button>Core map</button><button>Alarms</button><button>Bridge</button><button>PDA</button></div>
-    <div class="tab on"><img class="shot" src="media/01-console.png"><p>Gauges, plant diagram, rod / flow / turbine levers, fuel strip, SCRAM.</p></div>
-    <div class="tab"><img class="shot" src="media/02-switchboard.png"><p><b>A</b> reset, AUTO, overdrive, pumps · <b>B</b> turbine, steam valves · <b>C</b> generator, ship power, suppression, vent flaps, sea flood.</p></div>
-    <div class="tab"><img class="shot" src="media/03-skala.png"><p>Plant computer. True readings, F1–F6, commands, faults, log.</p></div>
-    <div class="tab"><img class="shot" src="media/04-coremap.png"><p>Rods, canisters, margin.</p></div>
-    <div class="tab"><img class="shot" src="media/05-alarms.png"><p>Annunciator. FIRST OUT names the cause.</p></div>
-    <div class="tab"><img class="shot" src="media/06-bridge.png"><p>Nav terminal strip → full panel. Captain only.</p></div>
-    <div class="tab"><img class="shot" src="media/07-pda.png"><p>Status, alarms, dose, map, DIAG.</p></div></div>
-  <h2 id="who">Who may operate</h2><p>Engineers run the plant. Others look. <b>Anyone may SCRAM.</b></p>
+<template id="physics" data-title="Reactivity & Xenon" data-group="The Plant">
+  <h1>Reactivity &amp; Xenon</h1>
+  <h2 id="states">Core States</h2>
+  <div class="table-wrap"><table>
+    <tr><th>State</th><th>Reactivity</th><th>Behaviour</th></tr>
+    <tr><td>Critical</td><td>0 pcm</td><td>Steady power. 1MC announces "Reactor on line."</td></tr>
+    <tr><td>Supercritical</td><td>&gt; 0 pcm</td><td>Power rising. Normal during startup if &lt; 3 DPM.</td></tr>
+    <tr><td>Subcritical</td><td>&lt; 0 pcm</td><td>Power falling. Every shut-down core is subcritical.</td></tr>
+    <tr><td>Prompt Critical</td><td>&gt; Beta</td><td>Uncontrollable rise. Prevented by the 5 DPM fast-rise trip.</td></tr>
+  </table></div>
+  <h2 id="feedback">Physical Feedback</h2>
+  <ul>
+    <li><b>Delayed neutrons (Beta):</b> Make the core steerable. Uranium fuels (LEU/HALEU/HEU) are steady; MOX/Fu-MOX have lower Beta and respond much faster to rod moves.</li>
+    <li><b>Negative temperature coefficient:</b> Hotter water is less dense and slows fewer neutrons, naturally stabilizing power. A cold core is much livelier than a hot one.</li>
+    <li><b>Decay heat:</b> Starts around 6.5 % right after a full-power trip, dropping to ~2 % after 2 min and ~0.7 % after 10 min.</li>
+  </ul>
+  <h2 id="xenon">The Xenon Pit</h2>
+  <p>After a trip from high power, iodine-135 decays into neutron-absorbing xenon-135, peaking ~6 minutes later. If spare reactivity goes negative, the core stalls until xenon decays.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Fuel Condition</th><th>Xenon Stall Behaviour</th></tr>
+    <tr><td>Fresh LEU / HEU</td><td>No stall</td></tr>
+    <tr><td>Mid-life LEU</td><td>Restart within ~2.5 min, or wait ~10 min</td></tr>
+    <tr><td>Old LEU</td><td>Can stall up to ~13–14 min</td></tr>
+    <tr><td>MOX / Th-MOX</td><td>Very gentle on xenon; rarely stalls</td></tr>
+  </table></div>
+  <div class="callout"><b>Workaround:</b> Xenon lives inside the canisters, not the vessel. Swapping poisoned canisters for fresh ones (or fitting Heavy Water canisters) clears or shortens the pit.</div>
 </template>
 
-<template id="fuel" data-title="Fuel types" data-group="Fuel">
-  <h1>Fuel types</h1>
+<!-- ==================== OPERATION ==================== -->
+<template id="controls" data-title="Controls & SKALA" data-group="Operation">
+  <h1>Controls &amp; SKALA</h1>
+  <div class="tabs">
+    <div class="tabbar"><button class="on">Reactor</button><button>Switchboard</button><button>SKALA</button><button>Core Map</button><button>Alarms</button><button>Bridge</button><button>PDA</button></div>
+    <div class="tab on"><img class="shot" src="media/01-console.png" alt="Reactor tab"><p>Six analog dials, live plant diagram, RODS / FLOW / TURBINE levers, SCRAM, STOP REACTOR, and the core / blanket / heavy water fuel strip.</p></div>
+    <div class="tab"><img class="shot" src="media/02-switchboard.png" alt="Switchboard tab"><p><b>Door A:</b> Central rod, AUTO &amp; setpoint, SCRAM RESET, overdrive, pumps A/B, Battle Short. · <b>Door B:</b> TG-1 START/TRIP, V.1/V.2/V.3 steam valves, accumulator, generator meters. · <b>Door C:</b> Emergency generator &amp; diesel slots, SHIP PWR breaker, fire suppression, vent flaps (Circle William), Sea Flood.</p></div>
+    <div class="tab"><img class="shot" src="media/03-skala.png" alt="SKALA tab"><p>Plant computer with <b>always-true readings</b> (use to verify drifting panel sensors), F1–F6 pages, full command line, fault testing, and event log.</p></div>
+    <div class="tab"><img class="shot" src="media/04-coremap.png" alt="Core Map tab"><p>Rod bank indicators, core temperatures, 4-quarter cartogram matching canister slots 1–4, canister bars, and 10-minute trend graph.</p></div>
+    <div class="tab"><img class="shot" src="media/05-alarms.png" alt="Alarms tab"><p>Full 34-tile annunciator board, active plant faults strip, and FIRST OUT trip cause.</p></div>
+    <div class="tab"><img class="shot" src="media/06-bridge.png" alt="Bridge panel"><p>Captain-only panel on the navigation terminal: status lamps, SCRAM, fire release/abort, Circle William vent dampers, General Alarm, and Alarm Silence.</p></div>
+    <div class="tab"><img class="shot" src="media/07-pda.png" alt="Reactor PDA"><p>Handheld dosimeter + radio link (requires Link Chip): live plant status, remote TEST/ID fault diagnostics, alarm log, dose monitor, and ship radiation map.</p></div>
+  </div>
+  <h2 id="skala-cmds">Key SKALA Commands</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Command</th><th>Function</th></tr>
+    <tr><td><code>STATUS</code> / <code>FUEL</code> / <code>WATER</code> / <code>POWER</code></td><td>Read true plant, fuel margin, coolant dirt, and electrical status</td></tr>
+    <tr><td><code>ROD n</code> / <code>FLOW n</code> / <code>TURB n</code></td><td>Set levers (0–100 %, flow 5–100 %)</td></tr>
+    <tr><td><code>CTR ROD OUT|IN</code> / <code>TURB START|TRIP</code></td><td>Move central rod; start or trip turbine</td></tr>
+    <tr><td><code>AUTO ON|OFF</code> / <code>AUTO TAVG n</code></td><td>Toggle regulator; set target T-avg (290–310 °C)</td></tr>
+    <tr><td><code>TEST R|S|P|G|T</code> / <code>ID &lt;code&gt;</code></td><td>Diagnose and identify plant faults</td></tr>
+    <tr><td><code>MAINT ON|OFF</code> / <code>EXCHANGE</code></td><td>30 s maintenance window; flush dirty coolant</td></tr>
+    <tr><td><code>GEN START|STOP</code> / <code>SHIP ON|OFF</code></td><td>Control emergency diesel and ship power breaker</td></tr>
+    <tr><td><code>VENTS SHUT|OPEN</code> / <code>FIRE RELEASE|ABORT</code></td><td>Circle William vents; fire suppression</td></tr>
+    <tr><td><code>SCRAM</code> / <code>RESET</code> / <code>STOP</code></td><td>Emergency scram, trip reset, or calm shutdown</td></tr>
+  </table></div>
+  <h2 id="who">Permissions</h2>
+  <p>Engineers (or anyone with Electrical 50+) have full console control. Unqualified crew get <code>LOOK ONLY</code>, but <b>anyone</b> may SCRAM, run the generator, fight fire, shut vents, or run TEST/ID/part fits.</p>
+</template>
+
+<template id="alarms" data-title="Trips & Alarms" data-group="Operation">
+  <h1>Trips &amp; Alarms</h1>
+  <h2 id="tiles">Annunciator Reference</h2>
+  <p>Hover or click any tile to inspect its meaning.</p>
+  <div class="annun" id="annun"></div>
+  <div id="tileInfo" class="tileinfo">Hover or click an annunciator tile above.</div>
+  <div class="table-wrap"><table>
+    <tr><th>Level</th><th>Meaning</th><th>Alert</th></tr>
+    <tr><td><span class="tag bad">Red</span></td><td>Act immediately</td><td>Two-tone buzzer until ACK; bridge chime after 30 s</td></tr>
+    <tr><td><span class="tag amber">Amber</span></td><td>Abnormal condition</td><td>Short double-beep</td></tr>
+    <tr><td><span class="tag">White</span></td><td>Status information</td><td>Soft chirp</td></tr>
+  </table></div>
+  <h2 id="trips">Automatic Trips</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Timing</th><th>Trip Causes</th></tr>
+    <tr><td>Instant</td><td>Manual SCRAM, Core Flooded, High Power (&gt; 110 %), High SUR (&gt; 5 DPM), Heat Margin Gone (&lt; 1.0), Limp-Mode Limit</td></tr>
+    <tr><td>PRE-TRIP (8 s)</td><td>Low Coolant Flow (&lt; 70 % at &gt; 15 % power), Primary Pressure (&lt; 13 MPa at &gt; 5 % power, or &gt; 16.6 MPa)</td></tr>
+    <tr><td>PRE-TRIP (15 s)</td><td>High T-Hot (&gt; 330 °C), Low Heat Margin (&lt; 1.15), Low SG Level (&lt; 15 % at &gt; 5 % power)</td></tr>
+  </table></div>
+  <h2 id="advice">Advice Codes</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Prefix</th><th>System</th><th>Suffix Meaning</th></tr>
+    <tr><td><code>C</code> / <code>R</code> / <code>T</code> / <code>E</code> / <code>P</code> / <code>F</code> / <code>X</code> / <code>H</code></td><td>Core, Rods, Turbine, Electrical, Pumps, Fuel, Xenon, Hazards</td><td><code>0a–0z</code> = operational advice · <code>9a</code> = fault detected (run TEST) · <code>S3a/b</code> = identified / repaired fault</td></tr>
+  </table></div>
+</template>
+
+<!-- ==================== FUEL & UPGRADES ==================== -->
+<template id="fuel" data-title="Fuel Types" data-group="Fuel & Upgrades">
+  <h1>Fuel Types</h1>
   <div class="fuelrow" id="fuelrow"></div>
-  <table><tr><th>Fuel</th><th>Notes</th></tr><tr><td>LEU</td><td>Everyday. Cheap, short-lived.</td></tr><tr><td>HALEU</td><td>~2× LEU. Bigger subs.</td></tr><tr><td>HEU</td><td>Naval. Lasts ages. Full licence.</td></tr><tr><td>MOX</td><td>Plutonium in spent fuel. Xenon-resistant.</td></tr><tr><td>TH-MOX</td><td>Plutonium in thorium</td></tr><tr><td>FU-MOX</td><td>Plutonium in fulgurium. Strong, hot.</td></tr></table>
-  <h2 id="margin">Margin</h2><p>Rods hold only so much fuel. Past it: hot spots, wear, unreliable scram.</p>
-  <h2 id="licence">Licence</h2><div class="callout danger">Above licence the core runs away. Trips don't see it. Manual SCRAM only.</div>
-  <h2 id="blankets">Blankets</h2><p>DU next to a busy core breeds plutonium. Costs reactivity.</p>
+  <h2 id="specs">Fuel Comparison Table</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Fuel</th><th>Power / Can</th><th>Rod Margin (+Hafnium)</th><th>Full-Draw Life</th><th>Licence</th><th>Character</th></tr>
+    <tr><td><b>LEU</b></td><td>1,500 kW</td><td>3 (4)</td><td>9 min</td><td>None</td><td>Cheap starter fuel; load 2–3 on Tier 1 subs. Stalls in xenon when old.</td></tr>
+    <tr><td><b>HALEU</b></td><td>2,600 kW</td><td>2 (3)</td><td>18 min</td><td>None</td><td>Tier 2+ default; 2 carry ~5,200 kW. Twice the life of LEU.</td></tr>
+    <tr><td><b>MOX</b></td><td>2,200 kW</td><td>3 (4)</td><td>30 min</td><td>Lv. 1</td><td>Crafted from spent fuel + plutonium. Gentle on xenon; alpha dust if damaged.</td></tr>
+    <tr><td><b>Th-MOX</b></td><td>2,400 kW</td><td>3 (4)</td><td>35 min</td><td>Lv. 1</td><td>Longest-lived MOX fuel; steady burn.</td></tr>
+    <tr><td><b>Fu-MOX</b></td><td>3,500 kW</td><td>2 (3)</td><td>25 min</td><td>Lv. 1</td><td>High output, low Beta — very fast/twitchy on the rods.</td></tr>
+    <tr><td><b>HEU</b></td><td>5,500 kW</td><td>1 (2)</td><td>40 min</td><td>Lv. 2</td><td>Naval fuel (bought only). One runs a big boat; never stalls in xenon.</td></tr>
+  </table></div>
+  <h2 id="margin">Rod Margin &amp; Efficiency</h2>
+  <p>Your sub receives the lesser of the reactor's rated output and the combined kW of loaded canisters. Loading more canisters up to <b>Margin</b> gives full power and spreads the burn so each canister lasts longer. Exceeding Margin causes hot spots and accelerated wear.</p>
+  <h2 id="licence">Fuel Licence</h2>
+  <div class="callout danger"><b>Unlicensed fuel runs away.</b> Automatic reactor trips will not stop unlicensed MOX/HEU — manual <b>SCRAM</b> is the only way to save the core.</div>
+  <h2 id="blankets">Breeder Blankets</h2>
+  <p>With the <b>Breeder Blanket</b> upgrade, Depleted Uranium blankets placed beside a running core (&gt; 10 % power) slowly breed plutonium. Each blanket costs 600 pcm of reactivity and comes out hot.</p>
 </template>
 
-<template id="refuel" data-title="Refuelling" data-group="Fuel">
-  <h1>Refuelling</h1>
-  <h2 id="glow">Canister glow</h2>
-  <div class="glows"><div class="gl hot">HOT<span>never pull</span></div><div class="gl warm">WARM<span>still too hot</span></div><div class="gl safe">SAFE TO PULL<span>tongs → cask</span></div></div>
-  <h2 id="steps">Procedure</h2><ol class="steps"><li>SCRAM</li><li>Pumps on</li><li>Wait for SAFE TO PULL, or cooling chamber</li><li>Swap within margin and licence</li><li>RESET → AUTO</li></ol>
-  <h2 id="cooling">Cooling</h2><p>Chamber &gt; shut-down core with pumps &gt; air. HOT canisters in air break open.</p>
-  <h2 id="coolant">Coolant</h2><p>Dirties over time. Ballast flora: cleaner, then EXCHANGE.</p>
+<template id="refuel" data-title="Refuelling & Spent Fuel" data-group="Fuel & Upgrades">
+  <h1>Refuelling &amp; Spent Fuel</h1>
+  <h2 id="glow">Canister Heat States</h2>
+  <div class="glows">
+    <div class="gl hot">HOT (&gt; 50 %)<span>Orange-white glow — never pull into air</span></div>
+    <div class="gl warm">WARM (20–50 %)<span>Dull red glow — cools in water/cask/chamber</span></div>
+    <div class="gl safe">SAFE TO PULL (&lt; 20 %)<span>No glow — handle with tongs → cask</span></div>
+  </div>
+  <h2 id="steps">Safe Refuelling Procedure</h2>
+  <ol class="steps">
+    <li><b>SCRAM</b> or <b>STOP REACTOR</b> so every rod is fully inserted. Keep pumps running.</li>
+    <li>Wait for <code>SAFE TO PULL</code> (~3–4 min in shut-down core), or move straight into a <b>Cooling Chamber</b> or <b>Spent Fuel Cask</b> with <b>Fuel Tongs</b>.</li>
+    <li><b>Quick Cask Load:</b> While holding Fuel Tongs with a used/hot canister in the jaws, <b>click the Cask or Cooling Chamber</b> to place it straight inside without dropping the tongs.</li>
+    <li>Load fresh canisters within Margin &amp; Licence, then <b>RESET → start up</b>.</li>
+  </ol>
+  <h2 id="cooling">Cooling &amp; Criticality Limits</h2>
+  <ul>
+    <li><b>Cooling Chamber (4 slots):</b> Fastest (~1–2 min), fully shielded, no wear.</li>
+    <li><b>Spent Fuel Cask (8 slots):</b> Water-filled and shielded; cools hot fuel in ~2–3 min, though hot canisters wear the lining. <b>Fissile limit is 6</b> (LEU = 1, HALEU/MOX = 2, HEU/WGU = 4) — exceeding 6 causes a 3 Sv criticality flash.</li>
+    <li><b>Bare hands / toolbelt / backpack:</b> Any canister that has been in a running core burns your hand and drops onto the deck. Always use Fuel Tongs.</li>
+  </ul>
+  <h2 id="coolant">Coolant Dirt &amp; Exchange</h2>
+  <p>Running dirties the primary water, reducing output. Ballast flora accelerates fouling — use <b>Reactor Cleaner</b> first, then run <code>EXCHANGE</code> (requires MAINT ON, empty core, cold, depressurised).</p>
 </template>
 
-<template id="upgrades" data-title="Upgrades" data-group="Fuel">
-  <h1>Upgrades</h1>
-  <table><tr><th>Upgrade</th><th>Effect</th></tr><tr><td>Coolant pumps</td><td>Flow, margin, cooldown</td></tr><tr><td>Lead shielding</td><td>Less room dose</td></tr><tr><td><b>Automatic regulator</b></td><td>Unlocks AUTO. Buy first.</td></tr><tr><td>Breeder blanket</td><td>2 blanket slots</td></tr><tr><td>Bigger generator</td><td>More diesel slots</td></tr><tr><td>Generator auto start</td><td>Starts / stops itself</td></tr><tr><td>Steam accumulator</td><td>Turbine rides through a scram</td></tr><tr><td>Hafnium rods</td><td>4th channel, more margin</td></tr><tr><td>Heavy water</td><td>Livelier, shorter pits</td></tr><tr><td>Fuel licence</td><td>L1 MOX · L2 HEU</td></tr></table>
+<template id="upgrades" data-title="Upgrades" data-group="Fuel & Upgrades">
+  <h1>Reactor Upgrades</h1>
+  <p class="lead">Purchased at outpost submarine upgrade stations under the <b>Reactors</b> category.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Upgrade</th><th>Max Lv</th><th>Base Price</th><th>Effect</th></tr>
+    <tr><td><b>Automatic Regulator</b></td><td>1</td><td>2,500 mk</td><td>Unlocks the <b>AUTO</b> switch (holds T-avg &amp; follows load). Recommended first buy.</td></tr>
+    <tr><td><b>Bigger Generator</b></td><td>2</td><td>2,000 mk</td><td>Adds 2nd and 3rd diesel slots to the Emergency Generator.</td></tr>
+    <tr><td><b>Generator Auto Start</b></td><td>1</td><td>3,000 mk</td><td>Automatically starts the diesel on turbine loss and stops it when turbine returns.</td></tr>
+    <tr><td><b>Lead Shielding</b></td><td>3</td><td>3,000 mk</td><td>Halves reactor room gamma radiation per level.</td></tr>
+    <tr><td><b>Steam Accumulator</b></td><td>3</td><td>3,500 mk</td><td>Stores spare steam; keeps turbine running 60 s (at full power) per level after a scram.</td></tr>
+    <tr><td><b>Air Vent Radiation Dust Filter</b></td><td>1</td><td>3,500 mk</td><td>HEPA &amp; charcoal duct filters: cuts radioactive dust spreading through vents by <b>65 %</b> and scrubs airborne dust.</td></tr>
+    <tr><td><b>Coolant Pumps</b></td><td>3</td><td>4,000 mk</td><td>+15 % pump flow per level: higher heat margin and faster cooldown.</td></tr>
+    <tr><td><b>Heavy Water Slots</b></td><td>1</td><td>6,000 mk</td><td>2 heavy water slots beside the core: livelier core and shorter xenon pits.</td></tr>
+    <tr><td><b>Breeder Blanket</b></td><td>1</td><td>7,000 mk</td><td>2 blanket slots to breed plutonium from depleted uranium.</td></tr>
+    <tr><td><b>Fuel Licence</b></td><td>2</td><td>7,000 mk</td><td>Lv. 1 allows MOX family; Lv. 2 allows HEU.</td></tr>
+    <tr><td><b>Hafnium Control Rods</b></td><td>1</td><td>9,000 mk</td><td>Opens the 4th fuel channel and adds +1 rod Margin to every fuel type.</td></tr>
+  </table></div>
 </template>
 
-<template id="radiation" data-title="Radiation" data-group="Safety">
-  <h1>Radiation</h1>
-  <h2 id="kinds">Shine and dust</h2>
-  <table><tr><th>Kind</th><th>Behaviour</th><th>Beat it with</th></tr><tr><td>Shine</td><td>Through walls</td><td>Time, distance, steel, lead</td></tr><tr><td>Dust</td><td>Sticks to you, travels</td><td>Masks, suits, soap</td></tr></table>
-  <p>2× distance → ¼ dose. Every bulkhead cuts it.</p>
-  <h2 id="instruments">Instruments</h2><ul><li>Dosimeter badge: chirps, alarms → leave</li><li>Survey radiometer: shows dust</li><li>Area monitor: wall unit</li><li>Alpha probe: plutonium dust</li><li>Reactor PDA: dose, map</li></ul>
-  <h2 id="protection">Protection</h2>
-  <table><tr><td>Dust mask</td><td>Dust out of lungs. No air.</td></tr><tr><td>NUC-3 coverall</td><td>Sealed on its bottle. Some gamma, some fire.</td></tr><tr><td>NUC-7 liquidator</td><td>Almost no dust, some gamma, most fire. Heat stress.</td></tr><tr><td>KI tablets</td><td>Less intake, for a while</td></tr></table>
+<!-- ==================== SAFETY ==================== -->
+<template id="radiation" data-title="Radiation & Suits" data-group="Safety">
+  <h1>Radiation &amp; Suits</h1>
+  <h2 id="kinds">Gamma Shine vs Radioactive Dust</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Type</th><th>How It Behaves</th><th>Protection</th></tr>
+    <tr><td><b>Gamma Shine</b></td><td>Travels straight through walls; stops when you leave. 2× distance = ¼ dose; each bulkhead halves it.</td><td>Time, distance, Lead Shielding, Hazmat suits, Radioprotector</td></tr>
+    <tr><td><b>Contamination Dust</b></td><td>Sticks to skin &amp; suits, spreads through doors &amp; vents, keeps dosing you until washed off.</td><td>Masks, Hazmat suits on air, Circle William, Vent Dust Filter, Soap decon</td></tr>
+  </table></div>
+  <h2 id="suits">Suits &amp; Protection</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Gear</th><th>Gamma Stop</th><th>Dust Stop</th><th>Notes</th></tr>
+    <tr><td><b>Dust Mask</b></td><td>0 %</td><td>Lungs only</td><td>Stops inhalation; provides no oxygen.</td></tr>
+    <tr><td><b>NUC-3 Hazmat Coverall</b></td><td>40 %</td><td>95 % on air (70 % off)</td><td>40 % burn resistance. Battery powers dust-highlighting visor.</td></tr>
+    <tr><td><b>NUC-7 Liquidator Suit</b></td><td>80 %</td><td>98 % on air (70 % off)</td><td>75 % burn resistance. Builds <b>Heat Stress</b> — work in shifts or cool in Decon Booth.</td></tr>
+    <tr><td><b>Radioprotector</b></td><td>Halves harm</td><td>—</td><td>~10 min duration; stacks with suits.</td></tr>
+    <tr><td><b>Potassium Iodide (KI)</b></td><td>—</td><td>Halves breathed intake</td><td>Take <b>before</b> entering a dirty compartment.</td></tr>
+  </table></div>
+  <h2 id="instruments">Instruments &amp; Medicine</h2>
+  <ul>
+    <li><b>Dosimeter Badge:</b> Auto-issued to every crew member. Chirps with dose rate; click to read, right-click to mute 20 s. Medics (Medical 30+) clear it by holding <b>LMB</b> for 3 s.</li>
+    <li><b>Survey Radiometer:</b> Handheld needle meter (R/h); holding it with a battery reveals glowing contamination dust.</li>
+    <li><b>Alpha Probe:</b> Detects plutonium dust on the floor after MOX accidents.</li>
+    <li><b>Medicines:</b> <b>Anti-Rad</b> (radiation sickness), <b>Prussian Blue</b> (internal caesium), <b>Zn-DTPA</b> (internal plutonium).</li>
+  </ul>
 </template>
 
-<template id="contamination" data-title="Contamination" data-group="Safety">
-  <h1>Contamination</h1>
-  <h2 id="sources">Sources</h2><ul><li>Failed fuel</li><li>Used canister out of the cask</li><li>Melted core</li><li>Water on hot fuel</li></ul>
-  <h2 id="contain">Contain</h2><ol class="steps"><li>Shut hatches</li><li>CIRCLE WILLIAM</li><li>Masks on</li><li>Suits in</li><li>Stop the source</li></ol>
-  <h2 id="clean">Clean</h2><table><tr><td>Wipes</td><td>Spots</td></tr><tr><td>Spray bottle</td><td>People, suits</td></tr><tr><td>Decon booth</td><td>Full wash</td></tr><tr><td>Sprayer pack</td><td>Rooms</td></tr><tr><td>Waste bag</td><td>Dirty items</td></tr></table>
-  <div class="callout">Frisk before leaving. Wash the suits too. After MOX: alpha probe.</div>
+<template id="contamination" data-title="Contamination & Decon" data-group="Safety">
+  <h1>Contamination &amp; Decontamination</h1>
+  <h2 id="contain">1. Contain the Spread</h2>
+  <ol class="steps">
+    <li><b>Stop the source:</b> Cask loose/hot fuel with Fuel Tongs (click cask/chamber while holding loaded tongs).</li>
+    <li><b>Close hatches</b> around the dirty compartment.</li>
+    <li><b>CIRCLE WILLIAM:</b> Shut <b>VENT FLAPS</b> (Switchboard Door C or Bridge Panel) to seal every vent — or install the <b>Air Vent Radiation Dust Filter</b> upgrade to cut vent spread by 65 %.</li>
+  </ol>
+  <h2 id="clean">2. Solo vs Team Decontamination</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Item</th><th>Use</th><th>Controls &amp; Effect</th></tr>
+    <tr><td><b>Decon Lance + Sprayer Pack</b></td><td>Rooms &amp; Team</td><td>Wear Pack (2 Soap + 1 O2), hold Lance, <b>hold LMB</b>. Washes glowing dust motes in the spray cone, cleans rooms &amp; alpha dust to zero, and washes <b>other</b> crewmates (not yourself).</td></tr>
+    <tr><td><b>Decon Booth</b></td><td>Solo &amp; Full Wash</td><td>Mount with wrench, load Soap Water (10 washes). Auto-washes suited crew; press <b>E</b> without suit. 8 s wash clears 95 % skin &amp; suit dust and cools NUC-7 heat stress.</td></tr>
+    <tr><td><b>Decon Spray Bottle</b></td><td>Solo or Team</td><td><b>LMB</b> (5 squirts). Removes 50 % of skin &amp; suit dust from your target or yourself.</td></tr>
+    <tr><td><b>Decon Wipes</b></td><td>Quick Solo</td><td>Pack of 10. Removes dust without a booth and leaves a dirty <b>Used Wipe</b> (store in Waste Bag, Cask, or deconstruct).</td></tr>
+    <tr><td><b>Radioactive Waste Bag</b></td><td>Containment</td><td>Holds 6 dirty items and seals their dust inside. Research outposts buy full bags.</td></tr>
+  </table></div>
+  <div class="callout">Wear a working Survey Radiometer or a battery-powered Hazmat Suit so you can see the glowing contamination dust while walking around spraying.</div>
 </template>
 
-<template id="fire" data-title="Fire" data-group="Safety">
-  <h1>Fire</h1>
-  <h2 id="suppression">Fixed suppression</h2>
-  <div class="countdown"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="cdArc" cx="60" cy="60" r="52"/></svg><b id="cdNum">10</b></div>
-    <div><p>Fire → countdown → room flooded. ABORT on switchboard door C or the bridge panel.</p><button id="cdBtn" class="btn">Run countdown</button> <button id="cdAbort" class="btn ghost">Abort</button></div></div>
-  <h2 id="agents">Agents</h2>
-  <table><tr><td>CO2</td><td>Displaces air. Lethal. Fire can return.</td></tr><tr><td>FM-200</td><td>Breathable. Short hold.</td></tr><tr><td>Novec 1230</td><td>Kinder, longer hold</td></tr><tr><td>Halon</td><td>Best. Not sold.</td></tr></table>
-  <h2 id="metal">Metal fires</h2><div class="callout danger">Hot canister out, or melted core. Water worsens it. Agents don't stop it. <b>Class D only.</b></div>
+<template id="fire" data-title="Fire & 1MC" data-group="Safety">
+  <h1>Fire &amp; 1MC Alarms</h1>
+  <h2 id="suppression">Reactor Room Fixed Suppression</h2>
+  <p>Two agent cylinders sit on Switchboard Door C. When armed, a reactor room fire triggers a 30 s evacuation countdown before flooding the compartment. Use <b>RELEASE</b> or <b>ABORT</b> on Door C or the Bridge Panel.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Agent</th><th>Breathable?</th><th>Re-ignition Hold</th><th>Notes</th></tr>
+    <tr><td><b>CO2</b></td><td><span class="tag bad">Lethal</span></td><td>None</td><td>Default starter cylinder. Clear the room before discharge.</td></tr>
+    <tr><td><b>FM-200</b></td><td><span class="tag ok">Yes</span></td><td>Short</td><td>Clean agent; hot fires produce mild stinging fumes.</td></tr>
+    <tr><td><b>Novec 1230</b></td><td><span class="tag ok">Yes</span></td><td>Medium</td><td>Safer, longer hold, higher cost.</td></tr>
+    <tr><td><b>Halon</b></td><td><span class="tag ok">Yes</span></td><td>Longest</td><td>Salvage only (wrecks / pirate subs).</td></tr>
+  </table></div>
+  <h2 id="metal">Metal Fires &amp; Steam Explosions</h2>
+  <div class="callout danger"><b>Burning fuel cladding or a melted core is a Metal Fire.</b> Water makes it worse and fixed suppression won't keep it out — use the <b>Class D Extinguisher</b> (salt powder) on the reactor room wall. Hot fuel dropped in water causes a violent steam explosion after 3 seconds.</div>
+  <h2 id="pa">1MC Ship-Wide PA Signals</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Signal</th><th>Meaning</th></tr>
+    <tr><td>Two rings</td><td>Urgent call — listen to the compartment &amp; hazard</td></tr>
+    <tr><td>Three rings</td><td>Routine operational announcement</td></tr>
+    <tr><td>One long continuous ring</td><td>Immediate evacuation (hot fuel / criticality)</td></tr>
+    <tr><td>General Alarm / Fire Bell</td><td>Battle stations / reactor room fire</td></tr>
+  </table></div>
 </template>
 
-<template id="pa" data-title="1MC" data-group="Safety">
-  <h1>1MC</h1>
-  <p>Ship's PA. Speakers in every room, muffled through bulkheads.</p>
-  <table><tr><th>Signal</th><th>Meaning</th></tr><tr><td>Two rings</td><td>Trouble, listen</td></tr><tr><td>Three rings</td><td>Routine news</td></tr><tr><td>One long ring</td><td>Get out of the named place</td></tr><tr><td>General alarm</td><td>Battle stations</td></tr><tr><td>Fire bell</td><td>Reactor room fire</td></tr></table>
+<!-- ==================== MAINTENANCE ==================== -->
+<template id="repairs" data-title="Faults & Repairs" data-group="Maintenance">
+  <h1>Faults &amp; Repairs</h1>
+  <p class="lead">When <code>PLANT FAULT</code> lights, diagnose the system with <code>TEST</code>, submit the 2-character <code>ID</code>, repair it, and run <code>TEST</code> again to clear.</p>
+  <p class="chain"><span>PLANT FAULT</span><span>TEST R/S/P/G/T</span><span>Match Table → ID</span><span>Fix / Fit Part</span><span class="ok">TEST ✓</span></p>
+  <div class="callout warn"><b>Advice Code vs Fault ID:</b> An advice code like <code>S9a</code> or <code>T9a</code> means "something is wrong in system S/T — run TEST". Do <b>not</b> type <code>9a</code> into ID; match your <code>TEST</code> readout to a 2-character code below (e.g. <code>S3</code>, <code>P1</code>, <code>T7</code>). Wrong guesses lock that system's tests for 20 s.</div>
+
+  <h2 id="fix-controls">How to Perform Each Repair</h2>
+  <div class="kv-grid">
+    <div><small>SCREWDRIVER FAULTS</small><b>Press E</b><span>Equip screwdriver → press E on reactor to open Repair UI (R1, R2, S1, S2)</span></div>
+    <div><small>SPARE PART FAULTS</small><b>Hold LMB</b><span>Hold part in hand next to reactor → hold LMB (4 s right trade, 8 s wrong) → mini-game</span></div>
+    <div><small>STEAM LEAKS (T7/T8)</small><b>LMB on Flange</b><span>Shut V.1 or V.2 (Door B) → hold wrench → LMB-click leaking flange → bolt across</span></div>
+  </div>
+
+  <h2 id="fault-table">Complete Fault Lookup Table (TEST → ID)</h2>
+  <div class="table-wrap"><table>
+    <tr><th>ID</th><th>TEST Readout Keyword</th><th>Fault</th><th>Trade &amp; Fix</th></tr>
+    <tr><td><code>R1</code></td><td>"half speed, every rod follows"</td><td>Rod drive slow</td><td>Engineer · Screwdriver (<b>E</b>)</td></tr>
+    <tr><td><code>R2</code></td><td>"speed normal, rod 4 does not move"</td><td>One rod stuck</td><td>Engineer · Screwdriver (<b>E</b>)</td></tr>
+    <tr><td><code>S1</code></td><td>"T-avg A reads 14 °C above B"</td><td>T-avg channel drift</td><td>Engineer · Screwdriver (<b>E</b>)</td></tr>
+    <tr><td><code>S2</code></td><td>"power N1 reads 40 % below N2"</td><td>Power channel low</td><td>Engineer · Screwdriver (<b>E</b>)</td></tr>
+    <tr><td><code>S3</code></td><td>"open circuit, no signal from head"</td><td>Sensor head failed (<code>---- °C</code>)</td><td>Engineer · <b>Sensor Head</b> (hold <b>LMB</b>)</td></tr>
+    <tr><td><code>P1</code></td><td>"9 mm/s vibration"</td><td>Pump B bearing worn</td><td>Mechanic · <b>Ball Bearing</b> (hold <b>LMB</b>)</td></tr>
+    <tr><td><code>P2</code></td><td>"quiet, discharge pressure low"</td><td>Pump B impeller worn</td><td>Mechanic · <b>Pump Impeller</b> (hold <b>LMB</b>)</td></tr>
+    <tr><td><code>G1</code></td><td>"60 % of clean, silt on tubes"</td><td>Steam generator fouled</td><td>Mechanic · <b>Descaling Compound</b> (hold <b>LMB</b>)</td></tr>
+    <tr><td><code>T1</code></td><td>"speed swings ±3 %"</td><td>Governor hunting</td><td>Mechanic · <b>Governor Servo Valve</b> (hold <b>LMB</b>)</td></tr>
+    <tr><td><code>T2</code></td><td>"11 mm/s at aft bearing"</td><td>Turbine bearing worn</td><td>Mechanic · <b>Ball Bearing</b> (hold <b>LMB</b>)</td></tr>
+    <tr><td><code>T4</code></td><td>"vacuum 0.62 bar"</td><td>Condenser vacuum low</td><td>Mechanic · <b>Steam Pipe Sealant</b> (hold <b>LMB</b>)</td></tr>
+    <tr><td><code>T7</code></td><td>"leak at steam chest flange"</td><td>Main steam line leak</td><td>Mechanic · Shut <b>V.1</b> + Wrench (<b>LMB</b> flange)</td></tr>
+    <tr><td><code>T8</code></td><td>"leak on crossover pipe"</td><td>Crossover pipe leak</td><td>Mechanic · Shut <b>V.2</b> + Wrench (<b>LMB</b> flange)</td></tr>
+  </table></div>
+
+  <h2 id="minigames">Fitting Mini-Games (15 s Limit)</h2>
+  <p>The right trade with skill 50+ gets a subtle green hint. Failing ruins the part (leaving a broken part for the deconstructor) and keeps the fault open.</p>
+  <ul>
+    <li><b>Bolts (Impeller / Servo / Steam Flange):</b> Tighten across — click a bolt, then the one directly opposite.</li>
+    <li><b>Bearing:</b> Rotate shaft (wheel or A/D) until alignment clicks, then click <b>SEAT</b>.</li>
+    <li><b>Sealant:</b> Hold LMB to pump pressure into the green band (4.5–6.5 bar) until set.</li>
+    <li><b>Descaler:</b> Hold LMB to pump and release right at peak flow.</li>
+    <li><b>Sensor Head:</b> Turn knob (wheel or A/D) to match TEST signal, then click <b>CAL</b>.</li>
+  </ul>
 </template>
 
-<template id="repairs" data-title="Repairs" data-group="Maintenance">
-  <h1>Repairs</h1>
-  <h2 id="flow">Fault flow</h2>
-  <p class="chain"><span>PLANT FAULT</span><span>TEST</span><span>ID → work order</span><span>Fix</span><span class="ok">TEST ✓</span></p>
-  <h2 id="parts">Parts</h2>
-  <table><tr><th>Part</th><th>For</th><th>Fitting</th></tr><tr><td>Ball bearing</td><td>Pump B, turbine</td><td>Seat when marks align</td></tr><tr><td>Pump impeller</td><td>Pump B</td><td>Bolts, cross pattern</td></tr><tr><td>Governor servo</td><td>Turbine</td><td>Bolts, cross pattern</td></tr><tr><td>Pipe sealant</td><td>Condenser</td><td>Hold pressure in band</td></tr><tr><td>Descaler</td><td>Steam generator</td><td>Stop at peak flow</td></tr><tr><td>Sensor head</td><td>Core temp</td><td>Match signal, CAL</td></tr></table>
-  <h2 id="leaks">Steam leaks</h2><p>T7 / T8: shut the valve, wrench the flange.</p>
-</template>
-
-<template id="items" data-title="Items" data-group="Maintenance">
-  <h1>Items</h1>
-  <div class="filters" id="filters"></div>
+<template id="items" data-title="Item Index" data-group="Reference">
+  <h1>Item Index</h1>
+  <div class="item-bar">
+    <input id="itemSearch" type="search" placeholder="Filter items by name or description…">
+    <div class="filters" id="filters"></div>
+  </div>
   <div class="items" id="itemGrid"></div>
 </template>
 
-<template id="screenshots" data-title="Screenshots" data-group="Maintenance">
-  <h1>Screenshots</h1>
+<template id="screenshots" data-title="Gallery" data-group="Reference">
+  <h1>Gallery</h1>
+  <p class="lead">Click any screenshot to zoom.</p>
   <div class="gallery" id="gallery"></div>
 </template>
 

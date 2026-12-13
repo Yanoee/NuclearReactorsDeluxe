@@ -61,4 +61,9 @@
     <MaxLevel tier="3" level="2" />
     <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="256,640,128,128" origin="0.5,0.5" />
   </UpgradeModule>
+  <UpgradeModule identifier="nuc_ventfilter" maxlevel="1" categories="reactors"
+                 name="Air vent radiation dust filter" description="HEPA and charcoal filters fitted to the sub's ventilation ducts: reduces radioactive dust spreading through the ship's vents by 65 %.">
+    <Price baseprice="3500" increaselow="+0%" increasehigh="+0%" />
+    <Sprite texture="%ModDir%/Content/Upgrades/vent_filter.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+  </UpgradeModule>
 </UpgradeModules>

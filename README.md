@@ -24,6 +24,7 @@ Replaces the vanilla reactor with a pressurised-water plant.
 | **Fuel** | LEU, HALEU, HEU, MOX, TH-MOX, FU-MOX. Licence levels. |
 | **Radiation** | Shine through bulkheads, dust that spreads, dose, badges |
 | **Gear** | NUC-3 / NUC-7 suits, masks, KI, radiometer, PDA, decon kit |
+| **Upgrades** | 11 reactor upgrades (auto regulator, accumulator, hafnium rods, vent dust filter, etc.) |
 | **Fire** | Fixed suppression, 4 agents, metal fires, steam explosions |
 | **1MC** | Ship-wide PA, spoken calls, alarms |
 | **Repairs** | Fault codes, tests, work orders, hand-fitted parts |
@@ -66,4 +67,4 @@ Replaces the vanilla reactor with a pressurised-water plant.
 | ![](media/12-medical.png) | ![](media/13-fire-repair.png) |
 
 ---
-Made with help from Claude Code.
+Made with help from AI agents.

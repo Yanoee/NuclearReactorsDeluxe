@@ -286,13 +286,13 @@ public partial class NucReactor
             : new (string, string, double, double, double, double, double, double)[]
             {
                 ("PRIMARY", "MPa", p.PrimaryPressure, 0, 20, 15, 16, double.NaN),
-                ("T-AVG", "°C", p.TAvg + SensorDrift, 100, 350, 295, 305, double.NaN),
+                ("T-AVG", "°C", SensorBlank ? double.NaN : p.TAvg + SensorDrift, 100, 350, 295, 305, double.NaN),
                 ("CORE FLOW", "%", p.Flow * 100, 0, 120, 90, 110, double.NaN),
             };
-        for (int k = 0; k < dials.Length; k++) { Gauge(ink, 90, 56 + k * 138, 54, dials[k]); }
+        for (int k = 0; k < dials.Length; k++) { Gauge(ink, 90, 56 + k * 138, 54, dials[k], blackout); }
     }
 
-    internal static void Gauge(Ink ink, float cx, float cy, float r, (string name, string unit, double value, double lo, double hi, double bandLo, double bandHi, double mark) d)
+    internal static void Gauge(Ink ink, float cx, float cy, float r, (string name, string unit, double value, double lo, double hi, double bandLo, double bandHi, double mark) d, bool off = false)
     {
         ink.Art(ConsoleArt.Gauge, cx - r, cy - r, cx + r, cy + r);
         // 270 degrees of sweep, from the bottom left round to the bottom right.
@@ -327,7 +327,8 @@ public partial class NucReactor
         }
         ink.Write(d.unit, cx, cy - r * 0.34f, print * 0.8f, align: 0, maxWidth: r * 0.8f);
         ink.TextScale = scale;
-        if (blackout) { d.value = d.lo; d.mark = double.NaN; }  // no power: the needle rests on its stop
+        bool blank = double.IsNaN(d.value);
+        if (off || blank) { d.value = d.lo; d.mark = double.NaN; }  // no power or dead sensor: the needle rests on its stop
         if (!double.IsNaN(d.mark))
         {
             // A red pointer on the rim: where the load is.
@@ -342,9 +343,9 @@ public partial class NucReactor
         ink.Art(ConsoleArt.GaugeGlass, cx - r, cy - r, cx + r, cy + r);
         // The name and the reading under the dial, on a small dark window.
         ink.Art(ConsoleArt.Bezel, cx - 86, cy + r + 3, cx + 86, cy + r + 27);
-        string shown = d.value >= 1000 ? $"{d.value:0}" : d.hi <= 20 ? $"{d.value:0.0}" : $"{d.value:0}";
+        string shown = blank ? "----" : d.value >= 1000 ? $"{d.value:0}" : d.hi <= 20 ? $"{d.value:0.0}" : $"{d.value:0}";
         ink.Write(d.name, cx - 78, cy + r + 15, Ink.Dim, maxWidth: 92);
-        if (!blackout) { ink.Write(shown, cx + 78, cy + r + 15, Ink.Amber, GUIStyle.MonospacedFont, 1, 60); }
+        if (!off) { ink.Write(shown, cx + 78, cy + r + 15, Ink.Amber, GUIStyle.MonospacedFont, 1, 60); }
     }
 
     // Hover tips only: the picture is to look at. A click takes you to the switchboard, where the controls are.

@@ -22,7 +22,7 @@ static class Fallout
         foreach (Character c in Character.CharacterList)
         {
             float near = 1f - Vector2.Distance(c.WorldPosition, worldPosition) / reach;
-            if (near > 0f && !c.IsDead) { Radiation.Expose(c, 1000f * 3600f * near * near, 1f); }  // 1 Sv at the centre
+            if (near > 0f && !c.IsDead) { Radiation.Expose(c, 1000f * 3600f * near * near, 1f, uncapped: true); }  // 1 Sv at the centre
         }
     }
 }

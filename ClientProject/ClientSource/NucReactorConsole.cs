@@ -489,7 +489,7 @@ public partial class NucReactor
         _ => Math.Min((float)p.TurbineLimit, 1f),
     };
 
-    string LockReason(Plant p) => Stopping ? "STOPPING" : p.Automation ? "AUTO" : p.ReactorTripped ? "SCRAM" : p.ShutdownBankOut ? $"CTR ROD {p.ShutdownBank * 100:0} %" : "CTR ROD IN";
+    string LockReason(Plant p) => Stopping ? "STOPPING" : !p.HasPower ? "NO POWER" : p.Automation ? "AUTO" : p.ReactorTripped ? "SCRAM" : p.ShutdownBankOut ? $"CTR ROD {p.ShutdownBank * 100:0} %" : "CTR ROD IN";
 
     // A lever being dragged moves here every frame, and goes to the server ten times a second and once more when let go.
     void SetLever(Plant p, int i, float v, bool final = false)
@@ -602,6 +602,7 @@ public partial class NucReactor
         if (Plant is not Plant p) { return; }
         if (!Qualified(Character.Controlled))
         {
+            dragging = -1;
             if (GUI.MouseOn == c && PlayerInput.PrimaryMouseButtonClicked()) { Act(Do.Rods); }
             return;
         }
@@ -642,6 +643,7 @@ public partial class NucReactor
         {
             if (!LeverLocked(p, over)) { dragging = over; }
         }
+        if (dragging >= 0 && LeverLocked(p, dragging)) { dragging = -1; }
         if (dragging >= 0) { SetLever(p, dragging, (bottom - ink.Mouse.Y) / (bottom - LeverTop)); }
         else if (GUI.MouseOn == c && over >= 0 && PlayerInput.ScrollWheelSpeed != 0 && !LeverLocked(p, over))
         {
@@ -832,7 +834,7 @@ public partial class NucReactor
         float nx = lx + 290, nw = Math.Min(250, mid - 236 - nx - 16);
         (string name, string value, Color colour)[] numbers =
         [
-            ("POWER", $"{PanelPower(p) * 100:0.0} %", Ink.Text),
+            ("POWER", PanelPower(p) is > 1e-5 and < 0.1 ? $"{PanelPower(p) * 100:0.###} %" : $"{PanelPower(p) * 100:0.0} %", Ink.Text),
             ("T-HOT", $"{p.THot:0} °C", p.THot > 320 ? Ink.Red : Ink.Text),
             ("T-COLD", $"{p.TCold:0} °C", Ink.Text),
             ("HOT PELLET", $"{p.HotPelletTemp:0} °C", p.HotPelletTemp > 2000 ? Ink.Red : Ink.Text),
@@ -1078,17 +1080,17 @@ public partial class NucReactor
         if (p.RodTarget < 0) { p.RodTarget = p.ControlBank; }
 
         foreach (var refresh in refreshers) { refresh(p); }
-        blackout = PowerSource == "NONE";
         if (blackout) { terminalOn = false; }  // SKALA boots again when power is back
         else if (console.Visible && page == TerminalPage) { BootTerminal(); }
         if (console.Visible && page == TerminalPage && terminalOn && terminalBoot < 2f) { humSeen = Timing.TotalTime; }
+    }
 
-        if ((historyTimer -= deltaTime) <= 0f)
-        {
-            historyTimer = 0.5f;
-            history.Add(((float)PanelPower(p) * 100f, (float)p.TAvg + SensorDrift, (float)p.THot));
-            if (history.Count > 1200) { history.RemoveAt(0); }
-        }
+    partial void RecordHistory(Plant p, float deltaTime)
+    {
+        if ((historyTimer -= deltaTime) > 0f) { return; }
+        historyTimer = 0.5f;
+        history.Add(((float)p.Power * 100f, (float)p.TAvg, (float)p.THot));
+        if (history.Count > 1200) { history.RemoveAt(0); }
     }
 
 }

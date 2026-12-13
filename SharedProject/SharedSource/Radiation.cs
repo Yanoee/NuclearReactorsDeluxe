@@ -140,7 +140,7 @@ static class Radiation
     {
         static void Postfix(Hull hull, Character character, ref float __result)
         {
-            if (hull == null || __result <= 0f) { return; }
+            if (hull == null || character == null || __result <= 0f) { return; }
             var centre = new Vector2(hull.WorldRect.Center.X, hull.WorldRect.Y - hull.WorldRect.Height / 2f);
             float rate = sources.Where(s => s.item.GetRootInventoryOwner() != character).Sum(s => RateAt(s, centre)) + Contamination.GetValueOrDefault(hull);  // not what it carries to the cask
             float limit = Suit(character)?.Prefab.Identifier == Heavy ? 5000f : Suit(character) != null ? 500f : 50f;
@@ -249,9 +249,11 @@ static class Radiation
     {
         if (sub == null) { return ""; }
         var c = System.Globalization.CultureInfo.InvariantCulture;
-        var rooms = RoomsOf(sub).Select((h, n) => (n, Contamination.GetValueOrDefault(h))).Where(r => r.Item2 > 1e-4f).Select(r => $"r{r.n}={r.Item2.ToString(c)}");
+        var list = RoomsOf(sub);
+        var rooms = list.Select((h, n) => (n, Contamination.GetValueOrDefault(h))).Where(r => r.Item2 > 1e-4f).Select(r => $"r{r.n}={r.Item2.ToString(c)}");
+        var alpha = list.Select((h, n) => (n, Alpha.GetValueOrDefault(h))).Where(r => r.Item2 > 1e-4f).Select(r => $"a{r.n}={r.Item2.ToString(c)}");
         var suits = SuitsIn(sub).Select((s, n) => (n, SuitDirt.GetValueOrDefault(s))).Where(r => r.Item2 > 1e-3f).Select(r => $"s{r.n}={r.Item2.ToString(c)}");
-        return string.Join(";", rooms.Concat(suits));
+        return string.Join(";", rooms.Concat(alpha).Concat(suits));
     }
 
     public static void Load(Submarine? sub, string saved)
@@ -265,6 +267,7 @@ static class Radiation
             if (kv.Length != 2 || kv[0].Length < 2 || !int.TryParse(kv[0][1..], out int n) ||
                 !float.TryParse(kv[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float value)) { continue; }
             if (kv[0][0] == 'r' && n < rooms.Count) { Contamination[rooms[n]] = value; }
+            if (kv[0][0] == 'a' && n < rooms.Count) { Alpha[rooms[n]] = value; }
             if (kv[0][0] == 's' && n < suits.Count) { SuitDirt[suits[n]] = value; }
         }
     }
@@ -296,7 +299,7 @@ static class Radiation
         wallCache.Clear();
         tritium.Clear();
         sources = FindSources().ToList();
-        if (sources.Count > 0)
+        if (sources.Count > 0 || Contamination.Count > 0)
         {
             foreach (Hull hull in Hull.HullList)
             {
@@ -342,6 +345,10 @@ static class Radiation
             if (leak > 0f) { Contaminate(hull, leak * dt / 60f); }
             if (leak > 0f && r.Rods().Any(f => f.Prefab.Identifier.Value.Contains("mox"))) { Dust(hull, leak * 0.02f * dt / 60f); }
         }
+        foreach (Hull h in Alpha.Keys.ToList())
+        {
+            if (h.Removed || (Alpha[h] *= MathF.Pow(0.5f, dt / 3600f)) < 1e-4f) { Alpha.Remove(h); }
+        }
         if (Contamination.Count == 0) { return; }
 
         foreach (Gap gap in Gap.GapList)
@@ -355,22 +362,22 @@ static class Radiation
         }
 
         // The ducts: every room with a vent shares air with the others in its sub, unless the boat is at Circle William.
+        // With the Air Vent Radiation Dust Filter upgrade, HEPA filters trap 65 % of dust entering cleaner rooms through the ducts.
         foreach (var group in Item.ItemList.Where(i => i.GetComponent<Vent>() != null && i.CurrentHull != null).GroupBy(i => i.Submarine))
         {
             if (Item.ItemList.Any(i => i.Submarine == group.Key && i.GetComponent<NucReactor>() is { CircleWilliam: true })) { continue; }
+            bool filtered = Item.ItemList.Any(i => i.Submarine == group.Key && i.GetComponent<NucReactor>() is { VentFilter: > 0 });
             var hulls = group.Select(i => i.CurrentHull!).Distinct().ToList();
             float average = hulls.Average(h => Contamination.GetValueOrDefault(h));
             foreach (Hull h in hulls)
             {
                 float c = Contamination.GetValueOrDefault(h);
-                Contamination[h] = c + (average - c) * Math.Min(1f, 0.01f * dt);
+                float delta = (average - c) * Math.Min(1f, 0.01f * dt);
+                if (filtered && delta > 0f) { delta *= 0.35f; }
+                Contamination[h] = c + delta;
             }
         }
 
-        foreach (Hull h in Alpha.Keys.ToList())
-        {
-            if (h.Removed || (Alpha[h] *= MathF.Pow(0.5f, dt / 3600f)) < 1e-4f) { Alpha.Remove(h); }
-        }
         foreach (Hull h in Contamination.Keys.ToList())
         {
             float c = Contamination[h] * MathF.Pow(0.5f, dt / 1200f);  // settles with a 20 minute half-life
@@ -424,7 +431,7 @@ static class Radiation
 
     // Adds the dose and the sickness it brings; returns the mSv/h that got through the suit. Vanilla takes the character's own
     // resistance off afterwards (the PUCS has one), so we hand it the amount divided by what it will keep.
-    public static float Expose(Character character, float mSvPerHour, float seconds)
+    public static float Expose(Character character, float mSvPerHour, float seconds, bool uncapped = false)
     {
         if (mSvPerHour <= 0f) { return 0f; }
         float stopped = character.Inventory?.AllItems.Where(i => Worn(character, i)).Select(i => GammaStop.GetValueOrDefault(i.Prefab.Identifier)).DefaultIfEmpty(0f).Max() ?? 0f;
@@ -432,7 +439,7 @@ static class Radiation
         Dose[character] = Dose.GetValueOrDefault(character) + mSv;
         Recent[character] = Recent.GetValueOrDefault(character) + mSv;
         float gain = mSv / 1000f * SicknessPerSievert * (character.CharacterHealth.GetAfflictionStrengthByIdentifier("nuc_radioprotect".ToIdentifier()) > 0f ? 0.5f : 1f);
-        gain = character.IsHuman ? Math.Min(gain, CapPerMinute / 60f * seconds) : gain * 3f;
+        gain = character.IsHuman ? (uncapped ? gain : Math.Min(gain, CapPerMinute / 60f * seconds)) : gain * 3f;
         var sickness = AfflictionPrefab.Prefabs["radiationsickness"];
         float resistance = character.CharacterHealth.GetResistance(sickness, LimbType.None);
         character.CharacterHealth.ApplyAffliction(null, sickness.Instantiate(gain / Math.Max(0.05f, 1f - resistance)));

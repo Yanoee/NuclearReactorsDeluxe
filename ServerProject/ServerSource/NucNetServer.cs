@@ -1,4 +1,5 @@
 using Barotrauma;
+using Barotrauma.Items.Components;
 using Barotrauma.Networking;
 using Barotrauma.Plugins;
 
@@ -12,16 +13,21 @@ public static partial class Net
     static partial void InitSide()
     {
         Game.RegisterHandler<NucHeader, ActMsg>(NucHeader.Act, OnAct);
+#if DEBUG
         Game.RegisterHandler<NucHeader, TestMsg>(NucHeader.Test, (msg, client) => ServerTest.Run(msg.Text, client));
+#endif
         PluginServiceProvider.GetService<ISimpleHookService>().RegisterHook<PluginOnPostUpdateDelegate>(Update);
     }
 
     static void OnAct(ActMsg msg, Client client)
     {
+        if (!Net.InRound || client.Character is not { IsDead: false, IsIncapacitated: false } who) { return; }
         if (Entity.FindEntityByID(msg.Item) is not Item item) { return; }
-        bool byRadio = NucReactor.Remote(msg.Action) && item.GetComponent<NucReactor>() is NucReactor r && NucPda.CarriedLink(client.Character) == r;
-        if (!CanReach(client.Character, item) && !byRadio) { return; }
-        foreach (var actor in item.Components.OfType<INucActor>()) { actor.Act(client.Character!, msg.Action, msg.Value); }
+        bool byRadio = NucReactor.Remote(msg.Action) && item.GetComponent<NucReactor>() is NucReactor r && NucPda.CarriedLink(who) == r;
+        bool fromBridge = NucReactor.FromBridge(msg.Action) && NucReactor.IsCaptain(who) &&
+            who.SelectedItem?.GetComponent<Steering>() is { } helm && helm.Item.Submarine == item.Submarine;
+        if (!CanReach(who, item) && !byRadio && !fromBridge) { return; }
+        foreach (var actor in item.Components.OfType<INucActor>()) { actor.Act(who, msg.Action, msg.Value); }
     }
 
     static partial void Broadcast(Item item, byte kind) => Game.Broadcast(NucHeader.Fx, new FxMsg(item.ID, kind));
@@ -51,15 +57,20 @@ public static partial class Net
     public static WorldMsg World()
     {
         var dirt = Radiation.Contamination.Where(d => !d.Key.Removed).ToList();
+        var alpha = Radiation.Alpha.Where(a => !a.Key.Removed).ToList();
         var fuels = Item.ItemList.Select(i => i.GetComponent<NucFuel>()).OfType<NucFuel>().ToList();
         var doses = Radiation.Dose.Where(d => !d.Key.Removed).ToList();
         var fires = MetalFire.Blazes.Where(b => !b.Hull.Removed).ToList();
         var suits = Radiation.SuitDirt.Where(d => !d.Key.Removed).ToList();
+        var dosimeters = Item.ItemList.Select(i => i.GetComponent<NucDosimeter>()).OfType<NucDosimeter>().ToList();
         return new WorldMsg(
             dirt.Select(d => d.Key.ID).ToArray(), dirt.Select(d => d.Value).ToArray(),
+            alpha.Select(a => a.Key.ID).ToArray(), alpha.Select(a => a.Value).ToArray(),
             fuels.Select(f => f.Item.ID).ToArray(), fuels.Select(f => f.Heat).ToArray(), fuels.Select(f => f.Activity).ToArray(),
+            fuels.Select(f => f.Xenon).ToArray(), fuels.Select(f => f.Iodine).ToArray(),
             doses.Select(d => d.Key.ID).ToArray(), doses.Select(d => d.Value).ToArray(),
             fires.Select(b => b.Hull.ID).ToArray(), fires.Select(b => b.Offset).ToArray(), fires.Select(b => b.Fuel).ToArray(),
-            suits.Select(d => d.Key.ID).ToArray(), suits.Select(d => d.Value).ToArray());
+            suits.Select(d => d.Key.ID).ToArray(), suits.Select(d => d.Value).ToArray(),
+            dosimeters.Select(d => d.Item.ID).ToArray(), dosimeters.Select(d => d.Reading).ToArray());
     }
 }

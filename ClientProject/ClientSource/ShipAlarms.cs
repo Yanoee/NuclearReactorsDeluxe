@@ -19,30 +19,48 @@ static class ShipAlarms
     static string speaking = "";
     static double nextStep, voiceEnds;
     static ShipSpeakers.Announcement? voice, alarm, generalAlarm, leak;
-    static SoundChannel? siren, roar, harsh;
-    static float noFireTime, fuelCheck, roarWanted, ringIn = 20f, redIn, chimeIn, preTripIn, adviceIn, unackedFor;
+    class ReactorWatch
+    {
+        public bool Primed, Tripped, TurbineRan, BatteryLow, FailedFuel, CoreDamage, Critical, LastBattery, Suppression, Wrecked, FuelLow, Licence, PreTrip, RedQuiet;
+        public double LowSince;
+        public float RedIn, ChimeIn, PreTripIn, AdviceIn, UnackedFor;
+        public SoundChannel? Siren;
+    }
+
+    static readonly Dictionary<NucReactor, ReactorWatch> watches = [];
+    static SoundChannel? roar, harsh;
+    static float noFireTime, fuelCheck, roarWanted, ringIn = 20f;
     static List<Item> helms = [];  // the nav terminals: the bridge hears the unanswered-alarm buzz there
     static Submarine? sub;
     static List<Hull> hulls = [];
     static List<NucReactor> reactors = [];
     static readonly HashSet<Hull> flooded = [];
     static readonly Dictionary<Hull, float> burning = [];  // rooms on fire: seconds since the flames were last seen
-    static bool primed, gq, general, leakQuiet, redQuiet, harshQuiet, tripped, turbineRan, batteryLow, failedFuel, coreDamage, critical, lastBattery, suppression, wrecked, hotFuel, fuelLow, criticality, licence, preTrip;
-    static double lowSince;  // when power was last above 0.01 %: the "critical" call re-arms after 30 s below it
+    static bool gq, general, leakQuiet, harshQuiet, hotFuel, criticality;
 
     public static void Update(float deltaTime)
     {
-        if (GameMain.SoundManager == null || GameMain.SoundManager.Disabled || Screen.Selected != GameMain.GameScreen) { return; }
+        if (GameMain.SoundManager == null || GameMain.SoundManager.Disabled || Screen.Selected != GameMain.GameScreen)
+        {
+            if (sub != null || roar != null || harsh != null) { Reset(null); }
+            return;
+        }
         Preload();
         UpdateRoar(deltaTime);
         ShipSpeakers.Update(deltaTime);
         Submarine? current = Character.Controlled?.Submarine ?? Submarine.MainSub;
+        if (current != null && (current.Info.IsOutpost || current.Info.Type != SubmarineType.Player)) { current = null; }
         if (current != sub) { Reset(current); }
         if (sub == null) { return; }
 
         WatchFire(deltaTime);
         WatchFlooding();
         WatchLooseFuel(deltaTime);
+        foreach (NucReactor gone in watches.Keys.Where(r => r.Item.Removed).ToList())
+        {
+            watches[gone].Siren?.FadeOutAndDispose();
+            watches.Remove(gone);
+        }
         foreach (NucReactor reactor in reactors)
         {
             if (reactor.FullMode && reactor.Plant != null && !reactor.Item.Removed) { WatchReactor(reactor, reactor.Plant, deltaTime); }
@@ -51,7 +69,7 @@ static class ShipAlarms
         if ((ringIn -= deltaTime) <= 0f)
         {
             ringIn = Rand.Range(45f, 65f);
-            foreach (NucReactor reactor in reactors.Where(r => r.FullMode && r.PowerSource != "NONE" && r.Item.CurrentHull != null))
+            foreach (NucReactor reactor in reactors.Where(r => !r.Item.Removed && r.FullMode && r.PowerSource != "NONE" && r.Item.CurrentHull != null))
             {
                 Play("pa_start_1ring", 0.45f, new Vector2(reactor.Item.WorldPosition.X, reactor.Item.CurrentHull.WorldRect.Y - 28), 1500f);
             }
@@ -132,20 +150,24 @@ static class ShipAlarms
     static void Reset(Submarine? current)
     {
         sub = current;
-        hulls = Hull.HullList.Where(h => h.Submarine == sub).ToList();
-        reactors = Item.ItemList.Where(i => i.Submarine == sub).Select(i => i.GetComponent<NucReactor>()).Where(r => r != null).ToList();
-        helms = Item.ItemList.Where(i => i.Submarine == sub && i.GetComponent<Steering>() != null).ToList();
+        hulls = sub == null ? [] : Hull.HullList.Where(h => h.Submarine == sub).ToList();
+        reactors = sub == null ? [] : Item.ItemList.Where(i => i.Submarine == sub).Select(i => i.GetComponent<NucReactor>()).Where(r => r != null).ToList();
+        helms = sub == null ? [] : Item.ItemList.Where(i => i.Submarine == sub && i.GetComponent<Steering>() != null).ToList();
         general = reactors.Any(r => r.GeneralAlarm);  // already on when you come aboard: no call, just the alarm
         burning.Clear();
         flooded.Clear();
         steps.Clear();
-        primed = gq = tripped = turbineRan = batteryLow = failedFuel = coreDamage = critical = lastBattery = suppression = wrecked = hotFuel = false;
-        siren?.Dispose();
+        foreach (ReactorWatch w in watches.Values) { w.Siren?.Dispose(); }
+        watches.Clear();
+        gq = leakQuiet = harshQuiet = hotFuel = criticality = masksOn = steamWarn = false;
+        speaking = "";
+        noFireTime = fuelCheck = roarWanted = 0f;
+        nextStep = voiceEnds = 0;
+        roar?.Dispose();
         harsh?.Dispose();
-        siren = harsh = null;
+        roar = harsh = null;
         ShipSpeakers.Clear();
         alarm = voice = generalAlarm = leak = null;
-        unackedFor = 0;
     }
 
     static void WatchFire(float deltaTime)
@@ -167,7 +189,7 @@ static class ShipAlarms
             Call("fire" + Place(hull));
         }
         noFireTime = anyFire ? 0 : noFireTime + deltaTime;
-        if (gq && noFireTime > 20 && !coreDamage)
+        if (gq && noFireTime > 20 && !watches.Values.Any(w => w.CoreDamage))
         {
             gq = false;
             Call("secure_gq");
@@ -186,61 +208,62 @@ static class ShipAlarms
 
     static void WatchReactor(NucReactor reactor, Plant p, float deltaTime)
     {
+        if (!watches.TryGetValue(reactor, out ReactorWatch? w)) { watches[reactor] = w = new ReactorWatch(); }
         // The first look only notes how things stand, so loading a sub doesn't set off every call.
-        if (!primed)
+        if (!w.Primed)
         {
-            primed = true;
-            (tripped, turbineRan, failedFuel, coreDamage, fuelLow) = (p.ReactorTripped, !p.TurbineTripped && p.Omega > 0.9, p.FailedFuel, p.FuelDamage > 0, p.Burnup > 0.8);
-            (lastBattery, wrecked, suppression) = (reactor.PowerSource is "REACTOR BATTERY" or "NONE", reactor.Wrecked, reactor.SuppressionCountdown >= 0f);
-            licence = reactor.UnlicensedFuel && !p.ReactorTripped && p.Power > 0.001;
-            critical = p.Reactivity >= 0 && p.Power > 1e-3;
-            batteryLow = p.Battery < 0.25;
-            preTrip = p.PreTrip != "";
+            w.Primed = true;
+            (w.Tripped, w.TurbineRan, w.FailedFuel, w.CoreDamage, w.FuelLow) = (p.ReactorTripped, !p.TurbineTripped && p.Omega > 0.9, p.FailedFuel, p.FuelDamage > 0, p.Burnup > 0.8);
+            (w.LastBattery, w.Wrecked, w.Suppression) = (reactor.PowerSource is "REACTOR BATTERY" or "NONE", reactor.Wrecked, reactor.SuppressionCountdown >= 0f);
+            w.Licence = reactor.UnlicensedFuel && !p.ReactorTripped && p.Power > 0.001;
+            w.Critical = p.Reactivity >= 0 && p.Power > 1e-3;
+            w.BatteryLow = p.Battery < 0.25;
+            w.PreTrip = p.PreTrip != "";
             Array.Clear(reactor.NewAlarms);
             return;
         }
-        if (Rising(ref preTrip, p.PreTrip != "" && !p.ReactorTripped)) { Call("pretrip"); }
+        if (Rising(ref w.PreTrip, p.PreTrip != "" && !p.ReactorTripped)) { Call("pretrip"); }
         bool lit = reactor.PowerSource != "NONE";  // the console's electronics
         Vector2 at = reactor.Item.WorldPosition;
-        if (Rising(ref tripped, p.ReactorTripped))
+        if (Rising(ref w.Tripped, p.ReactorTripped))
         {
             Call("scram");
         }
         // "Loss of main turbine" only when a turbine that was running trips by itself: not a cold start, a stop or a hand trip.
-        if (!p.TurbineTripped && p.Omega > 0.9) { turbineRan = true; }
-        else if (p.TurbineTripped && turbineRan)
+        if (!p.TurbineTripped && p.Omega > 0.9) { w.TurbineRan = true; }
+        else if (p.TurbineTripped && w.TurbineRan)
         {
-            turbineRan = false;
+            w.TurbineRan = false;
             if (!p.ReactorTripped && p.TurbineTripCause is not ("normal stop" or "tripped by hand")) { Call("turbine_trip"); }
         }
-        if (Rising(ref batteryLow, p.Battery < 0.25 && (p.TurbineTripped || p.Omega < 0.9))) { Call("battery_low"); }
-        if (Rising(ref failedFuel, p.FailedFuel)) { Call("radiation"); }
-        if (Rising(ref licence, reactor.UnlicensedFuel && !p.ReactorTripped && p.Power > 0.001)) { Call("fuel_licence"); }
-        if (Rising(ref coreDamage, p.FuelDamage > 0)) { Call("core_damage"); }
-        if (Rising(ref fuelLow, p.Burnup > 0.8 && reactor.Rods().Count > 0)) { Call("fuel_low"); }
+        if (Rising(ref w.BatteryLow, p.Battery < 0.25 && (p.TurbineTripped || p.Omega < 0.9))) { Call("battery_low"); }
+        if (Rising(ref w.FailedFuel, p.FailedFuel)) { Call("radiation"); }
+        if (Rising(ref w.Licence, reactor.UnlicensedFuel && !p.ReactorTripped && p.Power > 0.001)) { Call("fuel_licence"); }
+        if (Rising(ref w.CoreDamage, p.FuelDamage > 0)) { Call("core_damage"); }
+        if (Rising(ref w.FuelLow, p.Burnup > 0.8 && reactor.Rods().Count > 0)) { Call("fuel_low"); }
         // "Reactor on line" once per start-up, AUTO and bots too: rods wiggling round critical don't repeat it. It re-arms after a scram, or once
         // the core has been shut down (below 0.01 %) for 30 s.
-        if (p.Power > 1e-4) { lowSince = Timing.TotalTime; }
-        if (p.ReactorTripped || Timing.TotalTime - lowSince > 30) { critical = false; }
-        if (!critical && p.Reactivity >= 0 && p.Power > 1e-3 && !p.ReactorTripped)
+        if (p.Power > 1e-4) { w.LowSince = Timing.TotalTime; }
+        if (p.ReactorTripped || Timing.TotalTime - w.LowSince > 30) { w.Critical = false; }
+        if (!w.Critical && p.Reactivity >= 0 && p.Power > 1e-3 && !p.ReactorTripped)
         {
-            critical = true;
+            w.Critical = true;
             Call("critical");
         }
-        if (Rising(ref lastBattery, reactor.PowerSource is "REACTOR BATTERY" or "NONE")) { Call("pumps_battery"); }
-        if (Rising(ref wrecked, reactor.Wrecked) && p.Melted) { Call("gq"); }
+        if (Rising(ref w.LastBattery, reactor.PowerSource is "REACTOR BATTERY" or "NONE")) { Call("pumps_battery"); }
+        if (Rising(ref w.Wrecked, reactor.Wrecked) && p.Melted) { Call("gq"); }
         bool counting = reactor.SuppressionCountdown >= 0f;
-        if (!counting && suppression) { TakeBack("suppression"); }  // aborted (or gone): the call stops too
-        if (Rising(ref suppression, counting))
+        if (!counting && w.Suppression) { TakeBack("suppression"); }  // aborted (or gone): the call stops too
+        if (Rising(ref w.Suppression, counting))
         {
             Call("suppression");
-            siren = Play("suppression_siren", 0.5f, reactor.Item.WorldPosition);
-            if (siren != null) { siren.Looping = true; }
+            w.Siren = Play("suppression_siren", 0.5f, reactor.Item.WorldPosition);
+            if (w.Siren != null) { w.Siren.Looping = true; }
         }
-        if (!counting && siren != null)
+        if (!counting && w.Siren != null)
         {
-            siren.FadeOutAndDispose();
-            siren = null;
+            w.Siren.FadeOutAndDispose();
+            w.Siren = null;
         }
 
         // The console beeps like bridge electronics. A new amber tile double-beeps once, a white one chirps. A red tile beeps
@@ -248,7 +271,7 @@ static class ShipAlarms
         // beeps faster and faster, and an urgent advice nobody has looked at beeps softly.
         if (lit && reactor.NewAlarms[1] > 0) { Play("bridge_amber", 0.5f, at); }
         if (lit && reactor.NewAlarms[2] > 0) { Play("bridge_white", 0.4f, at); }
-        if (reactor.NewAlarms[0] > 0) { redQuiet = false; }  // a new red tile speaks up even after a silence
+        if (reactor.NewAlarms[0] > 0) { w.RedQuiet = false; }  // a new red tile speaks up even after a silence
         Array.Clear(reactor.NewAlarms);
         bool unacked = false;
         for (int i = 0; i < Alarms.Tiles.Length; i++)
@@ -256,20 +279,20 @@ static class ShipAlarms
             var (name, level, _, _) = Alarms.Tiles[i];
             if (level == Alarms.Level.Red && name != "SCRAM" && reactor.Board[i].Up && !reactor.Board[i].Acked) { unacked = true; }
         }
-        unackedFor = unacked ? unackedFor + deltaTime : 0f;
-        if (!unacked) { redQuiet = false; }
-        if (!unacked) { redIn = 0f; }
-        else if (lit && !redQuiet && (redIn -= deltaTime) <= 0f) { redIn = 2f; Play("bridge_red", 0.5f, at); }
-        if (lit && !redQuiet && unackedFor > 30f && (chimeIn -= deltaTime) <= 0f)
+        w.UnackedFor = unacked ? w.UnackedFor + deltaTime : 0f;
+        if (!unacked) { w.RedQuiet = false; }
+        if (!unacked) { w.RedIn = 0f; }
+        else if (lit && !w.RedQuiet && (w.RedIn -= deltaTime) <= 0f) { w.RedIn = 2f; Play("bridge_red", 0.5f, at); }
+        if (lit && !w.RedQuiet && w.UnackedFor > 30f && (w.ChimeIn -= deltaTime) <= 0f)
         {
-            chimeIn = 10f;
+            w.ChimeIn = 10f;
             Play("bridge_unack", 0.7f, at);
-            foreach (Item helm in helms) { Play("bridge_unack", 0.6f, helm.WorldPosition); }
+            foreach (Item helm in helms.Where(h => !h.Removed)) { Play("bridge_unack", 0.6f, helm.WorldPosition); }
         }
-        if (p.PreTrip == "" || p.ReactorTripped) { preTripIn = 0f; }
-        else if (lit && (preTripIn -= deltaTime) <= 0f) { preTripIn = 3.6f; Play("bridge_pretrip", 0.6f, at); }
-        if (!lit || !reactor.AdviceCalling(p)) { adviceIn = 0f; }
-        else if ((adviceIn -= deltaTime) <= 0f) { adviceIn = 2f; Play("bridge_white", 0.25f, at); }
+        if (p.PreTrip == "" || p.ReactorTripped) { w.PreTripIn = 0f; }
+        else if (lit && (w.PreTripIn -= deltaTime) <= 0f) { w.PreTripIn = 3.6f; Play("bridge_pretrip", 0.6f, at); }
+        if (!lit || !reactor.AdviceCalling(p)) { w.AdviceIn = 0f; }
+        else if ((w.AdviceIn -= deltaTime) <= 0f) { w.AdviceIn = 2f; Play("bridge_white", 0.25f, at); }
     }
 
     // A canister out of the core while still hot: the most dangerous thing on the boat.
@@ -284,7 +307,7 @@ static class ShipAlarms
         bool flash = Item.ItemList.Any(i => i.Submarine == sub && i.HasTag("nuc_cask".ToIdentifier()) && NucFuel.Fissile(i) > NucFuel.CaskLimit);
         if (Rising(ref criticality, flash)) { Call("criticality"); }
         // Under those two calls, a harsh fast alarm at the console until it's over.
-        Vector2? console = reactors.FirstOrDefault()?.Item.WorldPosition;
+        Vector2? console = reactors.FirstOrDefault(r => !r.Item.Removed)?.Item.WorldPosition;
         if (!hot && !flash) { harshQuiet = false; }
         if ((hot || flash) && !harshQuiet && harsh is not { IsPlaying: true } && console != null)
         {
@@ -324,7 +347,16 @@ static class ShipAlarms
         leak?.Stop();
         harsh?.FadeOutAndDispose();
         harsh = null;
-        leakQuiet = redQuiet = harshQuiet = true;
+        leakQuiet = harshQuiet = true;
+        foreach (ReactorWatch w in watches.Values) { w.RedQuiet = true; }
+    }
+
+    public static void DisposeAll()
+    {
+        Reset(null);
+        foreach (Sound? s in sounds.Values) { s?.Dispose(); }
+        sounds.Clear();
+        preloaded = false;
     }
 
     // True once when the condition turns on; turns off again with the condition.

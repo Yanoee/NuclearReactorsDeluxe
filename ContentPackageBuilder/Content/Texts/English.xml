@@ -36,7 +36,7 @@
   <entityname.nuc_ki>Potassium Iodide Tablets</entityname.nuc_ki>
   <entitydescription.nuc_ki>Fills the thyroid with clean iodine, so breathed-in contamination does half the harm for a while. Useless against gamma.</entitydescription.nuc_ki>
   <entityname.nuc_hazmat>NUC-3 Hazmat Coverall</entityname.nuc_hazmat>
-  <entitydescription.nuc_hazmat>PVC coverall, boots, gloves and a gas mask. With an oxygen tank it's sealed against dust and smoke. Takes some of the heat off a fire. No help against the core's gamma.</entitydescription.nuc_hazmat>
+  <entitydescription.nuc_hazmat>PVC coverall, boots, gloves and a gas mask. With an oxygen tank it's sealed against dust and smoke. Takes some of the heat off a fire and stops 40 % of gamma.</entitydescription.nuc_hazmat>
   <entityname.nuc_hazmat_heavy>NUC-7 Liquidator Suit</entityname.nuc_hazmat_heavy>
   <entitydescription.nuc_hazmat_heavy>Rubber coverall under a lead vest, with a full-face mask and air pack. Stops almost all dust, some gamma and most of a fire's heat, but it gets hot fast.</entitydescription.nuc_hazmat_heavy>
   <entityname.nuc_hazmatheavyblueprint>Blueprint: NUC-7 Liquidator Suit</entityname.nuc_hazmatheavyblueprint>
@@ -44,7 +44,7 @@
   <afflictionname.nuc_heatstress>Heat stress</afflictionname.nuc_heatstress>
   <afflictiondescription.nuc_heatstress>Sealed in a heavy rubber suit, the body can't shed its heat. Take the suit off or cool down under a decon shower.</afflictiondescription.nuc_heatstress>
   <entityname.nuc_cask>Spent Fuel Cask</entityname.nuc_cask>
-  <entitydescription.nuc_cask>Lead-lined drum for eight canisters. Shields spent fuel, but doesn't cool it: a hot canister cooks the lining.</entitydescription.nuc_cask>
+  <entitydescription.nuc_cask>Lead-lined, water-filled drum for eight canisters. Shields spent fuel and cools a hot canister in 2-3 minutes, though hot fuel wears the lining. Keep total fissile load at 6 or under (LEU 1, HALEU/MOX 2, HEU/WGU 4) to prevent a criticality flash.</entitydescription.nuc_cask>
   <entityname.nuc_radmonitor>Area Radiation Monitor</entityname.nuc_radmonitor>
   <entityname.nuc_bridgepanel>Bridge Reactor Panel</entityname.nuc_bridgepanel>
   <entitydescription.nuc_bridgepanel>The captain's reactor controls: SCRAM, fire suppression, vent dampers and the general alarm.</entitydescription.nuc_bridgepanel>
@@ -92,7 +92,7 @@ METAL FIRES: a canister left hot in the open for long, or a melted core, sets th
   <entitydescription.nuc_pblue>Binds radioactive caesium taken into the body so it leaves. Slowly brings radiation sickness down.</entitydescription.nuc_pblue>
   <afflictionname.nuc_pblue>Prussian blue</afflictionname.nuc_pblue>
   <afflictiondescription.nuc_pblue>Caesium is leaving the body faster: radiation sickness is slowly going down.</afflictiondescription.nuc_pblue>
-  <nuc.sprayer.hint>[AIM] + [USE] spray</nuc.sprayer.hint>
+  <nuc.sprayer.hint>[USE] spray</nuc.sprayer.hint>
   <nuc.itemmsg.wash>[[use]] Wash (soap: [washes] washes)</nuc.itemmsg.wash>
   <nuc.itemmsg.nosoap>No soap: [[select]] open, put soap water in</nuc.itemmsg.nosoap>
   <nuc.decon.nosoap>The decon booth needs a soap water canister.</nuc.decon.nosoap>

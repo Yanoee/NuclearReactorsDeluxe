@@ -165,6 +165,7 @@ public partial class NucReactor
             prompt.RectTransform.NonScaledSize = at.Size;
             prompt.Visible = terminalOn && terminalBoot <= 0f;
         }
+        if (!terminalOn || terminalBoot > 0f) { return; }
         if (GUI.MouseOn != c && GUI.MouseOn != prompt) { return; }
         int most = Math.Max(0, skalaOut.Count - AnswerLines);
         if (PlayerInput.ScrollWheelSpeed != 0) { skalaScroll = Math.Clamp(skalaScroll + Math.Sign(PlayerInput.ScrollWheelSpeed) * 2, 0, most); }
@@ -255,7 +256,7 @@ public partial class NucReactor
                     ("PRIMARY", $"{p.PrimaryPressure:0.00} MPA   FLOW {p.Flow * 100:0} %"),
                     ("SUBCOOLING", $"{p.SubcoolingMargin:0} C   MARGIN {p.HeatRemovalMargin:0.00}"),
                     ("SG LEVEL / STEAM", $"{p.SteamGeneratorLevel:0} %   {p.SteamPressure:0.00} MPA"),
-                    ("POWER (TRUE)", $"{p.Power * 100:0.0} %   SUR {p.StartupRate:+0.00;-0.00} DPM"),
+                    ("POWER (TRUE)", $"{(p.Power is > 1e-5 and < 0.1 ? $"{p.Power * 100:0.###}" : $"{p.Power * 100:0.0}")} %   SUR {p.StartupRate:+0.00;-0.00} DPM"),
                     ("HOT PELLET / CLAD", $"{p.HotPelletTemp:0} / {p.HotCladTemp:0} C"),
                     ("RODS / CENTRAL", $"{p.ControlBank * 100:0} % OUT   {(p.ShutdownBank >= 0.998 ? "OUT" : p.ShutdownBank <= 0.002 ? "IN" : $"{p.ShutdownBank * 100:0} %")}"),
                 ];
@@ -331,7 +332,7 @@ public partial class NucReactor
                     ("PLANT PUMPS", $"{p.HouseLoad * Scale:0} KW FROM {PowerSource}"),
                     ("REACTOR BATTERY", $"{p.Battery * 100:0} %"),
                     ("ACCUMULATOR", AccumulatorLevel > 0 ? $"{p.Accumulator * 100:0} %  {AccumulatorState(p)}" : "NOT FITTED"),
-                    ("EMERG. GENERATOR", $"{(GeneratorRunning ? "RUNNING" : "STOPPED")}, ABOUT {GeneratorTanks.Sum(t => t.Condition / t.MaxCondition) * 5:0} MIN FUEL"),
+                    ("EMERG. GENERATOR", $"{(GeneratorRunning ? "RUNNING" : "STOPPED")}, ABOUT {GeneratorTanks.Sum(t => t.Condition / t.MaxCondition) * 6:0} MIN FUEL"),
                 ];
                 for (int i = 0; i < lines.Length; i++) { Say(lines[i].Item1, 40, 52 + i * 20, false); Say(lines[i].Item2, 230, 52 + i * 20); }
                 var batteries = SubBatteries().ToList();
@@ -427,10 +428,11 @@ public partial class NucReactor
         string[] w = line.Trim().ToUpperInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         float Number(int i) => w.Length > i && float.TryParse(w[i].TrimEnd('%', 'C'), NumberStyles.Float, CultureInfo.InvariantCulture, out float v) ? v : float.NaN;
         string arg = w.Length > 1 ? w[1] : "";
-        if (w[0] is not ("HELP" or "STATUS" or "FAULTS" or "ADV" or "ACK" or "TEST" or "ID" or "POWER" or "HEAT" or "FUEL" or "WATER" or "SCRAM" or "GEN" or "VENTS" or "FIRE")
+        bool fireArm = w[0] == "FIRE" && arg is "ARM" or "DISARM";
+        if ((fireArm || w[0] is not ("HELP" or "STATUS" or "FAULTS" or "ADV" or "ACK" or "TEST" or "ID" or "POWER" or "HEAT" or "FUEL" or "WATER" or "SCRAM" or "GEN" or "VENTS" or "FIRE"))
             && !Qualified(Character.Controlled))
         {
-            return "NOT QUALIFIED. LOOK ONLY: STATUS, POWER, HEAT, FUEL, WATER, FAULTS, ADV, HELP. ANYONE: SCRAM, GEN, VENTS, FIRE";
+            return "NOT QUALIFIED. LOOK ONLY: STATUS, POWER, HEAT, FUEL, WATER, FAULTS, ADV, HELP. ANYONE: SCRAM, GEN, VENTS, FIRE RELEASE/ABORT";
         }
         switch (w[0])
         {
@@ -441,14 +443,15 @@ public partial class NucReactor
             case "STATUS": return Status(p);
             case "ROD" or "RODS" or "FLOW" or "TURB" or "TURBINE" when !float.IsNaN(Number(1)):
                 int lever = w[0].StartsWith("ROD") ? 0 : w[0] == "FLOW" ? 1 : 2;
-                if (LeverLocked(p, lever)) { return $"RODS LOCKED: {LockReason(p)}"; }
+                if (LeverLocked(p, lever)) { return $"{LeverNames[lever]} LOCKED: {LockReason(p)}"; }
                 float value = Math.Clamp(Number(1), lever == 1 ? 5 : 0, 100);
                 Act((Do)((int)Do.Rods + lever), value / 100f);
                 return $"{LeverNames[lever]} SET TO {value:0} %";
             case "TURB" or "TURBINE" when arg == "START":
                 if (!p.CanStartTurbine)
                 {
-                    return !p.TurbineTripped ? "TURBINE ALREADY RUNNING" : p.InletShut ? "TURBINE: THE MAIN STEAM STOP VALVE IS SHUT" :
+                    return !p.TurbineTripped ? "TURBINE ALREADY RUNNING" : !p.HasPower ? "TURBINE: NO POWER FOR THE PLANT" :
+                        p.InletShut ? "TURBINE: THE MAIN STEAM STOP VALVE IS SHUT" :
                         "TURBINE: NEEDS 2 % POWER, 285 C AND 4 MPA OF STEAM";
                 }
                 Act(Do.StartTurbine);
@@ -596,7 +599,7 @@ public partial class NucReactor
         var info = FaultInfo.First(i => i.Code == f.Code);
         return f.State switch
         {
-            'I' => $"{f.Code} {info.Name}: IDENTIFIED, REPAIR IT (SCREWDRIVER)",
+            'I' => $"{f.Code} {info.Name}: IDENTIFIED, {WorkOrder(f.Code)}",
             'R' => $"{f.Code} {info.Name}: REPAIRED, RUN TEST {f.Code[0]}",
             _ => $"{f.Code[0]}? {info.Symptom}: DETECTED, TEST {f.Code[0]} THEN ID",
         };
@@ -608,13 +611,16 @@ public partial class NucReactor
         "R2" => "R2 ONE ROD STUCK: LESS ROD WORTH. ID, REPAIR, TEST R",
         "S1" => "S1 T-AVG CHANNEL DRIFT: THE PANEL READS 14 C HIGH, SKALA IS TRUE",
         "S2" => "S2 POWER CHANNEL FAILED LOW: THE PANEL READS POWER LOW, SKALA IS TRUE",
-        "P1" => "P1 PUMP B BEARING: PUMP B GIVES 70 % AT FAST",
-        "G1" => "G1 SG FOULED: LESS HEAT TO THE STEAM, THE CORE RUNS HOTTER",
-        "T1" => "T1 GOVERNOR HUNTING: TURBINE SPEED SWINGS +-3 %",
-        "T4" => "T4 CONDENSER VACUUM LOW: OUTPUT -25 %, RUNBACK EARLIER (290 C / 4.5 MPA)",
+        "S3" => "S3 T-AVG CHANNEL DEAD: THE PANEL SHOWS ----, SKALA IS TRUE. FIT A SENSOR HEAD",
+        "P1" => "P1 PUMP B BEARING: PUMP B GIVES 70 % AT FAST. FIT A BALL BEARING",
+        "P2" => "P2 PUMP B IMPELLER WORN: PUMP B GIVES 70 % AT FAST. FIT A PUMP IMPELLER",
+        "G1" => "G1 SG FOULED: LESS HEAT TO THE STEAM, THE CORE RUNS HOTTER. FIT DESCALING COMPOUND",
+        "T1" => "T1 GOVERNOR HUNTING: TURBINE SPEED SWINGS +-3 %. FIT A GOVERNOR SERVO VALVE",
+        "T2" => "T2 TURBINE BEARING WORN: HIGH BEARING WEAR AND NOISE. FIT A BALL BEARING",
+        "T4" => "T4 CONDENSER VACUUM LOW: OUTPUT -25 %, RUNBACK EARLIER (290 C / 4.5 MPA). FIT STEAM PIPE SEALANT",
         "T7" => "T7 STEAM LEAK, MAIN STEAM LINE: SHUT THE MAIN STEAM STOP VALVE (THE TURBINE TRIPS), FIX THE FLANGE WITH A WRENCH, OPEN IT",
         "T8" => "T8 STEAM LEAK, CROSSOVER: SHUT THE CROSSOVER VALVE (OUTPUT -40 %), FIX THE FLANGE WITH A WRENCH, OPEN IT",
-        "VALVE" or "VALVES" => "VALVES: CLICK THE RED HANDWHEELS ON THE TURBINE. MAIN STEAM SHUT = NO TURBINE, CROSSOVER SHUT = OUTPUT -40 %",
+        "VALVE" or "VALVES" => "VALVES: SWITCHBOARD DOOR B (V.1 MAIN STEAM STOP, V.2 CROSSOVER, V.3 STEAM DUMP). MAIN STEAM SHUT = NO TURBINE, CROSSOVER SHUT = OUTPUT -40 %",
         "TEST" => "TEST R|S|P|G|T: CHECKS A SYSTEM. TELLS FAULTS WITH THE SAME SYMPTOM APART; PASSES A REPAIRED ONE",
         "ID" => "ID <CODE>: NAMES THE FAULT, OPENS THE CASING FOR REPAIR. WRONG CODE: SYSTEM LOCKED 20 S",
         "AUTO" => "AUTO ON|OFF, AUTO TAVG n: THE REGULATOR HOLDS T-AVG (290-310 C) AND FOLLOWS THE LOAD",
@@ -647,7 +653,7 @@ public partial class NucReactor
         "HEAT" => "HEAT: HEAT IN AGAINST HEAT OUT. F4 HEAT SHOWS WHERE IT GOES",
         "PRE-TRIP" or "PRETRIP" => "PRE-TRIP: FLOW AND PRESSURE TRIP AFTER 8 S, TEMPERATURES AND SG LEVEL AFTER 15 S. FIX IT IN TIME",
         "RUNBACK" => "RUNBACK: BELOW 285 C OR 4 MPA THE TURBINE UNLOADS 5 %/S. IT TRIPS BELOW 275 C OR 3.5 MPA FOR 5 S",
-        _ => $"NO HELP FOR {topic}. FAULT CODES: R1 R2 S1 S2 P1 G1 T1 T4 T7 T8",
+        _ => $"NO HELP FOR {topic}. FAULT CODES: R1 R2 S1 S2 S3 P1 P2 G1 T1 T2 T4 T7 T8",
     };
 
     // ---- The fault strip under the screen: a pre-trip countdown first, then the faults ----

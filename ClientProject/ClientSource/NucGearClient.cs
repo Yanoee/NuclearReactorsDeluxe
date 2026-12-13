@@ -166,15 +166,24 @@ public partial class NucDecon
 // The sprayer: the pack's gauges under your character while you hold the lance, the hiss and the mist.
 public partial class NucSprayer
 {
-    float hissTimer;
+    Barotrauma.Sounds.SoundChannel? sprayChannel;
+    double lastSprayed;
 
     partial void Sprayed(Vector2 nozzle, Vector2 dir, bool flowing, float deltaTime)
     {
-        if ((hissTimer -= deltaTime) <= 0f)
+        lastSprayed = Timing.TotalTime;
+        float targetGain = flowing ? 0.65f : 0.18f;
+        if (sprayChannel is not { IsPlaying: true })
         {
-            hissTimer = 0.5f;
-            ShipAlarms.Play("sprayer_spray", flowing ? 0.8f : 0.2f, nozzle);
+            sprayChannel = ShipAlarms.Play("sprayer_spray", targetGain, nozzle, 1000f, track: false);
+            if (sprayChannel != null) { sprayChannel.Looping = true; }
         }
+        if (sprayChannel != null)
+        {
+            sprayChannel.Position = new Vector3(nozzle, 0f);
+            sprayChannel.Gain = targetGain;
+        }
+        if (flowing) { RadDust.WashCone(nozzle, dir, 340f, deltaTime); }
         if (GameMain.ParticleManager == null) { return; }
         for (int i = 0; i < (flowing ? 3 : 1); i++)
         {
@@ -182,6 +191,23 @@ public partial class NucSprayer
             GameMain.ParticleManager.CreateParticle(flowing ? "extinguisher" : "waterdrop", nozzle,
                 (dir + spread) * (flowing ? 1000f : 60f), hullGuess: item.CurrentHull);
         }
+    }
+
+    public override void Update(float deltaTime, Camera cam)
+    {
+        base.Update(deltaTime, cam);
+        if (sprayChannel != null && (!Net.InRound || item.Removed || Timing.TotalTime - lastSprayed > 0.15))
+        {
+            sprayChannel.FadeOutAndDispose();
+            sprayChannel = null;
+        }
+    }
+
+    protected override void RemoveComponentSpecific()
+    {
+        base.RemoveComponentSpecific();
+        sprayChannel?.FadeOutAndDispose();
+        sprayChannel = null;
     }
 
     public override void DrawHUD(SpriteBatch spriteBatch, Character character)
@@ -245,13 +271,20 @@ public partial class NucTongs : IDrawableComponent
     static Texture2D? kit;
     static readonly string KitFile = System.IO.Path.GetFullPath(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(typeof(NucTongs).Assembly.Location)!, "..", "..", "Content", "Items", "Kit", "kit.png"));
 
+    internal static Texture2D? KitTexture() => kit ??= System.IO.File.Exists(KitFile) ? Sprite.LoadTexture(KitFile, compress: false) : null;
+
+    public static void DisposeKit()
+    {
+        kit?.Dispose();
+        kit = null;
+    }
+
     public Vector2 DrawSize => new Vector2(600, 600) * item.Scale;
 
     public void Draw(SpriteBatch spriteBatch, bool editing, float itemDepth = -1, Color? overrideColor = null)
     {
         if (item.body is not { Enabled: true } body || item.GetComponent<ItemContainer>() is not { } jaws) { return; }
-        kit ??= System.IO.File.Exists(KitFile) ? Sprite.LoadTexture(KitFile, compress: false) : null;
-        if (kit == null) { return; }
+        if (KitTexture() is not Texture2D tex) { return; }
         float rot = body.DrawRotation, s = item.Scale, depth = item.GetDrawDepth();
         Vector2 Along(float x) => item.DrawPosition + Vector2.Transform(new Vector2(x * body.Dir * s, 0f), Matrix.CreateRotationZ(rot));
         var flip = body.Dir < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
@@ -260,11 +293,11 @@ public partial class NucTongs : IDrawableComponent
         if (to > from)
         {
             Vector2 mid = Along((from + to) / 2f);
-            spriteBatch.Draw(kit, new Vector2(mid.X, -mid.Y), new Rectangle(0, 32, 64, 8), tint, -rot, new Vector2(32, 4), new Vector2((to - from) / 64f * s, s), flip, depth + 0.002f);
+            spriteBatch.Draw(tex, new Vector2(mid.X, -mid.Y), new Rectangle(0, 32, 64, 8), tint, -rot, new Vector2(32, 4), new Vector2((to - from) / 64f * s, s), flip, depth + 0.002f);
         }
         Vector2 at = Along(jaws.ItemPos.X);
         var src = Held != null ? new Rectangle(64, 32, 64, 44) : new Rectangle(128, 32, 64, 44);
-        spriteBatch.Draw(kit, new Vector2(at.X, -at.Y), src, tint, -rot, new Vector2(32, 22), s, flip, depth - 0.002f);
+        spriteBatch.Draw(tex, new Vector2(at.X, -at.Y), src, tint, -rot, new Vector2(32, 22), s, flip, depth - 0.002f);
     }
 }
 
@@ -286,17 +319,13 @@ public partial class NucSprayBottle
 // In both hands: the case in the left, the probe in the right on its coiled cable. Right-click holds the probe out.
 public partial class NucGeiger : IDrawableComponent
 {
-    static Texture2D? kit;
-    static readonly string KitFile = System.IO.Path.GetFullPath(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(typeof(NucGeiger).Assembly.Location)!, "..", "..", "Content", "Items", "Kit", "kit.png"));
-
     public Vector2 DrawSize => new Vector2(300, 300);
 
     public void Draw(SpriteBatch spriteBatch, bool editing, float itemDepth = -1, Color? overrideColor = null)
     {
         if (item.ParentInventory?.Owner is not Character holder || !holder.HeldItems.Contains(item) || item.body is not { Enabled: true } body) { return; }
         if (holder.AnimController.GetLimb(LimbType.RightHand) is not Limb hand) { return; }
-        kit ??= System.IO.File.Exists(KitFile) ? Sprite.LoadTexture(KitFile, compress: false) : null;
-        if (kit == null) { return; }
+        if (NucTongs.KitTexture() is not Texture2D kit) { return; }
         float s = item.Scale, depth = item.GetDrawDepth() - 0.01f;
         Vector2 grip = hand.DrawPosition;
         Vector2 dir = holder.IsKeyDown(InputType.Aim) ? holder.CursorWorldPosition - holder.WorldPosition : new Vector2(holder.AnimController.Dir, -0.6f);

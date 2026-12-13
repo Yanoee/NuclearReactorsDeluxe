@@ -16,8 +16,8 @@ public class NucBotRefuel : AIObjective
     public override Identifier Identifier { get; set; } = "nuc refuel".ToIdentifier();
 
     readonly NucReactor? reactor;  // null: a clean-up job
-    readonly Item dead;
-    Item? cask;
+    Item dead;
+    Item? cask, tongsUsed;
     bool done;
     AIObjectiveGetItem? getFuel, getTongs;
     AIObjectiveGoTo? goTo;
@@ -38,6 +38,7 @@ public class NucBotRefuel : AIObjective
         NucReactor.LicenceFor(i) <= reactor!.FuelLicence;
 
     static bool IsTongs(Item i) => i.GetComponent<NucTongs>() != null;
+    static bool EmptyTongs(Item i) => i.GetComponent<NucTongs>() is { Held: null };
 
     void GiveUp(string why)
     {
@@ -58,7 +59,7 @@ public class NucBotRefuel : AIObjective
     // The empty tongs into a hand.
     Item? TongsInHand()
     {
-        Item tongs = Owned(IsTongs)!;
+        if (Owned(EmptyTongs) is not Item tongs) { GiveUp("My tongs are full."); return null; }
         if (!character.HeldItems.Contains(tongs)) { character.Inventory.TryPutItem(tongs, character, [InvSlotType.RightHand, InvSlotType.LeftHand]); }
         if (character.HeldItems.Contains(tongs)) { return tongs; }
         GiveUp("My hands are full.");
@@ -67,6 +68,11 @@ public class NucBotRefuel : AIObjective
 
     protected override void Act(float deltaTime)
     {
+        // NucFuel replaces a 0%-condition canister with nuc_fuel_spent as soon as it leaves the core: follow the replacement in the tongs.
+        if (dead.Removed && tongsUsed is { Removed: false } && tongsUsed.GetComponent<NucTongs>()?.Held is Item replaced && !replaced.Removed)
+        {
+            dead = replaced;
+        }
         if (dead.Removed || dead.Container is Item c && c.HasTag("nuc_cask".ToIdentifier())) { done = true; return; }
         if (dead.Container is not Item jaws || !IsTongs(jaws) || jaws.GetRootInventoryOwner() != character)
         {
@@ -78,7 +84,7 @@ public class NucBotRefuel : AIObjective
         if (cask == null || cask.Removed || cask.Condition <= 10f || cask.OwnInventory?.CanBePut(dead) != true)
         {
             cask = NucReactor.CaskFor(dead, character.WorldPosition);
-            goTo = null;
+            RemoveSubObjective(ref goTo);
             if (cask == null) { GiveUp("The cask is full."); return; }
         }
         if (!Reach(cask, "I can't reach the cask.")) { return; }
@@ -113,6 +119,7 @@ public class NucBotRefuel : AIObjective
         int slot = reactor.Item.OwnInventory.FindIndex(dead);
         dead.Drop(character);
         reactor.Item.OwnInventory.TryPutItem(fresh, slot, false, false, character);
+        tongsUsed = tongs;
         tongs.OwnInventory?.TryPutItem(dead, character);
         reactor.BotMaintOff = 2f;
         reactor.Log($"FUEL CHANGED BY {character.Name.ToUpperInvariant()}: DEAD CANISTER TO THE CASK");
@@ -122,16 +129,21 @@ public class NucBotRefuel : AIObjective
     {
         if (!Loose(dead)) { Abandon = true; return; }
         if (!GetTongs() || !Reach(dead.GetRootInventoryOwner() as Item ?? dead, "I can't reach that canister.")) { return; }
-        TongsInHand()?.OwnInventory?.TryPutItem(dead, character);
+        if (TongsInHand() is Item tongs)
+        {
+            tongsUsed = tongs;
+            tongs.OwnInventory?.TryPutItem(dead, character);
+        }
     }
 
     bool GetTongs()
     {
-        if (Owned(IsTongs) != null) { return true; }
+        if (Owned(EmptyTongs) != null) { return true; }
         TryAddSubObjective(ref getTongs, () => new AIObjectiveGetItem(character, "nuc_tongs".ToIdentifier(), objectiveManager, equip: false)
         {
+            ItemFilter = EmptyTongs,
             AllowToFindDivingGear = false,
-        }, onAbandon: () => GiveUp("No fuel tongs. I'm not touching that canister."));
+        }, onAbandon: () => GiveUp("No empty fuel tongs. I'm not touching that canister."));
         return false;
     }
 
@@ -149,7 +161,7 @@ public class NucBotRefuel : AIObjective
             Character bot = __instance.character;
             bool started = __instance.Objectives.ContainsKey(target) && target.Container?.HasTag("nuc_cask".ToIdentifier()) != true;
             __result = started || __instance.objectiveManager.IsOrder(__instance) && Loose(target) &&
-                bot.Inventory.FindItem(IsTongs, recursive: true) != null && NucReactor.CaskFor(target, bot.WorldPosition) != null;
+                bot.Inventory.FindItem(EmptyTongs, recursive: true) != null && NucReactor.CaskFor(target, bot.WorldPosition) != null;
         }
     }
 

@@ -7,7 +7,7 @@
 // @paper r,g,b   tints the pages. The binder is Items/Handbook/<book>_board.png, if there is one
 @paper 228,234,242
 @title DC-2 DECON MANUAL
-@subtitle DAMAGE CONTROL  ·  THE BLUE BOOK  ·  FOR WHOEVER CLEANS UP
+@subtitle DAMAGE CONTROL  ·  THE BLUE BOOK  ·  REV. 4
 Gamma you can walk away from. Dust comes with you. This book is about the dust: how it spreads, how to keep it off, and how to get it off.
 Security holds the hatch. Everyone in a suit cleans. The Old Man signs it clean.
 ~~ wet floor signs don't count as a cordon
@@ -34,14 +34,14 @@ MOX accidents leave plutonium dust too. Only the alpha probe finds it.
 ## Keeping it in
 1. Shut the hatches.
 2. CIRCLE WILLIAM: VENT FLAPS on door C of the reactor's switchboard. Every vent on the boat shuts. Open it again once the leak stops: the crew still needs air.
-3. Masks on for everyone near it.
-4. Suits for anyone going in.
-Then find the source and stop it. Cleaning a room that's still being fouled is a waste of soap.
+3. AIR VENT RADIATION DUST FILTER (outpost reactor upgrade): HEPA filters in the ducts cut radioactive dust spreading through open vents by 65 % and scrub airborne dust over time.
+4. Masks on for everyone near it; suits for anyone going in.
+Then stop the source first. Cleaning a room while a hot canister is still on the deck wastes soap.
 
 # 3 SUITS AND GEAR
 ## Suits
-@item nuc_hazmat | NUC-3 COVERALL: sealed on its yellow air bottle. Off air it leaks a fair bit. Takes some of the edge off gamma, and some of the burns off a fire.
-@item nuc_hazmat_heavy | NUC-7 LIQUIDATOR SUIT: almost nothing gets through, it takes the edge off gamma, and fire barely singes you. You'll cook in it before long.
+@item nuc_hazmat | NUC-3 COVERALL: stops 40 % of gamma and 95 % of dust on its yellow air bottle (70 % off air). Takes some heat off a fire.
+@item nuc_hazmat_heavy | NUC-7 LIQUIDATOR SUIT: stops 80 % of gamma, 98 % of dust on air, and most fire heat. Builds heat stress fast — work in shifts.
 @item nuc_oxygentank | HAZMAT AIR BOTTLE: the yellow one. Suits take nothing else, and it fits nothing else.
 @item nuc_suitlocker | SUIT LOCKER: next to the reactor cabinet. One suit, three yellow bottles on the shelf below. Both keep them full.
 A battery cell in either suit lights its visor: dust shows as blue-green specks.
@@ -67,25 +67,19 @@ Treat it as a confined space. Nobody goes in alone, and nobody goes in unannounc
 
 # 4 CLEANING UP
 ## The cleaning gear
-@item nuc_decon | DECON BOOTH: wrench it up, soap water in, step in.
-@item nuc_sprayerpack | SPRAYER PACK: two soap tanks and an air tank. Spray with the lance.
-@item nuc_soapwater | SOAP WATER: for the booth and the sprayer.
-@item nuc_wipes | DECON WIPES: a quick clean without the booth. A pack of ten.
-@item nuc_usedwipe | USED WIPE: the dust is on it now. Waste bag, cask or deconstructor. Not your pocket.
-@item nuc_spraybottle | SPRAY BOTTLE: better than wipes. Point it at someone, or yourself. Gets the suit too.
-~~ wipes, then the bottle, then the lance, then the booth. the booth is best
--> the lance does floors and walls too. nothing else cleans a room
-@item nuc_wastebag | WASTE BAG: dirty things in, dust stays in. Two in the reactor cabinet. Research buys a full one.
-## Cleaning a person
-Wipes for a speck. The spray bottle for more. The booth for the full job.
-Don't let anyone walk around dirty for long. Burns are the doc's.
-## Cleaning a room
-1. Stop the source first.
-2. Suits on, lance in hand.
-3. Floors and walls, the whole room.
-4. After MOX: check the floor with the alpha probe.
-5. Frisk the room again before you say it's clean.
--> it fades on its own too. slowly. slower than the captain's patience
+@item nuc_decon | DECON BOOTH: mount with wrench, load Soap Water (10 washes). Step in wearing a suit (auto-starts) or press E without one. 8 s wash clears 95 % of skin & suit dust and cools heavy-suit heat stress.
+@item nuc_sprayerpack | SPRAYER PACK: wear in bag slot with 2 Soap Water tanks and 1 O2 tank. Feeds the Decon Lance.
+@item nuc_sprayer | DECON LANCE: hold LMB (no aim needed). Washes glowing dust motes in the spray cone, scrubs rooms & alpha dust clean, and washes OTHER crewmates (not yourself).
+@item nuc_soapwater | SOAP WATER: decon solution for the booth, sprayer pack, and crafting spray bottles.
+@item nuc_spraybottle | SPRAY BOTTLE: 5 squirts (LMB). Clears 50 % of skin & suit dust from whoever you're looking at, or yourself.
+@item nuc_wipes | DECON WIPES: pack of 10 (health UI or hand). Quick self-clean without a booth; leaves a dirty Used Wipe.
+@item nuc_usedwipe | USED WIPE: holds the dust it took off. Leaks into the room unless put in a Waste Bag, Cask, or Deconstructor.
+@item nuc_wastebag | WASTE BAG: holds 6 dirty items and seals their dust inside. Research outposts buy full bags.
+## Solo vs team cleaning
+- CLEANING YOURSELF (solo): Decon Wipes for light dust, Spray Bottle for moderate dust, Decon Booth for a full wash (skin + suit).
+- CLEANING EACH OTHER (team): spray your buddy's suit and skin with the Decon Lance (or Spray Bottle).
+- CLEANING A ROOM: stop the source first (cask hot fuel with tongs: click the cask while holding loaded tongs). Wear a suit/radiometer so you see the glowing dust, then walk around spraying with the Decon Lance (hold LMB) until the motes vanish.
+- AFTER MOX: sweep the floor with the Alpha Probe — the radiometer can't see plutonium dust.
 
 # 5 HOT FUEL AND WATER
 ## Hot fuel in water

@@ -30,10 +30,10 @@ sealed class NavBridge(bool full)
         static void Postfix(Steering __instance, Character character)
         {
             if (character != Character.Controlled) { return; }
-            HideShutdownButtons(__instance.Item);
             reactor = Item.ItemList.Where(i => i.Submarine == __instance.Item.Submarine && i.Submarine != null && !i.Removed)
                 .Select(i => i.GetComponent<NucReactor>()).FirstOrDefault(r => r != null && r.FullMode);
-            if (reactor == null) { open = false; return; }
+            if (reactor == null) { open = false; panel.guardUp = false; return; }
+            HideShutdownButtons(__instance.Item);
             stripFrame ??= new GUICustomComponent(new RectTransform(Vector2.One, GUI.Canvas), (sb, c) => strip.Draw(sb, c), (dt, c) => strip.Update(dt, c));
             panelFrame ??= new GUICustomComponent(new RectTransform(Vector2.One, GUI.Canvas), (sb, c) => panel.Draw(sb, c), (dt, c) => panel.Update(dt, c));
             // The strip under the vanilla button box, left of the sonar; the panel 70 % of the screen high, centred.
@@ -42,7 +42,6 @@ sealed class NavBridge(bool full)
             Place(panelFrame, new Point((int)((GameMain.GraphicsWidth - ph * 600 / 440) / 2), (int)((GameMain.GraphicsHeight - ph) / 2)), new Point((int)(ph * 600 / 440), (int)ph));
             stripFrame.AddToGUIUpdateList(order: 1);
             if (open) { panelFrame.AddToGUIUpdateList(order: 2); }
-            if (open && PlayerInput.KeyHit(Microsoft.Xna.Framework.Input.Keys.Escape)) { open = false; }
         }
 
         // Some boats wire a REACTOR SHUTDOWN button into the helm's button box: gone, the captain has SCRAM on the panel.
@@ -70,6 +69,22 @@ sealed class NavBridge(bool full)
             if (c.RectTransform.NonScaledSize != size) { c.RectTransform.NonScaledSize = size; }
             if (c.RectTransform.AbsoluteOffset != at) { c.RectTransform.AbsoluteOffset = at; }
         }
+    }
+
+    public static void Reset()
+    {
+        open = false;
+        panel.guardUp = false;
+        reactor = null;
+    }
+
+    public static bool CloseOnEscape()
+    {
+        if (!open) { return false; }
+        bool atHelm = Character.Controlled?.SelectedItem?.GetComponent<Steering>() != null;
+        open = false;
+        panel.guardUp = false;
+        return atHelm;
     }
 
     static void Click(string sound) => ShipAlarms.Play(sound, 0.6f);
@@ -113,12 +128,12 @@ sealed class NavBridge(bool full)
             Say(d, font, "FULL PANEL", 250, 186, 8, Print);
             // Nothing on the strip works by itself: a click anywhere on it opens the full panel.
             hits.Clear();
-            hits.Add((c.Rect, "~REACTOR PANEL\nClick to open the full bridge panel.", () => { open = !open; Click("ui_push"); }));
+            hits.Add((c.Rect, "~REACTOR PANEL\nClick to open the full bridge panel.", () => { open = !open; if (!open) { panel.guardUp = false; } Click("ui_push"); }));
         }
         else
         {
             Engraved(d, font, "REACTOR STATUS", 300, 20);
-            Gauge(d, 110, 80, 40, ("POWER", "%", Math.Clamp((p?.Power ?? 0) * 100, 0, 125), 0, 120, 0, 100, double.NaN));
+            Gauge(d, 110, 80, 40, ("POWER", "%", Math.Clamp((p?.Power ?? 0) * 100, 0, 125), 0, 120, 0, 100, double.NaN), r.PowerSource == "NONE");
             var lamps = new (string name, Color colour, bool lit, string tip)[]
             {
                 ("ON LINE", LampGreen, onLine, "The reactor is making power."),
@@ -177,7 +192,7 @@ sealed class NavBridge(bool full)
             Color cross = overX ? Color.White : new Color(214, 210, 200);
             d.Line(568, 14, 582, 28, cross, 2.5f);
             d.Line(582, 14, 568, 28, cross, 2.5f);
-            hits.Add((d.R(560, 6, 590, 36), "CLOSE", () => open = false));
+            hits.Add((d.R(560, 6, 590, 36), "CLOSE", () => { open = false; guardUp = false; }));
         }
         if (tip is var (text, at) && GUI.MouseOn == c) { DrawTip(sb, c.Rect, text, at); }
     }

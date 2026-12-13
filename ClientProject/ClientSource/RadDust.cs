@@ -24,14 +24,51 @@ static class RadDust
     static readonly Dictionary<Hull, float> owed = [];
     static Texture2D? dot;
     static double lastDraw;
+    static bool drawnThisFrame;
     static float seen, scan;
+    static Submarine? moteSub;
+    static Vector2 lastSubPos;
+
+    public static void DisposeResources()
+    {
+        dot?.Dispose();
+        dot = null;
+        motes.Clear();
+        owed.Clear();
+        leaks.Clear();
+        moteSub = null;
+    }
+
+    public static void WashCone(Vector2 nozzle, Vector2 dir, float reach, float deltaTime)
+    {
+        for (int i = motes.Count - 1; i >= 0; i--)
+        {
+            Mote m = motes[i];
+            Vector2 to = m.At - nozzle;
+            float along = Vector2.Dot(to, dir);
+            if (along > -20f && along < reach && Math.Abs(dir.X * to.Y - dir.Y * to.X) < 90f)
+            {
+                m.Age += deltaTime * 14f;
+                m.At += dir * (80f * deltaTime);
+                if (m.Age >= m.Life) { motes.RemoveAt(i); }
+                else { motes[i] = m; }
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(GameScreen), nameof(GameScreen.DrawMap))]
+    static class ResetDrawFlag
+    {
+        static void Prefix() => drawnThisFrame = false;
+    }
 
     [HarmonyPatch(typeof(Character), nameof(Character.DrawFront))]
     static class AfterTheLights
     {
         static void Postfix(Character __instance, SpriteBatch spriteBatch, Camera cam)
         {
-            if (Character.CharacterList.Count == 0 || __instance != Character.CharacterList[0]) { return; }
+            if (drawnThisFrame) { return; }
+            drawnThisFrame = true;
             Draw(spriteBatch, cam);
             NucReactor.DrawHover(spriteBatch);
         }
@@ -52,7 +89,21 @@ static class RadDust
             motes.Clear();
             owed.Clear();
             leaks.Clear();
+            moteSub = null;
             return;
+        }
+        Vector2 subDelta = Vector2.Zero;
+        if (moteSub != me.Submarine)
+        {
+            motes.Clear();
+            owed.Clear();
+            moteSub = me.Submarine;
+            lastSubPos = me.Submarine.Position;
+        }
+        else
+        {
+            subDelta = me.Submarine.Position - lastSubPos;
+            lastSubPos = me.Submarine.Position;
         }
         if (dot == null)
         {
@@ -108,7 +159,7 @@ static class RadDust
             Mote m = motes[i];
             m.Age += dt;
             if (m.Age >= m.Life) { motes.RemoveAt(i); continue; }
-            m.At += (m.Velocity + new Vector2(MathF.Sin(m.Phase + m.Age * 1.3f) * 6f, 0f)) * dt;
+            m.At += subDelta + (m.Velocity + new Vector2(MathF.Sin(m.Phase + m.Age * 1.3f) * 6f, 0f)) * dt;
             motes[i] = m;
             float fade = Math.Min(1f, Math.Min(m.Age, m.Life - m.Age) * 2f);
             float twinkle = 0.65f + 0.35f * MathF.Sin(m.Phase + m.Age * 5f);

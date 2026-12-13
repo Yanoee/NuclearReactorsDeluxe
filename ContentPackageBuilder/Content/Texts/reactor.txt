@@ -7,7 +7,7 @@
 // @paper r,g,b   tints the pages. The binder is Items/Handbook/<book>_board.png, if there is one
 @paper 255,255,255
 @title RX-1 REACTOR OPERATION MANUAL
-@subtitle NUC-PLANT  ·  MANEUVERING COPY  ·  REV. 13 (ANNOTATED)
+@subtitle NUC-PLANT  ·  MANEUVERING COPY  ·  REV. 14 (ANNOTATED)
 For the small pressurised-water plant fitted to your boat. What we know about it, what we learnt the hard way, and what we still argue about.
 Keep it in maneuvering. Every engineer draws their own copy, so don't try flogging this one ashore.
 Do not use it as a coaster.
@@ -18,35 +18,38 @@ Do not use it as a coaster.
 
 # 1 QUICK START
 ## Who may run it
-The console answers to engineers: whoever has the reactor watch. Anyone else needs real electrical training, or it only lets them look. SCRAM answers to anyone.
+The console answers to engineers (or anyone with electrical 50+). Everyone else gets LOOK ONLY, though anyone may SCRAM, run the generator, fight fire, or shut vents.
 >> the cook tried. the cook got LOOK ONLY. good.
-## Starting up with AUTO
-The regulator upgrade does the work. You only set it going.
-[ ] REACTOR page: at least one canister in the fuel strip.
-[ ] Both coolant pumps on FAST: their knobs on the SWITCHBOARD. Click a pump in the picture and it takes you there.
-[ ] SCRAM RESET if the reactor is scrammed (lit amber on the SWITCHBOARD).
-[ ] AUTO REGULATOR to AUTO, or SKALA: AUTO ON.
-[ ] Wait. AUTO pulls the central rod, brings the core critical, heats it up, starts the turbine and follows the load.
-A few minutes from cold, less from hot. Watch the advice chip: the codes walk you through it.
-!! AUTO won't pull a rod on a dark plant. No power, no pumps, no pressure: it waits with the rods in. Power first (From cold).
->> or put a bot on the console. same thing, less coffee. bots get AUTO even without the regulator. lazy sods
-## Starting up by hand
-No regulator? Then you are the regulator.
-1. Pumps to FAST.
-2. CENTRAL ROD out. The RODS lever stays locked until it's all the way out; the lock counts it up. Be patient.
-3. Raise the RODS lever a little at a time until power climbs on its own. That's critical. Then HOLD.
-4. Heat up at a good steady power until the water is nearly hot.
-5. Once there's real steam and the core is hot, TG-1 START on the SWITCHBOARD.
-6. Keep T-avg near the middle of the band with the RODS lever, or AUTO ON.
-!! Rise too fast and the rods wait for you (ROD BLOCK). Keep going and the reactor trips.
+## 1. Cold start (dark plant)
+A new boat starts dark (NO POWER). Dials sit on their stops, SKALA is black glass, and the central rod, rods lever, reset, AUTO, and turbine start are LOCKED until the plant has power. The reactor's own battery stays off the bus until power comes up once.
+[ ] SWITCHBOARD, door C: put a diesel can in a generator slot and pull the T-handle 3 times while the needle is in the green.
+[ ] Alternative: shut SHIP PWR on door C to borrow the sub's batteries (if they have charge).
+Once lit, the pressurizer heaters warm the primary loop to 15.5 MPa in under a minute. Keep power under 5 % until primary pressure passes 13 MPa, or it trips.
+## 2. Load fuel (how many canisters?)
+Don't start on 1 LEU unless your boat only needs 1,500 kW.
+- Check SUB GETS vs your sub's full load on the REACTOR fuel strip (or SKALA: FUEL).
+- Load enough canisters to cover your sub's load without exceeding rod MARGIN (e.g. 2-3 LEU on a Tier 1 boat; 1-2 HALEU on Tier 2+).
+- More canisters within margin = full power AND slower burn per canister. Past margin = hot spots and wear.
+See Chapter 5 for the full fuel comparison card.
+## 3. Starting up by hand
+1. Pumps A and B to FAST (SWITCHBOARD, door A).
+2. Wait for primary pressure > 13 MPa (or keep power < 5 % while it climbs).
+3. CENTRAL ROD to OUT (door A). The RODS lever stays locked until the central rod is 100 % out.
+4. Raise the RODS lever slowly until power climbs on its own (critical). Hold there.
+5. Heat up smoothly (30-70 % power) until T-avg > 285 °C and steam > 4 MPa.
+6. Press TG-1 START (door B). Hold T-avg near 300 °C with the RODS lever.
+!! Rise too fast (> 3 DPM) and ROD BLOCK holds the rods. Past 5 DPM the reactor trips.
 ~~ "a little at a time" means a LITTLE. ask me how I know
 (( where it goes critical moves as the fuel ages
-## From cold
-A new boat starts dark. Nothing on the console lights, only the little emergency lamp over the generator on door C. The dials rest on their stops and SKALA is black glass until there's power. Its own battery sits off the line until the generator has run once.
-[ ] Diesel in a generator slot, then the pull handle: pull when the needle is in the green. A few good pulls and it catches.
-[ ] Or shut SHIP POWER on door C and borrow the sub's batteries.
-Then fuel, pumps on FAST, and let the pressurizer heaters bring the pressure up first. Until they do, keep power very low or it trips. Then carry on as above.
--> the heaters are quicker than you'd think. don't stand there
+## Starting up with AUTO
+With the Automatic Regulator upgrade (or a bot on the console):
+[ ] Wake the plant first (diesel generator or SHIP PWR).
+[ ] Load fuel canisters for your sub's load.
+[ ] SCRAM RESET if scrammed (door A).
+[ ] Switch AUTO REGULATOR to AUTO (or SKALA: AUTO ON).
+AUTO sets pumps, pulls the central rod, heats up safely, starts the turbine, and follows the load.
+!! AUTO won't pull a rod on a dark plant. Power first.
+>> bots get AUTO even without the regulator. lazy sods
 ## Shutting down
 The calm way: STOP REACTOR. It unloads the turbine and stops it, drives the rods in, then the central rod. The levers wait while it works. Press it again to cancel.
 [ ] STOP REACTOR, or: turbine load down, TURBINE TRIP, rods in.
@@ -95,7 +98,7 @@ The steam valves are on door B: V.1 and V.2 OPEN and SHUT, and the steam dump V.
 >> LAMP TEST every watch. bottom of door C. a dark lamp is a lie waiting to happen
 ~~ or push the one lamp you doubt. they're push-to-test, it lights while held
 The DIMMER beside it turns the lamps down for a dark control room.
-No power at all and the whole board goes dark, but the knobs still turn and the generator still pulls.
+No power at all and the whole board goes dark: rods, central rod, reset, AUTO and turbine start stay locked until the diesel generator or SHIP POWER wakes the plant.
 ## The advice chip
 A code and a word, at the end of the tabs. +2 means two more are waiting. Click it: SKALA lists them all and the chip stops blinking until something new comes up.
 When the advice means a control, that control gets a blinking teal frame, and its tab blinks until you get there.
@@ -250,40 +253,40 @@ Bots on the console reset a trip as soon as the core can restart, unless someone
 Take the console and the bot steps back. A plant you set up yourself, it leaves alone unless you order it on.
 
 # 5 FUEL AND ITEMS
-## Fuel
-A new boat comes with LEU in the core; bigger boats come with HALEU.
-Each canister carries so much power. The boat gets what the load carries or what the reactor is rated for, whichever is less. Short? Add a canister, or a stronger one.
-The rods can only hold down so many. Past that the core runs past its MARGIN: hot spots, wear, and a scram that may not stay shut. FUEL at SKALA tells you where you stand.
-@item nuc_fuel_leu | LEU: the everyday fuel. Cheap, short-lived, the rods hold plenty. Small boats run on it.
-@item nuc_fuel_haleu | HALEU: about twice LEU and longer-lived. The rods hold fewer.
-@item nuc_fuel_heu | HEU: naval fuel. One runs a big boat for ages. The rods hold only one. Cities, research and the navy sell it; nobody makes it. Needs the full fuel licence.
-@item nuc_fuel_mox | MOX: plutonium in an old spent canister. Long-lived, shrugs off xenon. Needs the blueprint, and the fuel licence.
-@item nuc_fuel_thmox | TH-MOX: plutonium in thorium. A little more than MOX.
-@item nuc_fuel_fumox | FU-MOX: plutonium in fulgurium. Strong and hot.
-** Any shop sells you any fuel. Whether your core may burn it is another matter: chapter 6, FUEL LICENCE.
-@item nuc_wgu | WEAPONS-GRADE: for the nuclear gun, shells and suits, not for us. Hot in the pocket, and it wears out on the shelf.
+## Fuel comparison card
+Each canister carries a fixed kW share and lasts longer when more canisters share the load. Stay at or under rod MARGIN (Hafnium Control Rods adds +1 to every fuel's margin). Check SKALA: FUEL anytime.
+= LEU | 1,500 kW/can · Margin 3 (4) · 9 min full. Starter fuel: load 2-3 on Tier 1 boats. Cheap, forgiving, stalls in xenon when old.
+= HALEU | 2,600 kW/can · Margin 2 (3) · 18 min full. Tier 2+ default: 2 carry ~5,200 kW. Longer life, fewer needed.
+= MOX | 2,200 kW/can · Margin 3 (4) · 30 min full. Needs Licence Lv.1 + blueprint. Long-lived, shrugs off xenon.
+= TH-MOX | 2,400 kW/can · Margin 3 (4) · 35 min full. Needs Licence Lv.1 + blueprint. Longest-lived MOX, steady.
+= FU-MOX | 3,500 kW/can · Margin 2 (3) · 25 min full. Needs Licence Lv.1 + blueprint. High power, very twitchy on the rods.
+= HEU | 5,500 kW/can · Margin 1 (2) · 40 min full. Needs Licence Lv.2 (bought, not crafted). One runs a big boat; never stalls in xenon.
+@item nuc_fuel_leu | LEU: everyday starter fuel (1,500 kW). Load 2-3 for full output on small subs.
+@item nuc_fuel_haleu | HALEU: mid-tier fuel (2,600 kW). Twice the life of LEU.
+@item nuc_fuel_heu | HEU: naval fuel (5,500 kW). Margin 1; needs Fuel Licence Lv.2.
+@item nuc_fuel_mox | MOX: plutonium in spent fuel (2,200 kW). Needs Licence Lv.1.
+@item nuc_fuel_thmox | TH-MOX: plutonium in thorium (2,400 kW). Needs Licence Lv.1.
+@item nuc_fuel_fumox | FU-MOX: plutonium in fulgurium (3,500 kW). Needs Licence Lv.1.
+** Any shop sells you any fuel. Burning above your Fuel Licence causes an automatic runaway: Chapter 6.
+@item nuc_wgu | WEAPONS-GRADE: for nuclear weapons and suits, not the core. Hot in the pocket and decays in storage.
 (( never pull anything but LEU from a core at power
-Canisters made by a skilled engineer come out better and burn slower. Fresh canisters stack a few to a hand, if they're the same make.
-~~ spent ones never stack. one at a time, tongs, cask
-~~ nor does anything that's been in a running core, even a little
->> fresh fuel is cold: you can carry it in your pocket. once it has been in a running core it is HOT for good
->> a core that never got going leaves it cold. loaded and never started = still fresh
+Canisters crafted by a skilled engineer come out higher quality and burn slower. Fresh canisters stack; any canister that has been in a running core never stacks.
 ## Handling fuel
-** A used canister out of the core: straight to the cask. Tongs, suit, no detours. Dawdle or drop it and the room is fouled, and it keeps fouling it until it's in the cask or cold.
+** A used canister out of the core: straight to the cask or cooling chamber. Tongs, suit, no detours. Over 5 s in the open (or dropped on deck) fouls the room.
 ~~ a dead canister can sit in the core. it's shielded there and cools
-!! Don't crowd the cask. Strong fuel counts for more; a couple of HEU and it's full of trouble. Too much in one and it flashes.
-@item nuc_tongs | FUEL TONGS: the canister goes in the jaws and they hold it out at arm's length. The only way to move a used canister.
+!! Cask fissile limit is 6 (LEU = 1, HALEU/MOX = 2, HEU/WGU = 4). Past 6 causes a criticality flash (3 Sv nearby + contamination).
+@item nuc_tongs | FUEL TONGS: the only safe way to carry used fuel. With a used canister in the jaws, click a Cask or Cooling Chamber to place it straight in without dropping the tongs.
 ~~ loaded tongs live in your hand. hands full and they fall out. dropped tongs = canister on the deck
 ## Bots and fuel
 Bots won't touch used fuel and keep out of rooms too hot for their gear.
 The bot on the console changes a dead canister by the book: fresh one and tongs first, MAINT, swap, MAINT off, dead one to the cask. No fuel, no tongs or no room in the cask, and it tells you.
 Order a bot with tongs to clean up and it casks loose used canisters, once they've cooled.
 >> they put on what they carry. engineers go and fetch a suit
-!! A canister that has been in a running core burns your hand and you drop it. Fresh ones you can carry.
+!! A canister that has been in a running core burns your hand and drops — even from a toolbelt or backpack. Fresh ones are safe.
 @item nuc_fuelbox | FUEL BOX: four fresh canisters. No shielding, no cooling.
-@item nuc_cask | SPENT FUEL CASK: lead-lined. Shields, doesn't cool.
-@item nuc_fuel_spent | SPENT CANISTER: burnt out, still radioactive. Cask or chamber. The fabricator makes MOX and blankets out of them.
-@item nuc_coolchamber | COOLING CHAMBER: a lead-lined pool. The quickest way to cool a canister fresh out of the core.
+@item nuc_cask | SPENT FUEL CASK: lead-lined, water-filled drum (8 slots). Shields spent fuel and cools hot canisters in 2-3 min, though hot fuel wears the lining. Fissile limit 6.
+@item nuc_fuel_spent | SPENT CANISTER: burnt out, still radioactive. Cask or chamber. Research outposts buy it; fabricator turns it into MOX and blankets.
+@item nuc_coolchamber | COOLING CHAMBER: lead-lined water pool (4 slots). Fastest cooling (~1-2 min), no lining wear.
 ## Blankets
 @item nuc_blanket_du | DU BLANKET: beside a busy core it slowly breeds plutonium. Quickest beside HEU.
 @item nuc_blanket_bred | BRED BLANKET: the deconstructor gets the plutonium out.
@@ -310,6 +313,7 @@ STEAM ACCUMULATOR: stores spare steam to keep the turbine turning after a scram.
 HAFNIUM CONTROL RODS: opens the 4th fuel channel, and the rods hold one more canister of anything.
 HEAVY WATER SLOTS: two slots beside the core. A livelier core and shorter pits. They make tritium as they go; a worn-out one leaks it.
 FUEL LICENCE: the trip settings and paperwork for richer fuel. Level one lets the core burn the MOX family; level two, HEU. Bigger boats only.
+AIR VENT RADIATION DUST FILTER: HEPA and charcoal filters in the sub's ventilation ducts. Cuts radioactive dust spreading through the vents by 65 % and scrubs airborne dust over time.
 >> HEU flat out needs the bigger pumps. without them it won't go all the way
 ## The accumulator upgrade
 It fills from spare steam whenever there's plenty. When the reactor stops making steam it takes over and ON ACCUMULATOR lights. ACCUMULATOR LOW means restart, now. ACCUM HOLD keeps the charge for later.
@@ -332,7 +336,7 @@ A canister fresh out of a running core is too hot for air. Heat only leaves it t
 @tile Red HOT | orange-white glow. Never pull it.
 @tile Amber WARM | dull red glow. Still too hot for air or the cask.
 @tile White SAFE TO PULL | no glow. Tongs, then the cask.
-Fastest in the cooling chamber. Slower in the shut-down core with the pumps on. In air, a box or a cabinet: an age, and a HOT one breaks open and dirties the room.
+Fastest in the cooling chamber (~1-2 min). Next is the water-filled cask (2-3 min, though hot fuel wears its lining) or the shut-down core with pumps on (~3-4 min). In air, a box or a cabinet: half an hour, and a HOT canister fails and contaminates the room.
 !! COLD IS NOT SAFE. Spent fuel stays radioactive for good. Cask, tongs, deconstructor.
 Research outposts buy spent fuel. Nobody else will take it.
 ~~ cask stays on board. don't sell the cask

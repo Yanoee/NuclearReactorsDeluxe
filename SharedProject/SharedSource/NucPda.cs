@@ -33,7 +33,7 @@ public partial class NucPda : ItemComponent
         get
         {
             if (!HasChip) { return null; }
-            Submarine? sub = item.Submarine ?? item.ParentInventory?.Owner switch { Character c => c.Submarine, Item i => i.Submarine, _ => null };
+            Submarine? sub = item.Submarine ?? item.GetRootInventoryOwner()?.Submarine;
             if (sub == null) { return null; }
             var subs = sub.GetConnectedSubs();
             return Item.ItemList.Where(i => i.Submarine != null && subs.Contains(i.Submarine))

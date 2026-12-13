@@ -99,7 +99,7 @@ public partial class NucReactor
     }
 
     // A vacuum-fluorescent display: dark glass, teal letters with a faint glow.
-    static void Vfd(Ink ink, float x0, float y0, float x1, float y1, (string text, Color colour)[] lines)
+    void Vfd(Ink ink, float x0, float y0, float x1, float y1, (string text, Color colour)[] lines)
     {
         ink.Art(ConsoleArt.Bezel, x0, y0, x1, y1);
         if (blackout) { return; }
@@ -113,7 +113,7 @@ public partial class NucReactor
     }
 
     // Seven-segment digits, right-aligned, with the unlit segments faintly showing behind.
-    static void Segments(Ink ink, float x0, float y0, float x1, float y1, string value, Color colour, int digits = 3, string unit = "%")
+    void Segments(Ink ink, float x0, float y0, float x1, float y1, string value, Color colour, int digits = 3, string unit = "%")
     {
         ink.Art(ConsoleArt.Bezel, x0, y0, x1, y1);
         float small = ink.TextScale;
@@ -128,9 +128,9 @@ public partial class NucReactor
         if (unit != "") { ink.Write(unit, x1 - 12, mid + 4, colour * 0.8f, GUIStyle.MonospacedFont, 0); }
     }
 
-    // How much of the rods' hold the load takes: OK, LOW near the limit, NONE past it (the core runs hot and wears).
+    // How much of the rods' hold the load takes: OK up to the rods' limit, OVER past it (the core runs hot and wears).
     public static (string Word, Color Colour) MarginWord(Plant p) =>
-        p.MarginUsed > 1.01 ? ("NONE", Ink.Red) : p.MarginUsed > 0.85 ? ("LOW", Ink.Amber) : ("OK", Ink.Green);
+        p.MarginUsed > 1.01 ? ("OVER", Ink.Red) : ("OK", Ink.Green);
 
     static Color HeatTint(float heat) => heat > 0.5f ? Ink.Red : heat >= NucFuel.SafeHeat ? Ink.Amber : Ink.Teal;
 
@@ -143,8 +143,10 @@ public partial class NucReactor
         ink.Write("CORE", 16, 15, Color.White, GUIStyle.SubHeadingFont);
         float carries = Live(rods).Sum(r => Specs[FuelOf(r)].KW);
         var (margin, marginColour) = MarginWord(p);
-        ink.Write(rods.Count == 0 ? "pull only at SAFE TO PULL, with tongs" :
-            $"sub gets {SubGets(p):0} of {SubFull:0} kW   margin {margin}", 92, 15, rods.Count == 0 ? Ink.Dim : marginColour, maxWidth: 560);
+        string coreNote = rods.Count == 0 ? "pull only at SAFE TO PULL, with tongs" : $"sub gets {SubGets(p):0} of {SubFull:0} kW   margin {margin}";
+        float noteW = Math.Min(560, ink.Measure(coreNote) + 16);
+        ink.Box(86, 4, 86 + noteW, 25, Color.Black * 0.45f);
+        ink.Write(coreNote, 94, 15, rods.Count == 0 ? Ink.Dim : marginColour, maxWidth: 544);
         double perMinute = p.Power * GetMaxOutput() / Math.Max(carries, 1f) * 100;
         for (int i = 0; i < FuelSlots; i++)
         {
@@ -153,9 +155,10 @@ public partial class NucReactor
             Socket(ink, i, sx, sy, size);
             Item? rod = item.OwnInventory?.GetItemAt(i);
             var fuel = rod?.GetComponent<NucFuel>();
-            if (rod != null && SlotLocked(i))
+            if (SlotLocked(i))
             {
-                Vfd(ink, x + 128, 30, right, 96, [($"{i + 1}  LOCKED", Ink.Amber), ("needs hafnium rods: take it out", Ink.Amber * 0.7f)]);
+                Vfd(ink, x + 128, 30, right, 96, [($"{i + 1}  LOCKED", Ink.Amber * (rod != null ? 1f : 0.7f)),
+                    (rod != null ? "needs hafnium rods: take it out" : "needs hafnium rods upgrade", Ink.Amber * 0.55f)]);
                 Segments(ink, x + 128, 102, right, 150, "", Ink.Green);
                 continue;
             }

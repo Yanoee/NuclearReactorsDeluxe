@@ -107,6 +107,7 @@
       <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
       <StatusEffect type="OnWearing" target="Character" HideFace="true" ObstructVisionAmount="0.35" setvalue="true" disabledeltatime="true" />
       <damagemodifier armorsector="0.0,360.0" afflictiontypes="burn" damagemultiplier="0.6" damagesound="" />
+      <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="radiationsickness" damagemultiplier="0.6" />
       <StatValue stattype="WalkingSpeed" value="-0.1" />
       <StatValue stattype="SwimmingSpeed" value="-0.1" />
     </Wearable>
@@ -181,6 +182,7 @@
       <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
       <StatusEffect type="OnWearing" target="Character" HideFace="true" ObstructVisionAmount="0.5" setvalue="true" disabledeltatime="true" />
       <damagemodifier armorsector="0.0,360.0" afflictiontypes="burn" damagemultiplier="0.25" damagesound="" />
+      <damagemodifier armorsector="0.0,360.0" afflictionidentifiers="radiationsickness" damagemultiplier="0.2" />
       <StatValue stattype="WalkingSpeed" value="-0.3" />
       <StatValue stattype="SwimmingSpeed" value="-0.45" />
     </Wearable>

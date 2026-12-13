@@ -7,7 +7,7 @@
 // @paper r,g,b   tints the pages. The binder is Items/Handbook/<book>_board.png, if there is one
 @paper 246,244,238
 @title NAVMED R-4 MEDICAL MANUAL
-@subtitle RADIATION CASUALTIES  ·  FIELD CARDS  ·  DO NOT REMOVE FROM SICKBAY
+@subtitle RADIATION CASUALTIES  ·  FIELD CARDS  ·  REV. 3
 For the Doc and the sickbay. What a dose does, how to tell, and what to give.
 >> the stains are coffee. mostly.
 @sticky pink | KI goes in\nBEFORE.\nnot after.
@@ -64,7 +64,7 @@ Dust left on the skin burns hands and feet. Wash it off; treat it as a burn.
 # 5 THE BADGE
 ## Reading a casualty's badge
 Read it before you treat. It says how much they took, which the patient can't.
-Only someone with medical training can clear it: hold it for a moment. Clear it once they're treated, not before, or the next doc is guessing.
+Only someone with medical 30+ can clear it: hold it in hand and hold LMB for 3 s. Clear it once they're treated, not before, or the next doc is guessing.
 >> a badge that reads nothing was probably in a locker. ask
 
 # 6 TRIAGE CARD

@@ -27,14 +27,15 @@ public partial class NucReactor : INucActor, INucFx
     float keepControls;  // a client keeps its own lever positions for a moment after moving them
     public string LastAnswer = "";  // what the last TEST or ID said (a client runs Act itself first)
 
-    // TEST and ID also work by radio from a linked PDA.
+    // TEST and ID also work by radio from a linked PDA; bridge controls work from the nav terminal.
     public static bool Remote(byte action) => action is (byte)Do.Test or (byte)Do.Identify;
+    public static bool FromBridge(byte action) => (Do)action is Do.Scram or Do.Release or Do.Abort or Do.CircleWilliam or Do.GeneralAlarm or Do.Silence;
 
     // An ID code travels as two characters packed in the value.
     public static float Pack(string code) => code.Length < 2 ? 0 : code[0] * 256 + code[1];
 
     // STOP REACTOR drives the rods and the turbine itself: those levers wait until it's done or cancelled.
-    public bool LeverLocked(Plant p, int i) => Stopping && i != 1 || i == 0 && (p.Automation || p.ReactorTripped || p.ShutdownBank < 1);
+    public bool LeverLocked(Plant p, int i) => Stopping && i != 1 || i == 0 && (!p.HasPower || p.Automation || p.ReactorTripped || p.ShutdownBank < 1);
 
     // Engineers run the reactor whatever their electrical skill; anyone else needs the skill the item asks for.
     // Without it the console is look-only, but anyone may SCRAM, fight a fire, run the generator or work the pipes.
@@ -91,22 +92,22 @@ public partial class NucReactor : INucActor, INucFx
                 if (!Net.IsClient) { Log($"{(Stopping ? "STOP REACTOR" : "STOP CANCELLED")} BY {who.Name.ToUpperInvariant()}"); }
                 break;
             case Do.Scram when !p.ReactorTripped: PowerOn = false; break;
-            case Do.Reset: PowerOn = true; p.ResetTrip(); break;
+            case Do.Reset when p.HasPower: PowerOn = true; p.ResetTrip(); break;
             case Do.StartTurbine when p.CanStartTurbine: p.StartTurbine(); break;
             case Do.TripTurbine when !p.TurbineTripped:
                 p.TurbineTripped = true;
                 p.TurbineTripCause = "tripped by hand";
                 break;
-            case Do.Auto when HasRegulator || !on:
+            case Do.Auto when (HasRegulator && p.HasPower) || !on:
                 AutoTemp = on;
                 if (!on) { p.RodTarget = p.ControlBank; }
                 break;
-            case Do.CentralRod when !p.Automation && !p.ReactorTripped: p.ShutdownBankOut = on; break;
-            case Do.Overdrive when !p.OverdriveCooling: p.Overdrive = on ? 1.2 : 1; break;
+            case Do.CentralRod when !p.Automation && !p.ReactorTripped && (!on || p.HasPower): p.ShutdownBankOut = on; break;
+            case Do.Overdrive when (!p.OverdriveCooling && p.HasPower) || !on: p.Overdrive = on ? 1.2 : 1; break;
             case Do.PumpA or Do.PumpB when !p.Automation: p.Pumps[action - (byte)Do.PumpA] = (PumpSpeed)Math.Clamp((int)value, 0, 2); break;
             case Do.Rods when !LeverLocked(p, 0): p.RodTarget = Math.Clamp(value, 0, 1); break;
             case Do.Flow: p.FlowValve = Math.Clamp(value, 0.05, 1); break;
-            case Do.Turbine: p.TurbineLimit = Math.Clamp(value, 0, 1); break;
+            case Do.Turbine when !LeverLocked(p, 2): p.TurbineLimit = Math.Clamp(value, 0, 1); break;
             case Do.AutoRelease: SuppressionArmed = on; break;
             case Do.BattleShort: p.TripsBypassed = on; break;
             case Do.ShipPower:
@@ -159,7 +160,7 @@ public partial class NucReactor : INucActor, INucFx
                 break;
             case Do.Release: StartSuppression(); break;
             case Do.Abort: AbortSuppression(); break;
-            case Do.FitPart when value >= 0 && (int)value / 2 < FaultInfo.Length:
+            case Do.FitPart when value >= 0 && value < FaultInfo.Length * 2:
                 FitPart(who, FaultInfo[(int)value / 2].Code, ((int)value & 1) == 1);
                 break;
             case Do.PatchLeak when (int)value is 1 or 2 && who.HeldItems.Any(i => i.Prefab.Identifier == "wrench" || i.HasTag("wrench".ToIdentifier())):
@@ -173,13 +174,14 @@ public partial class NucReactor : INucActor, INucFx
     partial void PlayFx(Show kind);
 
     public PlantMsg ToMsg() => new(item.ID, PlantState, FullMode, Wrecked, LimpMode, GeneratorRunning, CircleWilliam, SuppressionArmed,
-        SuppressionCountdown, Faults, AutoTemp, PowerOn, Stopping, LogTotal, EventLog.TakeLast(12).ToArray(), ShipPower, GeneralAlarm);
+        SuppressionCountdown, Faults, AutoTemp, PowerOn, Stopping, LogTotal, EventLog.TakeLast(12).ToArray(), ShipPower, GeneralAlarm, TestLocksString);
 
     public void Read(PlantMsg m)
     {
         var mine = Plant;
         PlantState = m.State;
         GeneralAlarm = m.GeneralAlarm;
+        ReadTestLocks(m.TestLocks);
         if (keepControls > 0f && mine != null && Plant is Plant p)
         {
             p.RodTarget = mine.RodTarget;

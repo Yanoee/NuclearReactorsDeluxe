@@ -55,9 +55,31 @@ public partial class NucReactor : IDrawableComponent
 
     // A steam leak (design/33): a jet of steam roaring out of a flange. Its valve is shut on the switchboard (design/49),
     // then the flange is bolted up with a wrench.
+    public static void DisposeClientResources()
+    {
+        look?.Dispose();
+        look = null;
+        flangeOn = null;
+    }
+
+    public static bool CloseFlangeOnEscape()
+    {
+        if (flangeOn == null) { return false; }
+        flangeOn = null;
+        return true;
+    }
+
+    protected override void RemoveComponentSpecific()
+    {
+        base.RemoveComponentSpecific();
+        hiss?.FadeOutAndDispose();
+        hiss = null;
+        if (flangeOn == this) { flangeOn = null; }
+    }
+
     partial void Hands(float deltaTime)
     {
-        Plant? p = FullMode ? Plant : null;
+        Plant? p = FullMode && Net.InRound && !item.Removed ? Plant : null;
         bool jet = p is { SteamLeaking: true } && item.Condition > 0f;
         Vector2 leak = p is { SteamLeak: > 0 } ? Spot(LeakPoints, p.SteamLeak - 1, out Vector2 dir) : (dir = Vector2.Zero);
         if (jet && hiss is not { IsPlaying: true })
@@ -131,7 +153,7 @@ public partial class NucReactor : IDrawableComponent
     {
         flangeFrame?.AddToGUIUpdateList(order: 1);
         flangeTime += deltaTime;
-        string? stop = !wrench || p.SteamLeak == 0 || PlayerInput.KeyHit(Microsoft.Xna.Framework.Input.Keys.Escape) ? "" :
+        string? stop = !wrench || p.SteamLeak == 0 ? "" :
             p.SteamLeaking ? "STEAM ON THE FLANGE: SHUT ITS VALVE FIRST" : flangeTime > 15f ? "TOO SLOW: START AGAIN" : null;
         if (stop != null)
         {

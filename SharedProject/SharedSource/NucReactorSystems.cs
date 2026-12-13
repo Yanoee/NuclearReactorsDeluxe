@@ -361,7 +361,12 @@ public partial class NucReactor
             if (AutoStart > 0 && !carrying && !GeneratorRunning && GeneratorTanks.Any()) { CrankGenerator(); Log("AUTO START: EMERGENCY GENERATOR"); }
             else if (AutoStart > 0 && carrying && GeneratorRunning) { GeneratorRunning = false; Log("AUTO STOP: EMERGENCY GENERATOR"); }
         }
-        if (carrying) { PowerSource = p.OnAccumulator ? "ACCUMULATOR" : "TURBINE"; return; }
+        if (carrying)
+        {
+            p.BatteryIsolated = false;
+            PowerSource = p.OnAccumulator ? "ACCUMULATOR" : "TURBINE";
+            return;
+        }
         if (generator)
         {
             p.BatteryIsolated = false;  // the first run puts the reactor battery on the bus; it charges from here on
@@ -374,6 +379,7 @@ public partial class NucReactor
         var batteries = ShipPower ? SubBatteries().Where(b => b.Charge > 1f).ToList() : [];
         if (batteries.Count > 0)
         {
+            p.BatteryIsolated = false;
             if (Net.Authority) { foreach (PowerContainer battery in batteries) { battery.Charge -= kW * deltaTime / 60f / batteries.Count; } }
             p.ExternalPower = true;
             PowerSource = "SUB BATTERIES";
@@ -577,6 +583,22 @@ public partial class NucReactor
     readonly Dictionary<char, float> testLock = [];
     string lastFault = "";
     bool botFixed;
+
+    public string TestLocksString => string.Join(",", testLock.Where(kv => kv.Value > 0f)
+        .Select(kv => FormattableString.Invariant($"{kv.Key}:{kv.Value:0.0}")));
+
+    public void ReadTestLocks(string s)
+    {
+        testLock.Clear();
+        if (string.IsNullOrEmpty(s)) { return; }
+        foreach (string part in s.Split(',', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (part.Length >= 3 && part[1] == ':' && float.TryParse(part[2..], System.Globalization.CultureInfo.InvariantCulture, out float t) && t > 0f)
+            {
+                testLock[part[0]] = t;
+            }
+        }
+    }
 
     void UpdateFaults(Plant p, float deltaTime)
     {

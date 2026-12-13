@@ -71,7 +71,7 @@ public partial class NucReactor
 
     // Our plant gives ~4,935 kW after its own machines. Scaled so a clean, well-run plant gives the sub 6 % over its vanilla
     // maximum (design/48): room for guns and upgrades. Dirt, wear and leaks take it back under.
-    public float Scale => GetMaxOutput() / 4660f;
+    public float Scale => Math.Max(GetMaxOutput(), 1f) / 4660f;
 
     // What the sub gets at full power with the fuel loaded, after the plant's own pumps, cabinets and heaters (~465 kW).
     public float SubGets(Plant p) => (float)Math.Max(0, (Plant.RatedElectric * Math.Min(1.0, 1.05 * p.FuelLimit) - 465) * Scale);
@@ -136,7 +136,10 @@ public partial class NucReactor
         var p = Plant;
 
         // AUTO needs the regulator upgrade. A bot at the console gets it anyway: it looks busy, but AUTO runs the plant.
-        bool botAtConsole = LastAIUser?.SelectedItem == item && !LastAIUser.IsDead;
+        // The moment a player takes over without the regulator, AUTO drops off so the controls unlock at once.
+        bool playerAtConsole = Character.CharacterList.Any(c => c.IsPlayer && c.SelectedItem == item);
+        if (playerAtConsole && !HasRegulator && AutoTemp && Net.Authority) { AutoTemp = false; }
+        bool botAtConsole = !playerAtConsole && LastAIUser?.SelectedItem == item && !LastAIUser.IsDead;
         p.Automation = AutoTemp && (HasRegulator || botAtConsole);
         // A bot with no power for the pumps cranks the diesel, or failing that shuts the ship power breaker.
         if (botAtConsole && PowerSource == "NONE" && Net.Authority && (botPowerTimer -= deltaTime) < 0f)
@@ -186,6 +189,7 @@ public partial class NucReactor
             burnt = 0;
         }
         UpdateSystems(p, deltaTime);
+        RecordHistory(p, deltaTime);
 
         FissionRate = TargetFissionRate = (float)Math.Clamp(p.Power * 100, 0, 100);
         TurbineOutput = TargetTurbineOutput = (float)Math.Clamp(p.Throttle * 100, 0, 100);
@@ -247,6 +251,13 @@ public partial class NucReactor
             }
         }
 
+        CheckMeltdown(p);
+    }
+
+    partial void RecordHistory(Plant p, float deltaTime);
+
+    void CheckMeltdown(Plant p)
+    {
         if (p.Melted && !meltdownDone && Net.Authority)
         {
             meltdownDone = true;
@@ -354,11 +365,20 @@ public partial class NucReactor
             p.TripCause = "fuel moved at power";
             p.ShutdownBankOut = false;
         }
+        bool firstLoad = loaded == null;
         loaded = rods;
         if (fuels.Count > 0)
         {
-            p.Xenon = fuels.Average(f => f.Xenon);
-            p.Iodine = fuels.Average(f => f.Iodine);
+            // A running non-player reactor switching into full mode keeps its steady-state xenon rather than zeroing it.
+            if (firstLoad && p.Power > 0.01 && fuels.All(f => f.Xenon == 0f && f.Iodine == 0f))
+            {
+                foreach (NucFuel f in fuels) { f.Xenon = (float)p.Xenon; f.Iodine = (float)p.Iodine; }
+            }
+            else
+            {
+                p.Xenon = fuels.Average(f => f.Xenon);
+                p.Iodine = fuels.Average(f => f.Iodine);
+            }
         }
     }
 
@@ -484,6 +504,8 @@ public partial class NucReactor
         bot.AIController.SteeringManager.Reset();
         if (Character.CharacterList.Any(c => c.IsPlayer && c.SelectedItem == item && c.TeamID == bot.TeamID))
         {
+            if (!HasRegulator && AutoTemp) { AutoTemp = false; }
+            if (bot.SelectedItem == item) { bot.SelectedItem = null; }
             bot.Speak("You have the reactor.", identifier: "nuc_reactortaken".ToIdentifier(), minDurationBetweenSimilar: 30f);
             return true;
         }
@@ -535,6 +557,8 @@ public partial class NucReactor
         if (FullMode && Plant != null)
         {
             // A dead core still has decay heat and radiation; it runs at the plant's own 20 steps a second.
+            ReadFuel(Plant);
+            if (Net.Authority) { WatchFuel(Plant, deltaTime); WatchLicence(Plant, deltaTime); }
             stepTimer = Math.Min(stepTimer + deltaTime, 0.5f);
             while (stepTimer >= Plant.Dt)
             {
@@ -542,6 +566,7 @@ public partial class NucReactor
                 stepTimer -= (float)Plant.Dt;
             }
             UpdateSystems(Plant, deltaTime);
+            CheckMeltdown(Plant);
         }
     }
 }
