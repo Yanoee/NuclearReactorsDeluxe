@@ -54,7 +54,7 @@
 <template id="overview" data-title="Overview" data-group="Getting Started" data-icon="fa-solid fa-radiation">
   <h1>NuclearReactors Deluxe</h1>
   <p class="lead">A pressurised-water reactor (PWR) overhaul for Barotrauma 1.15+. Replaces the vanilla reactor with a full two-loop thermal-hydraulic plant, radiation &amp; decontamination systems, ship-wide 1MC alarms, and fault diagnostics.</p>
-  <div class="callout warn"><i class="fa-solid fa-triangle-exclamation callout-ico"></i><div><b>Beta 1.0.0_b.</b> Active development — back up your saves and report any issues on <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/issues">GitHub Issues</a>.</div></div>
+  <div class="callout warn"><i class="fa-solid fa-triangle-exclamation callout-ico"></i><div><b>Beta 1.0.0_b.</b> Active development: back up your saves and report any issues on <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/issues">GitHub Issues</a>.</div></div>
   <img class="shot" src="media/00-plant.png" alt="NuclearReactors Deluxe plant overview">
   <h2 id="contents">Wiki Directory</h2>
   <div class="cards">
@@ -89,7 +89,7 @@
   <h2 id="requirements">Requirements</h2>
   <ul>
     <li><b>Barotrauma 1.15+</b> with vanilla C# plugin support (no Lua required).</li>
-    <li>Standalone — no other mods required.</li>
+    <li>Standalone: no other mods required.</li>
   </ul>
   <h2 id="compatibility">Compatibility</h2>
   <div class="table-wrap"><table>
@@ -297,13 +297,13 @@
     <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_haleu.png" alt=""><b>HALEU</b></div></td><td>2,600 kW</td><td>2 (3)</td><td>18 min</td><td>None</td><td>Tier 2+ default; 2 carry ~5,200 kW. Twice the life of LEU.</td></tr>
     <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_mox.png" alt=""><b>MOX</b></div></td><td>2,200 kW</td><td>3 (4)</td><td>30 min</td><td>Lv. 1</td><td>Crafted from spent fuel + plutonium. Gentle on xenon; alpha dust if damaged.</td></tr>
     <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_thmox.png" alt=""><b>Th-MOX</b></div></td><td>2,400 kW</td><td>3 (4)</td><td>35 min</td><td>Lv. 1</td><td>Longest-lived MOX fuel; steady burn.</td></tr>
-    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_fumox.png" alt=""><b>Fu-MOX</b></div></td><td>3,500 kW</td><td>2 (3)</td><td>25 min</td><td>Lv. 1</td><td>High output, low Beta — very fast/twitchy on the rods.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_fumox.png" alt=""><b>Fu-MOX</b></div></td><td>3,500 kW</td><td>2 (3)</td><td>25 min</td><td>Lv. 1</td><td>High output, low Beta: very fast/twitchy on the rods.</td></tr>
     <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_fuel_heu.png" alt=""><b>HEU</b></div></td><td>5,500 kW</td><td>1 (2)</td><td>40 min</td><td>Lv. 2</td><td>Naval fuel (bought only). One runs a big boat; never stalls in xenon.</td></tr>
   </table></div>
   <h2 id="margin">Rod Margin &amp; Efficiency</h2>
   <p>Your sub receives the lesser of the reactor's rated output and the combined kW of loaded canisters. Loading more canisters up to <b>Margin</b> gives full power and spreads the burn so each canister lasts longer. Exceeding Margin causes hot spots and accelerated wear.</p>
   <h2 id="licence">Fuel Licence</h2>
-  <div class="callout danger"><b>Unlicensed fuel runs away.</b> Automatic reactor trips will not stop unlicensed MOX/HEU — manual <b>SCRAM</b> is the only way to save the core.</div>
+  <div class="callout danger"><b>Unlicensed fuel runs away.</b> Automatic reactor trips will not stop unlicensed MOX/HEU; manual <b>SCRAM</b> is the only way to save the core.</div>
   <h2 id="blankets">Breeder Blankets</h2>
   <p>With the <b>Breeder Blanket</b> upgrade, Depleted Uranium blankets placed beside a running core (&gt; 10 % power) slowly breed plutonium. Each blanket costs 600 pcm of reactivity and comes out hot.</p>
 </template>
@@ -312,9 +312,9 @@
   <h1>Refuelling &amp; Spent Fuel</h1>
   <h2 id="glow">Canister Heat States</h2>
   <div class="glows">
-    <div class="gl hot">HOT (&gt; 50 %)<span>Orange-white glow — never pull into air</span></div>
-    <div class="gl warm">WARM (20–50 %)<span>Dull red glow — cools in water/cask/chamber</span></div>
-    <div class="gl safe">SAFE TO PULL (&lt; 20 %)<span>No glow — handle with tongs → cask</span></div>
+    <div class="gl hot">HOT (&gt; 50 %)<span>Orange-white glow: never pull into air</span></div>
+    <div class="gl warm">WARM (20–50 %)<span>Dull red glow: cools in water/cask/chamber</span></div>
+    <div class="gl safe">SAFE TO PULL (&lt; 20 %)<span>No glow: handle with tongs → cask</span></div>
   </div>
   <h2 id="steps">Safe Refuelling Procedure</h2>
   <ol class="steps">
@@ -326,11 +326,11 @@
   <h2 id="cooling">Cooling &amp; Criticality Limits</h2>
   <ul>
     <li><b>Cooling Chamber (4 slots):</b> Fastest (~1–2 min), fully shielded, no wear.</li>
-    <li><b>Spent Fuel Cask (8 slots):</b> Water-filled and shielded; cools hot fuel in ~2–3 min, though hot canisters wear the lining. <b>Fissile limit is 6</b> (LEU = 1, HALEU/MOX = 2, HEU/WGU = 4) — exceeding 6 causes a 3 Sv criticality flash.</li>
+    <li><b>Spent Fuel Cask (8 slots):</b> Water-filled and shielded; cools hot fuel in ~2–3 min, though hot canisters wear the lining. <b>Fissile limit is 6</b> (LEU = 1, HALEU/MOX = 2, HEU/WGU = 4). Exceeding 6 causes a 3 Sv criticality flash.</li>
     <li><b>Bare hands / toolbelt / backpack:</b> Any canister that has been in a running core burns your hand and drops onto the deck. Always use Fuel Tongs.</li>
   </ul>
   <h2 id="coolant">Coolant Dirt &amp; Exchange</h2>
-  <p>Running dirties the primary water, reducing output. Ballast flora accelerates fouling — use <b>Reactor Cleaner</b> first, then run <code>EXCHANGE</code> (requires MAINT ON, empty core, cold, depressurised).</p>
+  <p>Running dirties the primary water, reducing output. Ballast flora accelerates fouling: use <b>Reactor Cleaner</b> first, then run <code>EXCHANGE</code> (requires MAINT ON, empty core, cold, depressurised).</p>
 </template>
 
 <template id="upgrades" data-title="Upgrades" data-group="Fuel & Upgrades" data-icon="fa-solid fa-arrow-up-right-dots">
@@ -366,9 +366,9 @@
     <tr><th>Gear</th><th>Gamma Stop</th><th>Dust Stop</th><th>Notes</th></tr>
     <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_dustmask.png" alt=""><b>Dust Mask</b></div></td><td>0 %</td><td>Lungs only</td><td>Stops inhalation; provides no oxygen.</td></tr>
     <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_hazmat.png" alt=""><b>NUC-3 Hazmat Coverall</b></div></td><td>40 %</td><td>95 % on air (70 % off)</td><td>40 % burn resistance. Battery powers dust-highlighting visor.</td></tr>
-    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_hazmat_heavy.png" alt=""><b>NUC-7 Liquidator Suit</b></div></td><td>80 %</td><td>98 % on air (70 % off)</td><td>75 % burn resistance. Builds <b>Heat Stress</b> — work in shifts or cool in Decon Booth.</td></tr>
-    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_radioprotector.png" alt=""><b>Radioprotector</b></div></td><td>Halves harm</td><td>—</td><td>~10 min duration; stacks with suits.</td></tr>
-    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_ki.png" alt=""><b>Potassium Iodide (KI)</b></div></td><td>—</td><td>Halves breathed intake</td><td>Take <b>before</b> entering a dirty compartment.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_hazmat_heavy.png" alt=""><b>NUC-7 Liquidator Suit</b></div></td><td>80 %</td><td>98 % on air (70 % off)</td><td>75 % burn resistance. Builds <b>Heat Stress</b>; work in shifts or cool in Decon Booth.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_radioprotector.png" alt=""><b>Radioprotector</b></div></td><td>Halves harm</td><td>None</td><td>~10 min duration; stacks with suits.</td></tr>
+    <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_ki.png" alt=""><b>Potassium Iodide (KI)</b></div></td><td>None</td><td>Halves breathed intake</td><td>Take <b>before</b> entering a dirty compartment.</td></tr>
   </table></div>
   <h2 id="instruments">Instruments &amp; Medicine</h2>
   <ul>
@@ -385,7 +385,7 @@
   <ol class="steps">
     <li><b>Stop the source:</b> Cask loose/hot fuel with Fuel Tongs (click cask/chamber while holding loaded tongs).</li>
     <li><b>Close hatches</b> around the dirty compartment.</li>
-    <li><b>CIRCLE WILLIAM:</b> Shut <b>VENT FLAPS</b> (Switchboard Door C or Bridge Panel) to seal every vent — or install the <b>Air Vent Radiation Dust Filter</b> upgrade to cut vent spread by 65 %.</li>
+    <li><b>CIRCLE WILLIAM:</b> Shut <b>VENT FLAPS</b> (Switchboard Door C or Bridge Panel) to seal every vent, or install the <b>Air Vent Radiation Dust Filter</b> upgrade to cut vent spread by 65 %.</li>
   </ol>
   <h2 id="clean">2. Solo vs Team Decontamination</h2>
   <div class="table-wrap"><table>
@@ -411,11 +411,11 @@
     <tr><td><div class="icon-cell"><img class="mini-icon" src="media/items/nuc_agent_halon.png" alt=""><b>Halon</b></div></td><td><span class="tag ok">Yes</span></td><td>Longest</td><td>Salvage only (wrecks / pirate subs).</td></tr>
   </table></div>
   <h2 id="metal">Metal Fires &amp; Steam Explosions</h2>
-  <div class="callout danger"><b>Burning fuel cladding or a melted core is a Metal Fire.</b> Water makes it worse and fixed suppression won't keep it out — use the <b>Class D Extinguisher</b> (salt powder) on the reactor room wall. Hot fuel dropped in water causes a violent steam explosion after 3 seconds.</div>
+  <div class="callout danger"><b>Burning fuel cladding or a melted core is a Metal Fire.</b> Water makes it worse and fixed suppression won't keep it out: use the <b>Class D Extinguisher</b> (salt powder) on the reactor room wall. Hot fuel dropped in water causes a violent steam explosion after 3 seconds.</div>
   <h2 id="pa">1MC Ship-Wide PA Signals</h2>
   <div class="table-wrap"><table>
     <tr><th>Signal</th><th>Meaning</th></tr>
-    <tr><td>Two rings</td><td>Urgent call — listen to the compartment &amp; hazard</td></tr>
+    <tr><td>Two rings</td><td>Urgent call: listen to the compartment &amp; hazard</td></tr>
     <tr><td>Three rings</td><td>Routine operational announcement</td></tr>
     <tr><td>One long continuous ring</td><td>Immediate evacuation (hot fuel / criticality)</td></tr>
     <tr><td>General Alarm / Fire Bell</td><td>Battle stations / reactor room fire</td></tr>
@@ -427,7 +427,7 @@
   <h1>Faults &amp; Repairs</h1>
   <p class="lead">When <code>PLANT FAULT</code> lights, diagnose the system with <code>TEST</code>, submit the 2-character <code>ID</code>, repair it, and run <code>TEST</code> again to clear.</p>
   <p class="chain"><span>PLANT FAULT</span><span>TEST R/S/P/G/T</span><span>Match Table → ID</span><span>Fix / Fit Part</span><span class="ok">TEST ✓</span></p>
-  <div class="callout warn"><b>Advice Code vs Fault ID:</b> An advice code like <code>S9a</code> or <code>T9a</code> means "something is wrong in system S/T — run TEST". Do <b>not</b> type <code>9a</code> into ID; match your <code>TEST</code> readout to a 2-character code below (e.g. <code>S3</code>, <code>P1</code>, <code>T7</code>). Wrong guesses lock that system's tests for 20 s.</div>
+  <div class="callout warn"><b>Advice Code vs Fault ID:</b> An advice code like <code>S9a</code> or <code>T9a</code> means "something is wrong in system S/T, run TEST". Do <b>not</b> type <code>9a</code> into ID; match your <code>TEST</code> readout to a 2-character code below (e.g. <code>S3</code>, <code>P1</code>, <code>T7</code>). Wrong guesses lock that system's tests for 20 s.</div>
 
   <h2 id="fix-controls">How to Perform Each Repair</h2>
   <div class="kv-grid">
@@ -457,7 +457,7 @@
   <h2 id="minigames">Fitting Mini-Games (15 s Limit)</h2>
   <p>The right trade with skill 50+ gets a subtle green hint. Failing ruins the part (leaving a broken part for the deconstructor) and keeps the fault open.</p>
   <ul>
-    <li><b>Bolts (Impeller / Servo / Steam Flange):</b> Tighten across — click a bolt, then the one directly opposite.</li>
+    <li><b>Bolts (Impeller / Servo / Steam Flange):</b> Tighten across: click a bolt, then the one directly opposite.</li>
     <li><b>Bearing:</b> Rotate shaft (wheel or A/D) until alignment clicks, then click <b>SEAT</b>.</li>
     <li><b>Sealant:</b> Hold LMB to pump pressure into the green band (4.5–6.5 bar) until set.</li>
     <li><b>Descaler:</b> Hold LMB to pump and release right at peak flow.</li>

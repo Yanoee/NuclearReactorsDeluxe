@@ -41,7 +41,7 @@ Then stop the source first. Cleaning a room while a hot canister is still on the
 # 3 SUITS AND GEAR
 ## Suits
 @item nuc_hazmat | NUC-3 COVERALL: stops 40 % of gamma and 95 % of dust on its yellow air bottle (70 % off air). Takes some heat off a fire.
-@item nuc_hazmat_heavy | NUC-7 LIQUIDATOR SUIT: stops 80 % of gamma, 98 % of dust on air, and most fire heat. Builds heat stress fast — work in shifts.
+@item nuc_hazmat_heavy | NUC-7 LIQUIDATOR SUIT: stops 80 % of gamma, 98 % of dust on air, and most fire heat. Builds heat stress fast; work in shifts.
 @item nuc_oxygentank | HAZMAT AIR BOTTLE: the yellow one. Suits take nothing else, and it fits nothing else.
 @item nuc_suitlocker | SUIT LOCKER: next to the reactor cabinet. One suit, three yellow bottles on the shelf below. Both keep them full.
 A battery cell in either suit lights its visor: dust shows as blue-green specks.
@@ -79,7 +79,7 @@ Treat it as a confined space. Nobody goes in alone, and nobody goes in unannounc
 - CLEANING YOURSELF (solo): Decon Wipes for light dust, Spray Bottle for moderate dust, Decon Booth for a full wash (skin + suit).
 - CLEANING EACH OTHER (team): spray your buddy's suit and skin with the Decon Lance (or Spray Bottle).
 - CLEANING A ROOM: stop the source first (cask hot fuel with tongs: click the cask while holding loaded tongs). Wear a suit/radiometer so you see the glowing dust, then walk around spraying with the Decon Lance (hold LMB) until the motes vanish.
-- AFTER MOX: sweep the floor with the Alpha Probe — the radiometer can't see plutonium dust.
+- AFTER MOX: sweep the floor with the Alpha Probe. The radiometer can't see plutonium dust.
 
 # 5 HOT FUEL AND WATER
 ## Hot fuel in water

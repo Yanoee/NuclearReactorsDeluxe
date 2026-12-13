@@ -52,7 +52,7 @@ function show() {
   $("#pager").innerHTML = (prev ? `<a class="prev" href="#/${prev.id}"><small><i class="fa-solid fa-arrow-left"></i> Previous</small>${prev.title}</a>` : "<span></span>") +
     (next ? `<a class="next" href="#/${next.id}"><small>Next <i class="fa-solid fa-arrow-right"></i></small>${next.title}</a>` : "");
 
-  $("#toc").innerHTML = $$("h2[id]", page).map(h => `<a href="#/${p.id}#${h.id}" data-h="${h.id}">${h.textContent}</a>`).join("") || "<span style='color:var(--muted)'>—</span>";
+  $("#toc").innerHTML = $$("h2[id]", page).map(h => `<a href="#/${p.id}#${h.id}" data-h="${h.id}">${h.textContent}</a>`).join("") || "<span style='color:var(--muted)'>-</span>";
   $$("#toc a").forEach(a => a.onclick = e => {
     e.preventDefault();
     const target = $("#" + a.dataset.h);
@@ -88,7 +88,7 @@ const setTheme = t => {
 setTheme(document.documentElement.dataset.theme);
 $("#theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 
-// ---- search palette (Ctrl K or /) — searches both wiki pages and items ----
+// ---- search palette (Ctrl K or /): searches both wiki pages and items ----
 const pal = $("#palette"), q = $("#q");
 const openPal = () => { pal.classList.add("on"); q.value = ""; sel = 0; find(); q.focus(); };
 $("#searchBtn").onclick = openPal;
@@ -200,7 +200,7 @@ function widgets(page) {
     const showTile = (el, t) => {
       $$(".ann", an).forEach(x => x.classList.remove("lit"));
       el.classList.add("lit");
-      $("#tileInfo").textContent = `${t.colour.toUpperCase()} · ${t.name} — ${t.text}`;
+      $("#tileInfo").textContent = `${t.colour.toUpperCase()} · ${t.name}: ${t.text}`;
     };
     DATA.tiles.forEach((t, idx) => {
       const d = document.createElement("div");

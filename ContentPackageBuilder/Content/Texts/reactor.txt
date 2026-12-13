@@ -282,7 +282,7 @@ Bots won't touch used fuel and keep out of rooms too hot for their gear.
 The bot on the console changes a dead canister by the book: fresh one and tongs first, MAINT, swap, MAINT off, dead one to the cask. No fuel, no tongs or no room in the cask, and it tells you.
 Order a bot with tongs to clean up and it casks loose used canisters, once they've cooled.
 >> they put on what they carry. engineers go and fetch a suit
-!! A canister that has been in a running core burns your hand and drops — even from a toolbelt or backpack. Fresh ones are safe.
+!! A canister that has been in a running core burns your hand and drops, even from a toolbelt or backpack. Fresh ones are safe.
 @item nuc_fuelbox | FUEL BOX: four fresh canisters. No shielding, no cooling.
 @item nuc_cask | SPENT FUEL CASK: lead-lined, water-filled drum (8 slots). Shields spent fuel and cools hot canisters in 2-3 min, though hot fuel wears the lining. Fissile limit 6.
 @item nuc_fuel_spent | SPENT CANISTER: burnt out, still radioactive. Cask or chamber. Research outposts buy it; fabricator turns it into MOX and blankets.

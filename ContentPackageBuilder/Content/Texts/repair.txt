@@ -21,16 +21,16 @@ Running plant wears. Now and then SKALA finds something wrong: PLANT FAULT light
 __ A worn reactor, or one run flat out, breaks more. Usually one thing at a time; a hard-run plant can manage two.
 >> an engineer who really knows the plant names the fault just by sitting at the console. show-off.
 ## Finding & identifying a fault
-1. PLANT FAULT lights (amber). The advice chip shows a *9a code (e.g. S9a, T9a) — that is an ADVICE code meaning "something is wrong in system S/T", NOT the fault ID.
+1. PLANT FAULT lights (amber). The advice chip shows a *9a code (e.g. S9a, T9a). That is an ADVICE code meaning "something is wrong in system S/T", NOT the fault ID.
 2. Run TEST <system> (PDA DIAG buttons, or SKALA: TEST R / S / P / G / T).
 3. Match the TEST readout against Chapter 2 below to get the 2-character Fault Code (e.g. S3, P1, T7).
 4. Submit ID <code> (PDA box + ID FAULT, or SKALA: ID S3). Wrong guess locks that system's tests for 20 s.
 5. Follow the WORK ORDER (see Controls below).
-6. Run TEST <system> again — it passes and clears the fault.
+6. Run TEST <system> again: it passes and clears the fault.
 !! A screwdriver won't fix a fault until it is identified with ID <code>.
 @sticky yellow | S9a = advice!\nRun TEST S,\nmatch Ch.2,\nthen ID S3!
 ## Controls: how to actually fix it
-Three different fix types — use the right button:
+Three different fix types. Use the right button:
 - SCREWDRIVER FAULTS (R1, R2, S1, S2): equip screwdriver, press E on the reactor to open Repair UI.
 - SPARE PART FAULTS (S3, P1, P2, G1, T1, T2, T4): hold the spare part in your hand next to the reactor and HOLD LMB (4 s right trade, 8 s wrong trade) to start the fitting mini-game.
 - STEAM LEAKS (T7, T8): shut V.1 or V.2 on Switchboard door B, hold a wrench, and LMB-click the leaking flange on the turbine.
