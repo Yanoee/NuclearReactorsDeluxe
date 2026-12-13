@@ -1,0 +1,81 @@
+// One of the five crew books (design/52). NucHandbookGui.cs lays it out on square pages.
+// # chapter (gets a thumb tab)   ## heading (goes in the index)   - bullet   1. step   [ ] tick box   [x] ticked box
+// !! warning box   >> biro note   ~~ pencil note   (( circled red note   -> biro note with an arrow to the line above
+// ** yellow highlighter   ++ pink highlighter   __ underlined   $ COMMAND | what it does   @tile Red|Amber|White NAME | meaning
+// @item identifier | text   @sticky yellow|pink | note   = TERM | meaning   --- new page   // comment
+// House style: hint, don't state. No exact timings or spawn tables, except what an operator would have on a card.
+// @paper r,g,b   tints the pages. The binder is Items/Handbook/<book>_board.png, if there is one
+@paper 246,244,238
+@title NAVMED R-4 MEDICAL MANUAL
+@subtitle RADIATION CASUALTIES  ·  FIELD CARDS  ·  DO NOT REMOVE FROM SICKBAY
+For the Doc and the sickbay. What a dose does, how to tell, and what to give.
+>> the stains are coffee. mostly.
+@sticky pink | KI goes in\nBEFORE.\nnot after.
+
+# 1 DOSE
+## What a dose does
+A little: nothing you'll feel. A lot: radiation sickness. Far more: deadly without treatment.
+@doodle blood2 | 240 -60
+Sickness builds over minutes, not seconds. Right next to an open core you get a few minutes before you drop. Get out early.
+!! It hits monsters just the same.
+
+# 2 SYMPTOMS
+## The ladder
+From a little to far too much:
+1. Nothing to see. Only the badge knows.
+2. Tired, slow, queasy. The edges of the world go grey.
+3. The skin reddens, then burns. Sores spread.
+4. The insides go. Vomiting.
+5. All of it, fast. Without treatment it kills.
+@doodle blood1 | 220 -150
+The patient can't tell you which step they're on. The health scanner can.
+!! It doesn't go away on its own. Anti-rad, the doc or a clinic.
+## Not radiation
+Someone in a NUC-7 who is red, slow and dizzy is probably cooking: HEAT STRESS. Suit off, or under the decon shower.
+~~ check before you waste a dose of anti-rad on a hot engineer
+
+# 3 IN THE BODY
+## Dust inside
+Dust you breathe stays inside and keeps dosing you. Suits and masks stop it.
+- IODINE: passes on its own. Potassium iodide beforehand keeps it out.
+- CAESIUM: stays until Prussian blue.
+- PLUTONIUM: from MOX dust. Stays until Zn-DTPA. Only the alpha probe finds it on the floor.
+- TRITIUM: from a heavy water leak. Mild, passes.
+Dust left on the skin burns hands and feet. Wash it off; treat it as a burn.
+>> doc: "what did you breathe". you: "yes"
+
+# 4 THE MEDICINES
+## The kit
+@item antirad | ANTI-RAD: the everyday cure for radiation sickness.
+@item nuc_ki | POTASSIUM IODIDE: halves what you breathe in, for a while. Take it BEFORE you go in.
+@item nuc_pblue | PRUSSIAN BLUE: clears caesium taken into the body.
+@item nuc_radioprotector | RADIOPROTECTOR: the medic's shot. Gamma does half the harm for a while. Under a suit it adds up.
+@item nuc_zndtpa | ZN-DTPA: clears plutonium taken into the body.
+>> KI tablets are not sweets. Jenkins.
+## When to give what
+- Before anyone goes in: KI. The radioprotector if it's a long or hot job.
+- Radiation sickness: anti-rad.
+- Caesium in the body: Prussian blue.
+- Plutonium in the body: Zn-DTPA.
+- Iodine and tritium: they pass. Watch them.
+- Contaminated: wash it off first. Otherwise you treat them and they keep dosing.
+-> the pills live in the sickbay cabinet. keep it stocked
+
+# 5 THE BADGE
+## Reading a casualty's badge
+Read it before you treat. It says how much they took, which the patient can't.
+Only someone with medical training can clear it: hold it for a moment. Clear it once they're treated, not before, or the next doc is guessing.
+>> a badge that reads nothing was probably in a locker. ask
+
+# 6 TRIAGE CARD
+## Radiation casualty
+1. Out of the field. Drag them if you must. They stay down only while they lie in it.
+2. Dirty? Wipe or wash them before you work on them. Gloves on.
+3. Read their badge.
+4. Scan them: sickness, what's inside them, burns.
+5. Treat: anti-rad, then the right medicine for what's inside.
+6. Rescuers take turns. Every trip in is dose. Hot compartments get a standby at the hatch.
+!! Never treat in the hot room. Get them out first.
+@doodle blood2 | 0 -120
+~~ the hero who stays in the reactor room to do CPR becomes patient two
+>> end of cards. wash the cards.

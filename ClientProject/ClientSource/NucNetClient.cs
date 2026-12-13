@@ -1,0 +1,65 @@
+using Barotrauma;
+
+namespace NuclearReactorsDeluxe;
+
+// The client's half of design/15: send what the player did, take the server's plant and world.
+public static partial class Net
+{
+    public static int PlantMessages, WorldMessages, FxMessages;  // counted for the multiplayer self-test
+
+    static partial void InitSide()
+    {
+        Game.RegisterHandler<NucHeader, PlantMsg>(NucHeader.Plant, msg =>
+        {
+            PlantMessages++;
+            if (Entity.FindEntityByID(msg.Item) is Item item && item.GetComponent<NucReactor>() is NucReactor reactor) { reactor.Read(msg); }
+        });
+        Game.RegisterHandler<NucHeader, WorldMsg>(NucHeader.World, ReadWorld);
+        Game.RegisterHandler<NucHeader, FxMsg>(NucHeader.Fx, msg =>
+        {
+            FxMessages++;
+            if (Entity.FindEntityByID(msg.Item) is not Item item) { return; }
+            foreach (var fx in item.Components.OfType<INucFx>()) { fx.Fx(msg.Kind); }
+        });
+        Game.RegisterHandler<NucHeader, TestMsg>(NucHeader.Test, msg => AutoTest.ServerSaid(msg.Text));
+    }
+
+    static partial void SendAct(Item item, byte action, float value)
+    {
+        if (IsClient) { Game.Send(NucHeader.Act, new ActMsg(item.ID, action, value)); }
+    }
+
+    public static void SendTest(string text) => Game.Send(NucHeader.Test, new TestMsg(text));
+
+    static void ReadWorld(WorldMsg m)
+    {
+        WorldMessages++;
+        Radiation.Contamination.Clear();
+        for (int i = 0; i < m.Hulls.Length; i++)
+        {
+            if (Entity.FindEntityByID(m.Hulls[i]) is Hull hull) { Radiation.Contamination[hull] = m.Dirt[i]; }
+        }
+        for (int i = 0; i < m.Fuels.Length; i++)
+        {
+            if (Entity.FindEntityByID(m.Fuels[i]) is Item item && item.GetComponent<NucFuel>() is NucFuel fuel)
+            {
+                fuel.Heat = m.Heat[i];
+                fuel.Activity = m.Activity[i];
+            }
+        }
+        for (int i = 0; i < m.People.Length; i++)
+        {
+            if (Entity.FindEntityByID(m.People[i]) is Character c) { Radiation.Dose[c] = m.Dose[i]; }
+        }
+        Radiation.SuitDirt.Clear();
+        for (int i = 0; i < m.Suits.Length; i++)
+        {
+            if (Entity.FindEntityByID(m.Suits[i]) is Item suit) { Radiation.SuitDirt[suit] = m.SuitDirt[i]; }
+        }
+        MetalFire.Blazes.Clear();
+        for (int i = 0; i < m.FireHulls.Length; i++)
+        {
+            if (Entity.FindEntityByID(m.FireHulls[i]) is Hull hull) { MetalFire.Blazes.Add(new MetalFire.Blaze(hull, m.FireSpots[i], m.FireFuel[i])); }
+        }
+    }
+}

@@ -1,0 +1,138 @@
+// One of the five crew books (design/52). NucHandbookGui.cs lays it out on square pages.
+// # chapter (gets a thumb tab)   ## heading (goes in the index)   - bullet   1. step   [ ] tick box   [x] ticked box
+// !! warning box   >> biro note   ~~ pencil note   (( circled red note   -> biro note with an arrow to the line above
+// ** yellow highlighter   ++ pink highlighter   __ underlined   $ COMMAND | what it does   @tile Red|Amber|White NAME | meaning
+// @item identifier | text   @sticky yellow|pink | note   = TERM | meaning   --- new page   // comment
+// House style: hint, don't state. No exact timings or spawn tables, except what an operator would have on a card.
+// @paper r,g,b   tints the pages. The binder is Items/Handbook/<book>_board.png, if there is one
+@paper 244,236,230
+@title CREW MANUAL LSA & FFA
+@subtitle LIFE-SAVING AND FIRE-FIGHTING  ·  YOU LIVE NEXT TO A REACTOR
+For every hand aboard, whatever your rate. You aren't paid to understand the reactor. You still live next to it.
+Read the first two chapters. The rest is for when it's on fire.
+>> doodles by engineering. complaints to the captain. the captain did the shark
+@doodle shark | 200
+@sticky yellow | anyone may\nSCRAM.\nnobody gets\ntold off.
+
+# 1 THE BASICS
+## Time, distance, shielding
+Normal running is barely above background through the walls. Next to the vessel, less so.
+TIME: dose is rate times time. Work fast near the core.
+DISTANCE: twice as far, a quarter of the dose.
+SHIELDING: every bulkhead helps. Lead helps more.
+** As little as you can, as far as you can, behind as much as you can.
+>> the core and a fresh-pulled canister are the two things that drop you fast. work in turns
+## Your badge
+@item nuc_dosimeter | DOSIMETER BADGE: everyone gets one. It chirps in a field, faster the stronger it is, and beeps at each dose mark. A steady alarm: get out, the way you came. Right-click mutes it for a moment. Only the Doc can clear it.
+## Dust
+Some trouble isn't shine through the bulkhead but dust. It sticks to you and you carry it into every compartment you walk into, galley included.
+You can't see it. The 1MC calls "masks on" when it's loose. If your badge keeps ticking after you've left, you're dirty: get washed before you go anywhere else. Security and the Doc have the gear.
+@doodle glowguy | 220
+## Who does what
+- The Old Man (the captain) has the boat. The XO, if you've got one, runs the crew for them.
+- Engineers stand the reactor watch. Mechanics and engineers fix it: the snipes.
+- The Doc runs sickbay.
+- Security holds the hatch on dirty compartments and helps clean up.
+- Every other hand: keep clear, muster when called, and do what the 1MC says.
+@doodle gay | 150
+** Anyone at all may hit SCRAM. Nobody will ever be told off for that.
+## From the bridge
+Open the nav terminal: the REACTOR strip beside the sonar shows the plant lamps. Click it for the full panel: SCRAM under a guard, suppression, the vent dampers, the general alarm switch and ALARM SILENCE.
+Only the captain touches it. Anyone may read it.
+>> SCRAM from up there is one way. the restart is down in the reactor room
+>> ALARM SILENCE only hushes the noise. a new alarm sounds again
+
+# 2 WHAT DO I DO IF
+## The 1MC rings
+Two rings: trouble, listen. Three rings: routine news. One long ring: get out of where it says, now.
+After trouble the general alarm goes round the boat. A fire bell instead: the reactor room is burning.
+When the captain sounds general alarm: battle stations, and stay there until the 1MC secures from it.
+>> the single ring from the reactor room now and then is just its speaker. ignore it
+## The console beeps
+Something in the plant needs an engineer. Not you, unless you're called. Keep the corridor clear.
+## The radiation alarm wails
+Dust is loose somewhere. Masks on, and stay out of where the 1MC sends you away from until it stops.
+## The 1MC says "masks on"
+Dust is loose. Dust mask or diving mask, now. Shut the hatches behind you.
+## The 1MC calls a SCRAM
+The reactor shut itself down. Power may drop to batteries. Don't run the big pumps and guns for fun.
+## Someone collapses near the reactor
+Drag them out, then get the Doc. Don't stay to check on them in there. Never go in alone: someone stays at the hatch.
+## My badge alarms
+Leave, the way you came. Then find the Doc.
+@doodle runner | 200
+## The reactor room is on fire
+Get out. The fixed suppression counts down and floods it. Chapter 3.
+## The reactor room is flooding
+Hot fuel and water blow up. Get clear, then tell an engineer.
+## There's a canister on the deck
+Don't touch it. Don't kick it. Clear the compartment and get an engineer with tongs.
+## The lights go out
+Tell an engineer. The reactor's own lamp over the generator is the one to look for.
+@doodle evil | 200
+@doodle dick | 230
+~~ who drew this. - Chief
+>> not me
+~~ none of these say "go and have a look". notice that
+
+# 3 FIRE
+## Fire in the reactor room
+The reactor room has fixed suppression: two agent cylinders in the reactor's slots. New boats come with CO2: clear the room before it goes, or swap in something kinder. On a fire it beeps through its countdown, then floods the room. Get out, or ABORT if the fire's already out.
+After a discharge the agent hangs in the room for a while and ordinary fire can't take hold again. How long depends on the agent: CO2 not at all, halon longest.
+METAL FIRES: a hot canister left out, or a melted core, sets the metal burning. Water makes it worse. Only Class D puts it out, and no agent keeps it out.
+A hot canister held in the hand gives you a little while. Dropped on the floor it catches far sooner.
+## Fire gear
+The suppression's two cylinders sit in the reactor's agent slots; door C of its switchboard arms, releases and aborts it. Swapping a cylinder is an engineer's job, but you should know which one you're about to breathe.
+From cheapest to best:
+@item nuc_agent_co2 | CO2: pushes the air out, and anyone still breathing it. The fire can come straight back.
+@item nuc_agent_fm200 | FM-200: out goes the fire, the air stays breathable. The room won't catch again for a little while. A hot fire makes it sting.
+@item nuc_agent_novec | NOVEC 1230: the same, kinder, and it holds the room longer.
+@item nuc_agent_halon | HALON: the best of them. Holds longest, never stings. Nobody sells it: look in the cabinets of wrecks and pirate boats.
+@doodle skull | 220
+!! No agent stops burning metal. That's Class D's job.
+
+# 4 LSA AND FFA
+## Where it all lives
+@doodle cutaway | 0
+-> roughly. it's a doodle, not a deck plan
+## Fire-fighting appliances
+@item extinguisher | EXTINGUISHER: the red one. Ordinary fires.
+@item nuc_classd | CLASS D EXTINGUISHER: salt powder. The only thing that stops burning metal. On the reactor room wall; boats with no bracket keep it in the reactor cabinet.
+~~ ours hangs on the reactor room wall, where the red one used to. hang it back after
+The reactor room's own suppression is the FFA you don't carry: chapter 3.
+## Life-saving appliances
+@item divingmask | DIVING MASK: air for a while, and it keeps dust out.
+@item divingsuit | DIVING SUIT: for when the room is the sea.
+@item oxygentank | OXYGEN TANK: for masks and suits. Check it before you need it.
+@item nuc_dustmask | DUST MASK: dust out of your lungs. No air in it.
+@item nuc_hazmat | NUC-3 COVERALL: in the suit locker by the reactor. For whoever's sent into a hot compartment.
+>> know where yours are before the lights go out. not after
+@doodle dick2 | 260
+
+# 5 BOAT TALK
+## Talking like a sailor
+= NUKE | anyone trained on the plant. Probably you.
+= MANEUVERING | the room the plant is run from. Here: wherever the console is.
+= THE WATCH | whoever is on the console. Never leave it empty at power.
+= ANSWERING BELLS | giving the bridge the power it asks for.
+= CHIEF | the chief engineer. Their word is law in the reactor room.
+= THE DOC | the medic. Be nice to the Doc.
+= THE OLD MAN | the captain, whatever their age.
+= XO | the executive officer. Second in command. Runs the crew so the Old Man can run the boat.
+= HAND, MATE | anyone aboard. "All hands" means you.
+= SNIPE | an engineer or mechanic. Lives below, smells of oil.
+= 1MC | the boat's PA. When it talks, you listen.
+= MUSTER | get to your station and be counted.
+= SECURE | stop it, shut it, put it away. "Secure the pumps."
+= BELAY | cancel that. "Belay my last."
+= AYE | yes, and I'll do it. Not just yes.
+= COMPARTMENT | a room. HATCH: a door. DECK: a floor. BULKHEAD: a wall. OVERHEAD: the ceiling.
+= CONFINED SPACE | any tight or dirty compartment. Never alone, always someone at the hatch.
+= LSA | life-saving appliances: masks, suits, air.
+= FFA | fire-fighting appliances: extinguishers and the fixed suppression.
+@doodle heart | 60
+@doodle mustache | 150
+@doodle kilroy | 120
+@doodle mushroom | 220
+~~ whoever keeps drawing that: we know it's you
+>> end of manual. go back to work.

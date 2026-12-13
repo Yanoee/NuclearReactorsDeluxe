@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NuclearReactors Deluxe · Docs</title>
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme = localStorage.theme || "dark";</script>
+</head>
+<body>
+<canvas id="sea"></canvas>
+<audio id="water" src="media/baro_water_out.mp3" loop preload="auto"></audio>
+
+<header>
+  <button id="burger" aria-label="Menu">☰</button>
+  <a class="logo" href="#/overview"><img src="media/icon.png" alt=""><span>NuclearReactors Deluxe</span><em>beta</em></a>
+  <nav class="top"><a href="#/overview">Docs</a><a href="#/items">Items</a><a href="#/screenshots">Screenshots</a><a href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest">Download</a></nav>
+  <div class="grow"></div>
+  <button id="searchBtn" class="search"><span>Search docs…</span><kbd>Ctrl K</kbd></button>
+  <button id="sound" class="icon" title="Underwater sound">🔈</button>
+  <button id="theme" class="icon" title="Dark / light">☾</button>
+  <a class="icon" href="https://github.com/Yanoee/NuclearReactorsDeluxe" title="GitHub"><svg viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</header>
+
+<div class="layout">
+  <aside id="side"><nav id="nav"></nav></aside>
+  <main><article id="page"></article><div class="pager" id="pager"></div>
+    </main>
+  <aside class="toc"><b>On this page</b><nav id="toc"></nav></aside>
+</div>
+
+<div id="palette"><div class="pal"><input id="q" placeholder="Search docs…" autocomplete="off"><div id="results"></div></div></div>
+<div id="lightbox"><img alt=""></div>
+
+<!-- One template per page. data-group = sidebar section. -->
+<template id="overview" data-title="Overview" data-group="Getting started">
+  <h1>NuclearReactors Deluxe</h1>
+  <p class="lead">A pressurised-water reactor plant for Barotrauma. Replaces the vanilla reactor.</p>
+  <div class="callout warn"><b>Beta 1.0.0_b.</b> Not 100 % finished. Expect bugs and balance issues. Report anything in <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/issues">Issues</a>. Fixed as fast as possible. Back up your saves.</div>
+  <img class="shot" src="media/00-plant.png" alt="">
+  <h2 id="features">Features</h2>
+  <div class="cards">
+    <a href="#/plant"><b>Plant</b><span>Core, pumps, steam generator, turbine</span></a>
+    <a href="#/physics"><b>Physics</b><span>Delayed neutrons, temperature, xenon, decay heat</span></a>
+    <a href="#/controls"><b>Controls</b><span>Console, switchboard, SKALA, bridge panel</span></a>
+    <a href="#/fuel"><b>Fuel</b><span>LEU to HEU, MOX family, licences</span></a>
+    <a href="#/radiation"><b>Radiation</b><span>Shine, dust, suits, decon</span></a>
+    <a href="#/fire"><b>Fire</b><span>Suppression, agents, metal fires</span></a>
+    <a href="#/repairs"><b>Repairs</b><span>Fault codes, tests, hand-fitted parts</span></a>
+    <a href="#/items"><b>Items</b><span>58 items</span></a>
+    <a href="#/simulator"><b>Simulator</b><span>Try the core in your browser</span></a>
+  </div>
+  <h2 id="numbers">In numbers</h2>
+  <div class="stats"><div><b>17</b>vanilla subs tested</div><div><b>58</b>items</div><div><b>29</b>alarm tiles</div><div><b>5</b>in-game manuals</div></div>
+</template>
+
+<template id="install" data-title="Install" data-group="Getting started">
+  <h1>Install</h1>
+  <ol class="steps"><li>Subscribe on the Steam Workshop, or unzip the <a href="https://github.com/Yanoee/NuclearReactorsDeluxe/releases/latest">release</a> into <code>Barotrauma/LocalMods/</code></li><li>Enable it in Mods</li><li>Approve the C# plugin when asked</li></ol>
+  <h2 id="requirements">Requirements</h2>
+  <ul><li>Barotrauma 1.15+</li><li>No other mods needed</li></ul>
+  <h2 id="compatibility">Compatibility</h2>
+  <table><tr><th>What</th><th>Status</th></tr>
+    <tr><td>Vanilla and custom subs with the vanilla reactor</td><td><span class="tag ok">Yes</span></td></tr>
+    <tr><td>Outposts, pirates, beacons</td><td><span class="tag">Vanilla until touched</span></td></tr>
+    <tr><td>Multiplayer</td><td><span class="tag">Works, less tested</span></td></tr>
+    <tr><td>Other mods</td><td><span class="tag bad">Not supported yet</span></td></tr></table>
+</template>
+
+<template id="quickstart" data-title="Quick start" data-group="Getting started">
+  <h1>Quick start</h1>
+  <h2 id="kit">Your kit</h2>
+  <p>Reactor cabinet: PDA, Geiger counter, fuel ×2, tongs, dust masks ×4, waste bags.</p>
+  <h2 id="auto">Start with AUTO</h2>
+  <ol class="steps"><li>Fuel in the core</li><li>Both pumps FAST</li><li>SCRAM RESET if tripped</li><li>AUTO ON</li></ol>
+  <div class="callout">No regulator yet? Put a bot on the console, or start by hand: <a href="#/startup">Start-up</a>.</div>
+</template>
+
+<template id="plant" data-title="Plant layout" data-group="The plant">
+  <h1>Plant layout</h1>
+  <p class="lead">Click a part.</p>
+  <div class="plant">
+    <svg id="plantSvg" viewBox="0 0 900 420">
+      <defs><linearGradient id="hot" x1="0" x2="1"><stop offset="0" stop-color="#ff5a2a"/><stop offset="1" stop-color="#ffb02a"/></linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <path class="pipe hot" d="M150 140 H300 V110 H390"/><path class="pipe cold" d="M390 300 H250 V280 H150"/>
+      <path class="pipe flow-hot" d="M150 140 H300 V110 H390"/><path class="pipe flow-cold" d="M390 300 H250 V280 H150"/>
+      <path class="pipe steam" d="M490 110 H600 V150"/><path class="pipe flow-steam" d="M490 110 H600 V150"/>
+      <path class="pipe water" d="M760 330 H520 V300 H490"/><path class="pipe flow-water" d="M760 330 H520 V300 H490"/>
+      <path class="pipe steam" d="M700 230 H760 V300"/><path class="pipe flow-steam" d="M700 230 H760 V300"/>
+      <g class="part" data-k="core"><rect x="60" y="100" width="90" height="220" rx="14"/><g class="rods"><rect x="78" y="118" width="8" height="120"/><rect x="101" y="118" width="8" height="150"/><rect x="124" y="118" width="8" height="120"/></g><circle class="coreglow" cx="105" cy="270" r="26" filter="url(#glow)"/><text x="105" y="345">CORE</text></g>
+      <g class="part" data-k="pzr"><rect x="270" y="20" width="56" height="70" rx="26"/><text x="298" y="16">PZR</text></g>
+      <path class="pipe thin" d="M298 90 V110"/>
+      <g class="part" data-k="pumps"><circle cx="250" cy="300" r="24"/><path class="impeller" d="M250 284 L254 300 L250 316 L246 300 Z M234 300 L250 296 L266 300 L250 304 Z"/><text x="250" y="350">PUMPS</text></g>
+      <g class="part" data-k="sg"><rect x="390" y="80" width="100" height="250" rx="40"/><text x="440" y="356">STEAM GEN</text></g>
+      <g class="part" data-k="turbine"><path d="M560 150 L700 190 L700 270 L560 310 Z"/><g class="blades"><line x1="630" y1="200" x2="630" y2="260"/><line x1="600" y1="230" x2="660" y2="230"/></g><text x="630" y="336">TURBINE</text></g>
+      <g class="part" data-k="gen"><rect x="740" y="160" width="100" height="70" rx="10"/><text x="790" y="200">GEN</text></g>
+      <path class="pipe thin" d="M700 200 H740"/>
+      <g class="part" data-k="cond"><rect x="720" y="300" width="90" height="60" rx="10"/><text x="765" y="390">CONDENSER</text></g>
+    </svg>
+    <div class="card" id="plantCard"><b>Plant</b><p>Core heat boils water in the steam generator. Steam spins the turbine. Loops never mix.</p></div>
+  </div>
+  <h2 id="parts">Parts</h2>
+  <table><tr><th>Part</th><th>Job</th></tr><tr><td>Core</td><td>Fuel canisters and rods. Makes heat.</td></tr><tr><td>Primary loop</td><td>2 pumps, pressurizer. Never boils.</td></tr><tr><td>Steam generator</td><td>Primary heat boils secondary water</td></tr><tr><td>Turbine</td><td>Steam in, power out</td></tr><tr><td>Condenser</td><td>Steam back to water</td></tr><tr><td>Battery</td><td>Last-ditch pump power</td></tr><tr><td>Emergency generator</td><td>Diesel, pull-start</td></tr></table>
+  <h2 id="power">Pump power</h2>
+  <p class="chain"><span>Turbine</span><span>Emergency generator</span><span>Sub batteries</span><span>Reactor battery</span><span class="bad">Dark</span></p>
+  <div class="callout danger"><b>No cooling</b> → steam generator boils dry → fuel damage → meltdown.</div>
+</template>
+
+<template id="startup" data-title="Start-up and shutdown" data-group="The plant">
+  <h1>Start-up and shutdown</h1>
+  <h2 id="auto">AUTO</h2><p>Needs the automatic regulator upgrade.</p>
+  <ol class="steps"><li>Fuel in the core</li><li>Both pumps FAST</li><li>SCRAM RESET if tripped</li><li>AUTO ON</li><li>Wait: critical → heat-up → turbine → load</li></ol>
+  <h2 id="hand">By hand</h2>
+  <ol class="steps"><li>Fuel, pumps FAST, RESET</li><li>Central rod, then the bank. Small steps.</li><li>Critical → let it heat</li><li>Steam ready → turbine, raise load</li></ol>
+  <h2 id="cold">From cold</h2><ul><li>Diesel in a generator slot. Pull the handle in the green.</li><li>Or shut SHIP POWER and borrow the sub's batteries.</li></ul>
+  <h2 id="shutdown">Shutdown</h2><ul><li>STOP REACTOR, or load down → turbine trip → rods in</li><li>Emergency: SCRAM</li></ul>
+  <div class="callout">Pumps stay on after shutdown. Decay heat.</div>
+</template>
+
+<template id="physics" data-title="Reactivity and xenon" data-group="The plant">
+  <h1>Reactivity and xenon</h1>
+  <h2 id="states">Core states</h2>
+  <table><tr><th>State</th><th>Meaning</th></tr><tr><td>Critical</td><td>Steady. "Reactor on line."</td></tr><tr><td>Supercritical</td><td>Power rising</td></tr><tr><td>Subcritical</td><td>Power falling</td></tr><tr><td>Prompt critical</td><td>Far too fast. Fast-rise trip prevents it.</td></tr></table>
+  <h2 id="feedback">Feedback</h2>
+  <ul><li><b>Delayed neutrons</b> make it steerable. Plutonium, fulgurium: twitchy.</li><li><b>Temperature:</b> hotter water → power falls. Cold core is livelier.</li><li><b>Decay heat:</b> a few % after a trip, fading over minutes.</li></ul>
+  <h2 id="xenon">Xenon pit</h2>
+  <p>Trip → xenon builds, peaks minutes later, fades slowly. The core may not restart.</p>
+  <table><tr><th>Fuel</th><th>Stall</th></tr><tr><td>Fresh</td><td>Barely</td></tr><tr><td>Mid-life</td><td>Restart fast or wait</td></tr><tr><td>Old</td><td>Long</td></tr><tr><td>MOX</td><td>Barely</td></tr></table>
+  <div class="callout">Try it: <a href="#/simulator">Simulator</a>.</div>
+</template>
+
+<template id="simulator" data-title="Simulator" data-group="The plant">
+  <h1>Simulator</h1>
+  <p class="lead">Toy model, 4× speed. ~80 % rods = full power. Pull too fast: trip. Trip from full power: xenon pit.</p>
+  <div class="sim">
+    <div class="ctl">
+      <label>Rods withdrawn <output id="rodsOut">0 %</output></label><input id="rods" type="range" min="0" max="100" value="0">
+      <label>Pumps</label><div class="seg" id="pumps"><button data-v="0">OFF</button><button data-v="0.5">SLOW</button><button data-v="1" class="on">FAST</button></div>
+      <div class="row"><button id="scram" class="scram">SCRAM</button><button id="reset" class="btn">RESET</button></div>
+      <div class="lamps"><span><i id="lOn"></i>On line</span><span><i id="lTrip"></i>Scram</span><span><i id="lXe"></i>Xenon</span></div>
+      <code id="firstOut">FIRST OUT: -</code>
+    </div>
+    <div class="view">
+      <div class="gauges"><div><canvas id="gP" width="160" height="160"></canvas>Power %</div><div><canvas id="gT" width="160" height="160"></canvas>T-avg °C</div><div><canvas id="gX" width="160" height="160"></canvas>Xenon</div></div>
+      <canvas id="trend" width="900" height="200"></canvas>
+    </div>
+  </div>
+</template>
+
+<template id="alarms" data-title="Trips and alarms" data-group="Operation">
+  <h1>Trips and alarms</h1>
+  <h2 id="tiles">Annunciator</h2><p>Hover a tile.</p>
+  <div class="annun" id="annun"></div><div id="tileInfo" class="tileinfo">-</div>
+  <table><tr><th>Colour</th><th>Meaning</th><th>Sound</th></tr><tr><td><span class="tag bad">Red</span></td><td>Act now</td><td>Buzzer until acknowledged</td></tr><tr><td><span class="tag amber">Amber</span></td><td>Look into it</td><td>One short buzz</td></tr><tr><td><span class="tag">White</span></td><td>Info</td><td>Tick</td></tr></table>
+  <h2 id="trips">Trips</h2>
+  <table><tr><td>Instant</td><td>SCRAM, flooded core, overpower, very fast rise, no margin</td></tr><tr><td>PRE-TRIP (seconds)</td><td>Low flow, primary pressure</td></tr><tr><td>Longer</td><td>Temperatures, SG level</td></tr></table>
+  <h2 id="after">After a trip</h2><ol class="steps"><li>ALARMS → FIRST OUT. Fix it.</li><li>Pumps on</li><li>RESET → AUTO</li></ol>
+  <h2 id="advice">Advice codes</h2>
+  <table><tr><th>Letter</th><th>System</th></tr><tr><td>C</td><td>Core, temperatures</td></tr><tr><td>R</td><td>Rods, start-up</td></tr><tr><td>T</td><td>Turbine, steam</td></tr><tr><td>E</td><td>Electrical</td></tr><tr><td>P</td><td>Pumps</td></tr><tr><td>F</td><td>Fuel</td></tr><tr><td>X</td><td>Xenon</td></tr><tr><td>H</td><td>Hazards</td></tr></table>
+  <p>0 = everyday. 9 = sick, fault unknown. Red flashing = now.</p>
+</template>
+
+<template id="controls" data-title="Controls" data-group="Operation">
+  <h1>Controls</h1>
+  <div class="tabs"><div class="tabbar"><button class="on">Reactor</button><button>Switchboard</button><button>SKALA</button><button>Core map</button><button>Alarms</button><button>Bridge</button><button>PDA</button></div>
+    <div class="tab on"><img class="shot" src="media/01-console.png"><p>Gauges, plant diagram, rod / flow / turbine levers, fuel strip, SCRAM.</p></div>
+    <div class="tab"><img class="shot" src="media/02-switchboard.png"><p><b>A</b> reset, AUTO, overdrive, pumps · <b>B</b> turbine, steam valves · <b>C</b> generator, ship power, suppression, vent flaps, sea flood.</p></div>
+    <div class="tab"><img class="shot" src="media/03-skala.png"><p>Plant computer. True readings, F1–F6, commands, faults, log.</p></div>
+    <div class="tab"><img class="shot" src="media/04-coremap.png"><p>Rods, canisters, margin.</p></div>
+    <div class="tab"><img class="shot" src="media/05-alarms.png"><p>Annunciator. FIRST OUT names the cause.</p></div>
+    <div class="tab"><img class="shot" src="media/06-bridge.png"><p>Nav terminal strip → full panel. Captain only.</p></div>
+    <div class="tab"><img class="shot" src="media/07-pda.png"><p>Status, alarms, dose, map, DIAG.</p></div></div>
+  <h2 id="who">Who may operate</h2><p>Engineers run the plant. Others look. <b>Anyone may SCRAM.</b></p>
+</template>
+
+<template id="fuel" data-title="Fuel types" data-group="Fuel">
+  <h1>Fuel types</h1>
+  <div class="fuelrow" id="fuelrow"></div>
+  <table><tr><th>Fuel</th><th>Notes</th></tr><tr><td>LEU</td><td>Everyday. Cheap, short-lived.</td></tr><tr><td>HALEU</td><td>~2× LEU. Bigger subs.</td></tr><tr><td>HEU</td><td>Naval. Lasts ages. Full licence.</td></tr><tr><td>MOX</td><td>Plutonium in spent fuel. Xenon-resistant.</td></tr><tr><td>TH-MOX</td><td>Plutonium in thorium</td></tr><tr><td>FU-MOX</td><td>Plutonium in fulgurium. Strong, hot.</td></tr></table>
+  <h2 id="margin">Margin</h2><p>Rods hold only so much fuel. Past it: hot spots, wear, unreliable scram.</p>
+  <h2 id="licence">Licence</h2><div class="callout danger">Above licence the core runs away. Trips don't see it. Manual SCRAM only.</div>
+  <h2 id="blankets">Blankets</h2><p>DU next to a busy core breeds plutonium. Costs reactivity.</p>
+</template>
+
+<template id="refuel" data-title="Refuelling" data-group="Fuel">
+  <h1>Refuelling</h1>
+  <h2 id="glow">Canister glow</h2>
+  <div class="glows"><div class="gl hot">HOT<span>never pull</span></div><div class="gl warm">WARM<span>still too hot</span></div><div class="gl safe">SAFE TO PULL<span>tongs → cask</span></div></div>
+  <h2 id="steps">Procedure</h2><ol class="steps"><li>SCRAM</li><li>Pumps on</li><li>Wait for SAFE TO PULL, or cooling chamber</li><li>Swap within margin and licence</li><li>RESET → AUTO</li></ol>
+  <h2 id="cooling">Cooling</h2><p>Chamber &gt; shut-down core with pumps &gt; air. HOT canisters in air break open.</p>
+  <h2 id="coolant">Coolant</h2><p>Dirties over time. Ballast flora: cleaner, then EXCHANGE.</p>
+</template>
+
+<template id="upgrades" data-title="Upgrades" data-group="Fuel">
+  <h1>Upgrades</h1>
+  <table><tr><th>Upgrade</th><th>Effect</th></tr><tr><td>Coolant pumps</td><td>Flow, margin, cooldown</td></tr><tr><td>Lead shielding</td><td>Less room dose</td></tr><tr><td><b>Automatic regulator</b></td><td>Unlocks AUTO. Buy first.</td></tr><tr><td>Breeder blanket</td><td>2 blanket slots</td></tr><tr><td>Bigger generator</td><td>More diesel slots</td></tr><tr><td>Generator auto start</td><td>Starts / stops itself</td></tr><tr><td>Steam accumulator</td><td>Turbine rides through a scram</td></tr><tr><td>Hafnium rods</td><td>4th channel, more margin</td></tr><tr><td>Heavy water</td><td>Livelier, shorter pits</td></tr><tr><td>Fuel licence</td><td>L1 MOX · L2 HEU</td></tr></table>
+</template>
+
+<template id="radiation" data-title="Radiation" data-group="Safety">
+  <h1>Radiation</h1>
+  <h2 id="kinds">Shine and dust</h2>
+  <table><tr><th>Kind</th><th>Behaviour</th><th>Beat it with</th></tr><tr><td>Shine</td><td>Through walls</td><td>Time, distance, steel, lead</td></tr><tr><td>Dust</td><td>Sticks to you, travels</td><td>Masks, suits, soap</td></tr></table>
+  <p>2× distance → ¼ dose. Every bulkhead cuts it.</p>
+  <h2 id="instruments">Instruments</h2><ul><li>Dosimeter badge: chirps, alarms → leave</li><li>Survey radiometer: shows dust</li><li>Area monitor: wall unit</li><li>Alpha probe: plutonium dust</li><li>Reactor PDA: dose, map</li></ul>
+  <h2 id="protection">Protection</h2>
+  <table><tr><td>Dust mask</td><td>Dust out of lungs. No air.</td></tr><tr><td>NUC-3 coverall</td><td>Sealed on its bottle. Some gamma, some fire.</td></tr><tr><td>NUC-7 liquidator</td><td>Almost no dust, some gamma, most fire. Heat stress.</td></tr><tr><td>KI tablets</td><td>Less intake, for a while</td></tr></table>
+</template>
+
+<template id="contamination" data-title="Contamination" data-group="Safety">
+  <h1>Contamination</h1>
+  <h2 id="sources">Sources</h2><ul><li>Failed fuel</li><li>Used canister out of the cask</li><li>Melted core</li><li>Water on hot fuel</li></ul>
+  <h2 id="contain">Contain</h2><ol class="steps"><li>Shut hatches</li><li>CIRCLE WILLIAM</li><li>Masks on</li><li>Suits in</li><li>Stop the source</li></ol>
+  <h2 id="clean">Clean</h2><table><tr><td>Wipes</td><td>Spots</td></tr><tr><td>Spray bottle</td><td>People, suits</td></tr><tr><td>Decon booth</td><td>Full wash</td></tr><tr><td>Sprayer pack</td><td>Rooms</td></tr><tr><td>Waste bag</td><td>Dirty items</td></tr></table>
+  <div class="callout">Frisk before leaving. Wash the suits too. After MOX: alpha probe.</div>
+</template>
+
+<template id="fire" data-title="Fire" data-group="Safety">
+  <h1>Fire</h1>
+  <h2 id="suppression">Fixed suppression</h2>
+  <div class="countdown"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle id="cdArc" cx="60" cy="60" r="52"/></svg><b id="cdNum">10</b></div>
+    <div><p>Fire → countdown → room flooded. ABORT on switchboard door C or the bridge panel.</p><button id="cdBtn" class="btn">Run countdown</button> <button id="cdAbort" class="btn ghost">Abort</button></div></div>
+  <h2 id="agents">Agents</h2>
+  <table><tr><td>CO2</td><td>Displaces air. Lethal. Fire can return.</td></tr><tr><td>FM-200</td><td>Breathable. Short hold.</td></tr><tr><td>Novec 1230</td><td>Kinder, longer hold</td></tr><tr><td>Halon</td><td>Best. Not sold.</td></tr></table>
+  <h2 id="metal">Metal fires</h2><div class="callout danger">Hot canister out, or melted core. Water worsens it. Agents don't stop it. <b>Class D only.</b></div>
+</template>
+
+<template id="pa" data-title="1MC" data-group="Safety">
+  <h1>1MC</h1>
+  <p>Ship's PA. Speakers in every room, muffled through bulkheads.</p>
+  <table><tr><th>Signal</th><th>Meaning</th></tr><tr><td>Two rings</td><td>Trouble, listen</td></tr><tr><td>Three rings</td><td>Routine news</td></tr><tr><td>One long ring</td><td>Get out of the named place</td></tr><tr><td>General alarm</td><td>Battle stations</td></tr><tr><td>Fire bell</td><td>Reactor room fire</td></tr></table>
+</template>
+
+<template id="repairs" data-title="Repairs" data-group="Maintenance">
+  <h1>Repairs</h1>
+  <h2 id="flow">Fault flow</h2>
+  <p class="chain"><span>PLANT FAULT</span><span>TEST</span><span>ID → work order</span><span>Fix</span><span class="ok">TEST ✓</span></p>
+  <h2 id="parts">Parts</h2>
+  <table><tr><th>Part</th><th>For</th><th>Fitting</th></tr><tr><td>Ball bearing</td><td>Pump B, turbine</td><td>Seat when marks align</td></tr><tr><td>Pump impeller</td><td>Pump B</td><td>Bolts, cross pattern</td></tr><tr><td>Governor servo</td><td>Turbine</td><td>Bolts, cross pattern</td></tr><tr><td>Pipe sealant</td><td>Condenser</td><td>Hold pressure in band</td></tr><tr><td>Descaler</td><td>Steam generator</td><td>Stop at peak flow</td></tr><tr><td>Sensor head</td><td>Core temp</td><td>Match signal, CAL</td></tr></table>
+  <h2 id="leaks">Steam leaks</h2><p>T7 / T8: shut the valve, wrench the flange.</p>
+</template>
+
+<template id="items" data-title="Items" data-group="Maintenance">
+  <h1>Items</h1>
+  <div class="filters" id="filters"></div>
+  <div class="items" id="itemGrid"></div>
+</template>
+
+<template id="screenshots" data-title="Screenshots" data-group="Maintenance">
+  <h1>Screenshots</h1>
+  <div class="gallery" id="gallery"></div>
+</template>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

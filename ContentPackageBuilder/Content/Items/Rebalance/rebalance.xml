@@ -1,0 +1,612 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- design/42 rebalance items. Art: Art/rebalance.py (rebalance.png, 64 px columns: sprite on top, icon below). -->
+<Items>
+  <!-- Plutonium: bred in the blanket or bought at military and research outposts. A little radioactive; its dust is what the alpha probe finds. -->
+  <Item name="" identifier="nuc_plutonium" category="Material" tags="smallitem,nuc_plutonium" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="600" minavailable="2" sold="false">
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <PreferredContainer primary="nuc_cask,nuc_fuelbox" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="0,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="0,0,24,28" depth="0.6" origin="0.5,0.5" />
+    <Body width="24" height="28" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucFuel baseactivity="0.00002" />
+  </Item>
+
+  <Item name="" identifier="nuc_moxblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="nuc_fuel_mox" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="2700" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="nuc_fuel_mox" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+  <Item name="" identifier="nuc_thmoxblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="nuc_fuel_thmox" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="3000" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="nuc_fuel_thmox" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+  <Item name="" identifier="nuc_fumoxblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="nuc_fuel_fumox" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="4500" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="nuc_fuel_fumox" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+  <!-- Heavy water canister for the heavy water upgrade slots. Research outposts sell it and buy it back. Beside a running core it wears down as it gains tritium. -->
+  <Item name="" identifier="nuc_heavywater" category="Misc" tags="smallitem,nuc_heavywater" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="300" minavailable="2" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" multiplier="1" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+    </Price>
+    <Deconstruct time="10" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="64,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="64,0,32,56" depth="0.6" origin="0.5,0.5" />
+    <Body width="32" height="56" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <!-- Reactor cleaner: caustic soda for a loop with ballast flora in it. Hold it at the reactor and use it. -->
+  <Item name="" identifier="nuc_cleaner" category="Misc" tags="smallitem,nuc_cleaner" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="120" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="medicalfabricator" requiredtime="10">
+      <RequiredSkill identifier="medical" level="20" />
+      <RequiredItem identifier="sodium" amount="2" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="2" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="128,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="128,0,24,40" depth="0.6" origin="0.5,0.5" />
+    <Body width="24" height="40" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucCleaner />
+  </Item>
+
+  <!-- Coolant cleanup cartridge for HALEU and up: fitted at the reactor like the cleaner; the old one comes out spent. -->
+  <Item name="" identifier="nuc_cartridge" category="Misc" tags="smallitem,nuc_cartridge" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="180" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="mechanical" level="25" />
+      <RequiredItem identifier="carbon" amount="2" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="carbon" />
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="192,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="192,0,28,40" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="40" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucCleaner cartridge="true" />
+  </Item>
+
+  <Item name="" identifier="nuc_cartridge_spent" category="Misc" tags="smallitem,nuc_spent" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="60" sold="false" canbespecial="false">
+      <Price storeidentifier="merchantresearch" />
+    </Price>
+    <PreferredContainer primary="nuc_cask" />
+    <Deconstruct time="10">
+      <Item identifier="carbon" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="256,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="256,0,28,40" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="40" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucFuel baseactivity="0.0002" />
+  </Item>
+
+  <!-- Spare parts for work orders (design/42). Held at the reactor and used, they go in through a short mini-game. A part that comes
+       out, or one ruined in the fitting, is a broken part: the deconstructor gets half the materials back. -->
+  <Item name="" identifier="nuc_part_bearing" category="Misc" tags="smallitem,nuc_part" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="90" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchanttutorial" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredItem identifier="steel" amount="2" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="320,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="320,0,28,28" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="28" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucPart drawhudwhenequipped="true" part="bearing" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_bearing_broken" category="Misc" tags="smallitem,nuc_brokenpart" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" spritecolor="150,120,105,255" inventoryiconcolor="150,120,105,255">
+    <Deconstruct time="5">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="320,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="320,0,28,28" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="28" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_impeller" category="Misc" tags="smallitem,nuc_part" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="160" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchanttutorial" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="mechanical" level="35" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="copper" />
+      <RequiredItem identifier="rubber" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="steel" />
+      <Item identifier="copper" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="384,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="384,0,36,36" depth="0.6" origin="0.5,0.5" />
+    <Body width="36" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucPart drawhudwhenequipped="true" part="impeller" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_impeller_broken" category="Misc" tags="smallitem,nuc_brokenpart" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" spritecolor="150,120,105,255" inventoryiconcolor="150,120,105,255">
+    <Deconstruct time="5">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="384,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="384,0,36,36" depth="0.6" origin="0.5,0.5" />
+    <Body width="36" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_sealant" category="Misc" tags="smallitem,nuc_part" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="70" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchanttutorial" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredItem identifier="rubber" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="rubber" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="448,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="448,0,20,36" depth="0.6" origin="0.5,0.5" />
+    <Body width="20" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucPart drawhudwhenequipped="true" part="sealant" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_sealant_broken" category="Misc" tags="smallitem,nuc_brokenpart" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" spritecolor="150,120,105,255" inventoryiconcolor="150,120,105,255">
+    <Deconstruct time="5">
+      <Item identifier="rubber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="448,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="448,0,20,36" depth="0.6" origin="0.5,0.5" />
+    <Body width="20" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_descaler" category="Misc" tags="smallitem,nuc_part" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="80" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchanttutorial" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="medicalfabricator" requiredtime="20">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredItem identifier="chlorine" />
+      <RequiredItem identifier="sodium" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="chlorine" />
+      <Item identifier="sodium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="0,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="0,128,28,40" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="40" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucPart drawhudwhenequipped="true" part="descaler" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_descaler_broken" category="Misc" tags="smallitem,nuc_brokenpart" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" spritecolor="150,120,105,255" inventoryiconcolor="150,120,105,255">
+    <Deconstruct time="5">
+      <Item identifier="sodium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="0,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="0,128,28,40" depth="0.6" origin="0.5,0.5" />
+    <Body width="28" height="40" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_servo" category="Misc" tags="smallitem,nuc_part" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="220" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchanttutorial" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="mechanical" level="40" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="copper" />
+      <RequiredItem identifier="fpgacircuit" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="copper" />
+      <Item identifier="fpgacircuit" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="64,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="64,128,36,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="36" height="32" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucPart drawhudwhenequipped="true" part="servo" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_servo_broken" category="Misc" tags="smallitem,nuc_brokenpart" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" spritecolor="150,120,105,255" inventoryiconcolor="150,120,105,255">
+    <Deconstruct time="5">
+      <Item identifier="copper" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="64,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="64,128,36,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="36" height="32" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_sensorhead" category="Misc" tags="smallitem,nuc_part" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="200" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchanttutorial" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="electrical" level="40" />
+      <RequiredItem identifier="fpgacircuit" />
+      <RequiredItem identifier="copper" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="fpgacircuit" />
+      <Item identifier="copper" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="128,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="128,128,24,36" depth="0.6" origin="0.5,0.5" />
+    <Body width="24" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucPart drawhudwhenequipped="true" part="sensorhead" />
+  </Item>
+
+  <Item name="" identifier="nuc_part_sensorhead_broken" category="Misc" tags="smallitem,nuc_brokenpart" maxstacksize="8" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" spritecolor="150,120,105,255" inventoryiconcolor="150,120,105,255">
+    <Deconstruct time="5">
+      <Item identifier="copper" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="128,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="128,128,24,36" depth="0.6" origin="0.5,0.5" />
+    <Body width="24" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <!-- Zn-DTPA: binds plutonium taken in so the body passes it. -->
+  <Item name="" identifier="nuc_zndtpa" category="Medical" tags="smallitem,medical,syringe" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="mediccrate" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_soft" RequireAimToUse="True">
+    <PreferredContainer primary="medcab" />
+    <SuitableTreatment identifier="nuc_int_plutonium" suitability="80" />
+    <Price baseprice="300" minavailable="2" sold="false">
+      <Price storeidentifier="merchantmedical" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="medicalfabricator" requiredtime="20">
+      <RequiredSkill identifier="medical" level="45" />
+      <RequiredItem identifier="zinc" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="sodium" />
+    </Fabricate>
+    <Deconstruct time="2" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="192,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="192,128,20,34" depth="0.6" origin="0.5,0.5" />
+    <Body width="20" height="34" density="12" />
+    <MeleeWeapon canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="0,0" holdangle="10" reload="1.0" msg="ItemMsgPickUpSelect" HitOnlyCharacters="true">
+      <StatusEffect type="OnUse" target="This" Condition="-100.0" setvalue="true" />
+      <StatusEffect statuseffecttags="medical" type="OnSuccess" target="UseTarget">
+        <Affliction identifier="nuc_zndtpa" strength="600" />
+      </StatusEffect>
+      <StatusEffect statuseffecttags="medical" type="OnFailure" target="UseTarget">
+        <Affliction identifier="nuc_zndtpa" strength="300" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </MeleeWeapon>
+  </Item>
+  <!-- Dosimeter badge: every crew member gets one at the start of a round. Click to read; a medic clears it. -->
+  <Item name="" identifier="nuc_dosimeter" category="Equipment" tags="smallitem,nuc_dosimeter" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="90" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredSkill identifier="electrical" level="15" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="lithium" />
+    </Fabricate>
+    <Deconstruct time="5">
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="256,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="256,128,20,28" depth="0.6" origin="0.5,0.5" />
+    <Body width="20" height="28" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucDosimeter />
+  </Item>
+
+  <!-- Decon wipes: about 40 % of the dust off one person, without a booth. One use each. -->
+  <Item name="" identifier="nuc_wipes" category="Medical" tags="smallitem,medical" maxstacksize="8" maxstacksizecharacterinventory="4" cargocontaineridentifier="mediccrate" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_soft" RequireAimToUse="True">
+    <PreferredContainer primary="medcab" />
+    <SuitableTreatment identifier="nuc_contaminated" suitability="40" />
+    <Price baseprice="150" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="15">
+      <RequiredItem identifier="organicfiber" amount="2" />
+      <RequiredItem identifier="sodium" />
+    </Fabricate>
+    <Deconstruct time="2" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="320,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="320,128,36,24" depth="0.6" origin="0.5,0.5" />
+    <Body width="36" height="24" density="12" />
+    <MeleeWeapon canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="0,0" holdangle="10" reload="1.0" msg="ItemMsgPickUpSelect" HitOnlyCharacters="true">
+      <!-- A pack of ten (design/54 G4): each wipe takes a tenth and leaves a used wipe. The empty pack is gone. -->
+      <StatusEffect type="OnUse" target="This" Condition="-10.0">
+        <SpawnItem identifiers="nuc_usedwipe" spawnposition="SameInventory" spawnifinventoryfull="true" spawnifnotininventory="true" />
+      </StatusEffect>
+      <StatusEffect statuseffecttags="medical" type="OnSuccess" target="UseTarget">
+        <ReduceAffliction identifier="nuc_contaminated" amount="10" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </MeleeWeapon>
+  </Item>
+  <!-- A used decon wipe: the dust it took off sits on it. Loose it dirties the room a little; a waste bag or the cask keeps it,
+       the deconstructor gets rid of it. -->
+  <Item name="" identifier="nuc_usedwipe" category="Misc" tags="smallitem,nuc_waste" maxstacksize="16" maxstacksizecharacterinventory="8" scale="0.5" impactsoundtag="impact_soft">
+    <Deconstruct time="2" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="320,192,64,64" origin="0.5,0.5" color="150,130,95" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="320,128,36,24" depth="0.6" origin="0.5,0.5" color="150,130,95" />
+    <Body width="36" height="24" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucWaste />
+  </Item>
+  <!-- Radioactive waste bag: holds six dirty things and stops them dirtying the room. Research outposts buy a full one. -->
+  <Item name="" identifier="nuc_wastebag" category="Misc" tags="smallitem,nuc_wastebag" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="50" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10" amount="2">
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="organicfiber" />
+    </Fabricate>
+    <Deconstruct time="2">
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="384,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="384,128,36,44" depth="0.6" origin="0.5,0.5" />
+    <Body width="36" height="44" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <ItemContainer capacity="6" maxstacksize="1" canbeselected="true" hideitems="true">
+      <Containable items="smallitem,nuc_hazmat" />
+    </ItemContainer>
+  </Item>
+
+  <!-- Alpha probe: reads plutonium dust on the floor, which the radiometer can't see. -->
+  <Item name="" identifier="nuc_alphaprobe" category="Equipment" tags="smallitem,nuc_alphaprobe" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="400" minavailable="2" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="25">
+      <RequiredSkill identifier="electrical" level="40" />
+      <RequiredItem identifier="fpgacircuit" />
+      <RequiredItem identifier="copper" />
+      <RequiredItem identifier="aluminium" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="copper" />
+      <Item identifier="aluminium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="448,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="448,128,56,28" depth="0.6" origin="0.5,0.5" />
+    <Body width="56" height="28" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="-10,0" msg="ItemMsgPickUpSelect" />
+    <NucAlphaProbe />
+  </Item>
+
+  <!-- Coolant sample kit: hold it at the reactor for a sample. Ten samples. -->
+  <Item name="" identifier="nuc_samplekit" category="Equipment" tags="smallitem,nuc_samplekit" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="300" minavailable="2" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="electrical" level="25" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="fpgacircuit" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="plastic" />
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="0,320,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="0,256,40,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="40" height="32" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucSampleKit />
+  </Item>
+
+  <!-- RTG cell: a battery cell that never runs down, made from two spent canisters. In a charging dock it feeds the grid. -->
+  <Item name="" identifier="nuc_rtg" category="Electrical" tags="smallitem,loadable,mobilebattery,nuc_rtg" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <Price baseprice="1500" minavailable="2" sold="false">
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="40">
+      <RequiredSkill identifier="electrical" level="50" />
+      <RequiredItem identifier="nuc_fuel_spent" amount="2" />
+      <RequiredItem identifier="lead" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="lead" />
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="64,320,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="64,256,32,44" depth="0.6" origin="0.5,0.5" />
+    <Body width="32" height="44" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucRtg />
+    <NucFuel baseactivity="0.00005" />
+  </Item>
+
+  <!-- Heavy water still (design/42): draws seawater and a lot of power and slowly concentrates heavy water, one canister about
+       every 20 minutes at full power. Wall-mounted; wire its power in. -->
+  <Item name="" identifier="nuc_d2ostill" category="Machine,Electrical" tags="nuc_d2ostill" cargocontaineridentifier="metalcrate" scale="0.7" impactsoundtag="impact_metal_heavy" isshootable="true">
+    <Price baseprice="4000" minavailable="1" sold="false">
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="60">
+      <RequiredSkill identifier="electrical" level="50" />
+      <RequiredItem identifier="steel" amount="4" />
+      <RequiredItem identifier="copper" amount="2" />
+      <RequiredItem identifier="fpgacircuit" amount="2" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="steel" />
+      <Item identifier="steel" />
+      <Item identifier="copper" />
+      <Item identifier="fpgacircuit" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="128,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="0,384,96,128" depth="0.84" origin="0.5,0.5" />
+    <Body width="90" height="124" density="30" />
+    <Holdable selectkey="Select" pickkey="Select" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="8.0" aimpos="65,-10" handle1="-40,0" handle2="40,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true">
+      <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+    </Holdable>
+    <Powered powerconsumption="400" currpowerconsumption="400" isactive="true" />
+    <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+      <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel" />
+      <RequiredItem items="screwdriver" type="Equipped" />
+      <input name="power_in" displayname="connection.powerin" />
+    </ConnectionPanel>
+    <ItemContainer capacity="2" maxstacksize="1" canbeselected="true" hideitems="true" msg="ItemMsgOpen">
+      <Containable items="nuc_heavywater" />
+    </ItemContainer>
+    <NucStill />
+    <LightComponent range="80" lightcolor="80,160,255,160" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucStill" running="eq true" />
+    </LightComponent>
+  </Item>
+</Items>

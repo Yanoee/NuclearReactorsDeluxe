@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vanilla reactor1 running our NucReactor (3.2 x 1.9 m). Art: Art/reactor.py. -->
+<Override>
+    <Item name="" identifier="reactor1" tags="reactor,donttakeitems" type="Reactor" scale="0.5" linkable="true" category="Machine" damagedbyexplosions="true" explosiondamagemultiplier="0.2">
+      <Upgrade gameversion="0.10.0.0" scale="*0.5" />
+      <trigger />
+      <SwappableItem price="8000" origin="264,353" swapidentifier="swapreactor">
+        <ParameterOverride submarinetype="Outpost" targetcomponent="Reactor" MaxPowerOutput="8000" fuelconsumptionrate="0.15" />
+        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="610,267,402,266" />
+      </SwappableItem>
+      <Sprite texture="%ModDir%/Content/Items/Reactor/reactor.png" sourcerect="0,0,640,336" origin="0.5,0.45" depth="0.8" />
+      <BrokenSprite texture="%ModDir%/Content/Items/Reactor/reactor.png" sourcerect="0,336,640,336" origin="0.5,0.45" depth="0.8" maxcondition="40" />
+      <BrokenSprite texture="%ModDir%/Content/Items/Reactor/reactor.png" sourcerect="0,672,640,336" origin="0.5,0.45" depth="0.8" maxcondition="0" />
+      <!-- The turbine's blade rows are drawn by the plugin (rotorframes), frame by frame as the shaft turns. -->
+      <!-- Upgrade parts (Art/reactor.py renders each in place). Pumps and lead add a part per level. -->
+      <UpgradeOverride identifier="nuc_coolantpumps">
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="0,0,31,94" origin="0.5,0.5" offset="19.5,-134.8" depth="0.79">
+          <IsActiveConditional targetitemcomponent="Reactor" coolantpumps="gte 1" />
+        </DecorativeSprite>
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="33,0,32,94" origin="0.5,0.5" offset="82.0,-134.8" depth="0.79">
+          <IsActiveConditional targetitemcomponent="Reactor" coolantpumps="gte 2" />
+        </DecorativeSprite>
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="67,0,49,94" origin="0.5,0.5" offset="-36.5,-134.8" depth="0.79">
+          <IsActiveConditional targetitemcomponent="Reactor" coolantpumps="gte 3" />
+        </DecorativeSprite>
+      </UpgradeOverride>
+      <UpgradeOverride identifier="nuc_leadshielding">
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="118,0,208,55" origin="0.5,0.5" offset="-144.0,-58.3" depth="0.785">
+          <IsActiveConditional targetitemcomponent="Reactor" leadshielding="gte 1" />
+        </DecorativeSprite>
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="328,0,33,33" origin="0.5,0.5" offset="-233.5,2.7" depth="0.785">
+          <IsActiveConditional targetitemcomponent="Reactor" leadshielding="gte 2" />
+        </DecorativeSprite>
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="363,0,85,34" origin="0.5,0.5" offset="-154.5,-158.8" depth="0.785">
+          <IsActiveConditional targetitemcomponent="Reactor" leadshielding="gte 3" />
+        </DecorativeSprite>
+      </UpgradeOverride>
+      <UpgradeOverride identifier="increasereactoroutput">
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="450,0,10,10" origin="0.5,0.5" offset="-89.0,-6.8" depth="0.79">
+          <IsActiveConditional condition="gte 0" />
+        </DecorativeSprite>
+      </UpgradeOverride>
+      <UpgradeOverride identifier="decreasefuelconsumption">
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="462,0,12,9" origin="0.5,0.5" offset="-131.0,-74.3" depth="0.79">
+          <IsActiveConditional condition="gte 0" />
+        </DecorativeSprite>
+      </UpgradeOverride>
+      <UpgradeOverride identifier="nuc_regulator">
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="476,0,21,36" origin="0.5,0.5" offset="-112.5,-66.8" depth="0.79">
+          <IsActiveConditional condition="gte 0" />
+        </DecorativeSprite>
+      </UpgradeOverride>
+      <UpgradeOverride identifier="nuc_breeder">
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="0,96,43,15" origin="0.5,0.5" offset="-165.5,-79.3" depth="0.79">
+          <IsActiveConditional condition="gte 0" />
+        </DecorativeSprite>
+      </UpgradeOverride>
+      <UpgradeOverride identifier="nuc_generator">
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="45,96,57,116" origin="0.5,0.5" offset="-290.5,-122.8" depth="0.785">
+          <IsActiveConditional condition="gte 0" />
+        </DecorativeSprite>
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="104,96,20,73" origin="0.5,0.5" offset="-310.0,-144.3" depth="0.787">
+          <IsActiveConditional targetitemcomponent="Reactor" generatorlevel="gte 2" />
+        </DecorativeSprite>
+      </UpgradeOverride>
+      <UpgradeOverride identifier="nuc_accumulator">
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="126,96,94,103" origin="0.5,0.5" offset="217.0,31.7" depth="0.79">
+          <IsActiveConditional condition="gte 0" />
+        </DecorativeSprite>
+      </UpgradeOverride>
+      <UpgradePreviewSprite scale="3.0" texture="Content/UI/WeaponUI.png" sourcerect="0,960,64,64" origin="0.5,0.45" />
+      <aitarget sightrange="500" soundrange="4000" />
+      <NucReactor leakpoints="165.3,8.2,-0.5,-0.85;202.9,17.2,0.25,-1.0" valves="123.3,108.3;219.8,17.2" steamleaks="134.0,-49.0;165.3,10.0;123.3,108.3" rotorframes="60,28,6,200.0,-34.8" breachoffset="-147.4,-1.6" canbeselected="true" firedelay="20" meltdowndelay="120" maxpoweroutput="5000" fuelconsumptionrate="0.2" vulnerabletoemp="false" msg="ItemMsgInteractSelect">
+        <StatusEffect type="InWater" target="This" condition="-0.5">
+          <Conditional condition="gt 10" />
+        </StatusEffect>
+        <TemperatureBoostSoundUp file="Content/Items/Reactor/ReactorTemperatureBoostUp.ogg" range="500.0" />
+        <TemperatureBoostSoundDown file="Content/Items/Reactor/ReactorTemperatureBoostDown.ogg" range="500.0" />
+        <GuiFrame relativesize="0.72,0.66" minsize="1000,620" maxsize="2688,1300" anchor="Center" relativeoffset="0.1,0" style="ItemUI" />
+        <GraphLine texture="Content/Items/Reactor/graphLine.png">
+          <Sprite name="ReactorGraphLine" texture="Content/Items/Reactor/graphLine.png" sourcerect="0,0,32,32" />
+        </GraphLine>
+        <FissionRateMeter>
+          <Sprite name="FissionRateMeter" texture="Content/Items/Reactor/reactor.png" sourcerect="544,770,441,240" origin="0.5,1" />
+        </FissionRateMeter>
+        <TurbineOutputMeter>
+          <Sprite name="TurbineOutputMeter" texture="Content/Items/Reactor/reactor.png" sourcerect="544,770,441,240" origin="0.5,1" />
+        </TurbineOutputMeter>
+        <MeterPointer>
+          <Sprite name="MeterPointer" texture="Content/UI/UIAtlasDevices.png" sourcerect="938,846,31,167 " origin="0.5,0.9" />
+        </MeterPointer>
+        <SectorSprite>
+          <Sprite name="SectorSprite" texture="Content/UI/UIAtlasDevices.png" sourcerect="769,326,238,455" origin="0.95,0.5" />
+        </SectorSprite>
+        <TempMeterFrame>
+          <Sprite name="TempMeterFrame" texture="Content/UI/UIAtlasDevices.png" sourcerect="92,517,59,265" origin="0,0" size="0.5,1" />
+        </TempMeterFrame>
+        <TempMeterBar>
+          <Sprite name="TempMeterBar" texture="Content/UI/UIAtlasDevices.png" sourcerect="270,414,106,47" origin="0.5,0" />
+        </TempMeterBar>
+        <TempRangeIndicator>
+          <Sprite name="TempRangeIndicator" texture="Content/UI/UIAtlasDevices.png" sourcerect="31,614,52,25" origin="0.5,0.5" size="0.6,0.6" />
+        </TempRangeIndicator>
+        <RequiredSkill identifier="electrical" level="50" />
+        <RequiredItem items="" type="Picked" msg="ItemMsgUnauthorizedAccess" ignoreineditor="true" />
+        <sound file="Content/Items/Reactor/Reactor.ogg" type="OnActive" range="2000.0" volumeproperty="FissionRate" volume="0.02" loop="true" />
+        <StatusEffect type="OnBroken" target="This" FissionRate="0.0" disabledeltatime="true">
+          <Conditional AvailableFuel="gt 1" />
+          <SteamTimeLineEvent title="Reactor Meltdown" description="The reactor of [sub] has melted down!" icon="steam_explosion"/>
+          <sound file="Content/Items/Weapons/ExplosionLarge1.ogg" range="50000" />
+          <sound file="Content/Items/Weapons/ExplosionLarge2.ogg" range="50000" />
+          <Explosion range="750" ballastfloradamage="1000" structuredamage="300" itemdamage="500" force="25.0" camerashake="0" flashrange="10000" flashduration="5.0" debris="true" screencolor="255,255,255,255" screencolorrange="5000" screencolorduration="3.0" decal="explosion" decalsize="1">
+            <Affliction identifier="explosiondamage" strength="500" />
+            <Affliction identifier="burn" strength="500" />
+            <Affliction identifier="stun" strength="15" />
+          </Explosion>
+          <Explosion range="2000" force="0.0" camerashake="200" camerashakerange="50000" showEffects="false" empstrength="1.25" applyfireeffects="false" ignorecover="true">
+            <Affliction identifier="radiationsickness" strength="75" />
+            <Affliction identifier="emp" strength="50" multiplybymaxvitality="true" />
+          </Explosion>
+          <ParticleEmitter particle="underwaterexplosion" anglemin="0" anglemax="360" particleamount="3" velocitymin="0" velocitymax="0" scalemin="15" scalemax="15" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="This">
+          <sound file="Content/Items/Weapons/ExplosionDebris4.ogg" range="5000" />
+          <sound file="Content/Items/Weapons/ExplosionDebris5.ogg" range="5000" />
+        </StatusEffect>
+        <StatusEffect type="OnBroken" target="Contained" Condition="0.0" setvalue="true" />
+        <SkillRequirementHint identifier="electrical" level="50" />
+      </NucReactor>
+      <LightComponent range="10.0" lightcolor="255,255,255,0" powerconsumption="0" IsOn="true" castshadows="false" alphablend="false" allowingameediting="false">
+        <Upgrade gameversion="0.9.600.0" lightcolor="255,255,255,0" />
+        <IsActive targetitemcomponent="Reactor" fissionrate="gt 30" />
+        <sprite texture="%ModDir%/Content/Items/Reactor/reactor.png" depth="0.025" sourcerect="0,1008,640,336" origin="0.5,0.45" alpha="1.0" />
+      </LightComponent>
+      <LightComponent range="10.0" lightcolor="255,255,255,0" powerconsumption="0" IsOn="true" castshadows="false" alphablend="false" allowingameediting="false">
+        <IsActive targetitemcomponent="Reactor" glowlevel="eq 1" />
+        <sprite texture="%ModDir%/Content/Items/Reactor/reactor.png" depth="0.025" sourcerect="0,1008,640,336" origin="0.5,0.45" alpha="0.3" />
+      </LightComponent>
+      <LightComponent range="420.0" lightcolor="70,150,255,90" powerconsumption="0" IsOn="true" castshadows="true" allowingameediting="false" pulsefrequency="0.2" pulseamount="0.15" lightoffset="-147.4,-1.6">
+        <IsActive targetitemcomponent="Reactor" fissionrate="gt 30" />
+      </LightComponent>
+      <!-- The wreck: the core glowing through the breach, flickering, and lighting the room orange. -->
+      <LightComponent range="10.0" lightcolor="255,255,255,0" powerconsumption="0" IsOn="true" castshadows="false" alphablend="false" allowingameediting="false" flicker="0.25" flickerspeed="0.6">
+        <IsActive condition="lte 0" />
+        <sprite texture="%ModDir%/Content/Items/Reactor/reactor.png" depth="0.025" sourcerect="0,1680,640,336" origin="0.5,0.45" alpha="1.0" />
+      </LightComponent>
+      <LightComponent range="380.0" lightcolor="255,120,40,140" powerconsumption="0" IsOn="true" castshadows="true" allowingameediting="false" flicker="0.35" flickerspeed="0.8" lightoffset="-147.4,-1.6">
+        <IsActive condition="lte 0" />
+      </LightComponent>
+      <LightComponent range="10.0" lightcolor="255,255,255,0" powerconsumption="0" IsOn="false" castshadows="false" alphablend="false" allowingameediting="false" blinkfrequency="1">
+        <Upgrade gameversion="0.9.600.0" lightcolor="255,255,255,0" />
+        <IsActive targetitemcomponent="Reactor" temperaturecritical="eq true" />
+        <sprite texture="%ModDir%/Content/Items/Reactor/reactor.png" depth="0.025" sourcerect="0,1344,640,336" origin="0.5,0.45" alpha="1.0" />
+        <StatusEffect type="OnActive" target="This">
+          <ParticleEmitter particle="smoke" particlespersecond="2" scalemin="1" scalemax="2.5" anglemax="360" velocitymin="-50" velocitymax="50" mincondition="15.0" maxcondition="40.0" />
+          <ParticleEmitter particle="DarkSmoke" particlespersecond="20" scalemin="2.5" scalemax="3.5" anglemin="50" anglemax="130" velocitymin="10" velocitymax="50" mincondition="0.0" maxcondition="60.0" />
+          <ParticleEmitter particle="DarkSmoke" particlespersecond="40" scalemin="2.5" scalemax="3.5" distancemin="-15" distancemax="15" anglemin="50" anglemax="130" velocitymin="10" velocitymax="100" mincondition="0.0" maxcondition="20.0" />
+          <ParticleEmitter particle="swirlysmoke" particlespersecond="3" scalemin="1" scalemax="2" anglemin="0" anglemax="360" velocitymin="0" velocitymax="10" />
+          <sound file="Content/Items/Reactor/ReactorOverheatAlarm.ogg" range="10000.0" loop="true" volume="1.0" />
+        </StatusEffect>
+      </LightComponent>
+      <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+        <GuiFrame relativesize="0.3,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel" />
+        <RequiredSkill identifier="electrical" level="55" />
+        <StatusEffect type="OnFailure" target="Character" targetlimbs="LeftHand,RightHand" AllowWhenBroken="true">
+          <Sound file="Content/Sounds/Damage/Electrocution1.ogg" range="1000" />
+          <Explosion range="100.0" force="1.0" flames="false" shockwave="false" sparks="true" underwaterbubble="false" />
+          <Affliction identifier="stun" strength="4" probability="0.5" />
+          <Affliction identifier="electricshock" strength="60"/>
+          <Affliction identifier="burn" strength="5" />
+          <ParticleEmitter particle="ElectricShock" DistanceMin="10" DistanceMax="25" ParticleAmount="5" ScaleMin="0.1" ScaleMax="0.12" />
+        </StatusEffect>
+        <RequiredItem items="screwdriver" type="Equipped" />
+        <output name="power_out" displayname="connection.powerout" maxwires="1" />
+        <output name="temperature_out" displayname="connection.temperatureout" />
+        <input name="shutdown" displayname="connection.shutdown" />
+        <output name="meltdown_warning" displayname="connection.meltdownwarning"/>
+        <input name="set_fissionrate" displayname="connection.setfissionrate" />
+        <input name="set_turbineoutput" displayname="connection.setturbineoutput" />
+        <output name="power_value_out" displayname="connection.powervalueout" />
+        <output name="load_value_out" displayname="connection.loadvalueout" />
+        <output name="fuel_out" displayname="connection.availablefuelout" />
+        <output name="condition_out" displayname="connection.conditionout" />
+        <output name="fuel_percentage_left" displayname="connection.fuelpercentageout" />
+      </ConnectionPanel>
+      <!-- Slots 0-3 core, 4-6 generator fuel (1 + generator upgrade), 7-8 suppression agent, 9-10 breeder blanket (breeder upgrade),
+           11-12 heavy water (heavy water upgrade). -->
+      <ItemContainer capacity="4" maxstacksize="1" canbeselected="true" hudpos="0.5,0.15" slotsperrow="11" uilabel="FuelRods">
+        <SlotIcon slotindex="4" texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="128,448,64,64" origin="0.5,0.5" />
+        <SlotIcon slotindex="5" texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="128,448,64,64" origin="0.5,0.5" />
+        <SlotIcon slotindex="6" texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="128,448,64,64" origin="0.5,0.5" />
+        <SlotIcon slotindex="7" texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="128,160,64,64" origin="0.5,0.5" />
+        <SlotIcon slotindex="8" texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="128,160,64,64" origin="0.5,0.5" />
+        <RequiredItem items="" type="Picked" msg="ItemMsgUnauthorizedAccess" ignoreineditor="true" />
+        <Containable items="fuelrod">
+          <StatusEffect type="OnContaining" target="This" AvailableFuel="80.0" disabledeltatime="true" />
+        </Containable>
+        <Containable items="fulguriumfuelrod">
+          <StatusEffect type="OnContaining" target="This" AvailableFuel="150.0" disabledeltatime="true" />
+        </Containable>
+        <Containable items="thoriumfuelrod">
+          <StatusEffect type="OnContaining" target="This" AvailableFuel="100.0" disabledeltatime="true" />
+        </Containable>
+        <Containable items="fulguriumfuelrodvolatile">
+          <StatusEffect type="OnContaining" target="This" AvailableFuel="150.0" disabledeltatime="true" />
+        </Containable>
+        <Containable items="huskfigurine">
+          <StatusEffect type="OnContaining" target="This" AvailableFuel="0" disabledeltatime="true" />
+        </Containable>
+        <!-- not needed by the vanilla game, but can be used by mods to add custom fuel rods with this tag. The custom items can also modify the AvailableFuel of the reactor themselves, e.g.
+          <StatusEffect type="OnContained" target="Parent" AvailableFuel="100.0" disabledeltatime="true" />
+        -->
+        <Containable items="nuc_fuel">
+          <StatusEffect type="OnContaining" target="This" AvailableFuel="80.0" disabledeltatime="true" />
+        </Containable>
+        <Containable items="reactoritem" />
+        <SubContainer capacity="3" maxstacksize="1">
+          <Containable items="nuc_diesel" />
+        </SubContainer>
+        <SubContainer capacity="2" maxstacksize="1">
+          <Containable items="nuc_agent" />
+        </SubContainer>
+        <SubContainer capacity="2" maxstacksize="1">
+          <Containable items="nuc_blanket" />
+        </SubContainer>
+        <SubContainer capacity="2" maxstacksize="1">
+          <Containable items="nuc_heavywater" />
+        </SubContainer>
+      </ItemContainer>
+      <Repairable selectkey="Action" header="electricalrepairsheader" deteriorationspeed="0.125" mindeteriorationdelay="120" maxdeteriorationdelay="720" MinDeteriorationCondition="10" minsabotagecondition="10" RepairThreshold="50" fixDurationHighSkill="5" fixDurationLowSkill="25" msg="ItemMsgRepairScrewdriver" hudpriority="10">
+        <GuiFrame relativesize="0.2,0.16" minsize="400,180" maxsize="480,280" anchor="Center" relativeoffset="0.0,0.27" style="ItemUI" />
+        <RequiredSkill identifier="electrical" level="55" />
+        <RequiredItem items="screwdriver" type="equipped" />
+        <ParticleEmitter particle="damagebubbles" particlespersecond="2" scalemin="0.5" scalemax="1.5" anglemax="360" velocitymin="-10" velocitymax="10" mincondition="0.0" maxcondition="50.0" />
+        <ParticleEmitter particle="DarkSmoke" particlespersecond="8" scalemin="1.8" scalemax="2.5" anglemax="360" distancemax="60" velocitymin="-50" velocitymax="50" mincondition="0.0" maxcondition="50.0" />
+        <ParticleEmitter particle="heavysmoke" particlespersecond="2" scalemin="1.0" scalemax="2.5" anglemax="360" distancemax="60" mincondition="0.0" maxcondition="15.0" />
+        <StatusEffect type="OnFailure" target="Character" targetlimbs="LeftHand,RightHand" AllowWhenBroken="true">
+          <Sound file="Content/Sounds/Damage/Electrocution1.ogg" range="1000" />
+          <Explosion range="100.0" force="1.0" flames="false" shockwave="false" sparks="true" underwaterbubble="false" />
+          <Affliction identifier="stun" strength="4" probability="0.5" />
+          <Affliction identifier="electricshock" strength="60"/>
+          <Affliction identifier="burn" strength="5" />
+          <ParticleEmitter particle="ElectricShock" DistanceMin="10" DistanceMax="25" ParticleAmount="5" ScaleMin="0.1" ScaleMax="0.12" />
+        </StatusEffect>
+      </Repairable>
+      <Upgrade gameversion="0.1500.6.0">
+        <Repairable header="electricalrepairsheader" msg="ItemMsgRepairScrewdriver">
+          <RequiredItem items="screwdriver" type="equipped" />
+        </Repairable>
+      </Upgrade>
+    </Item>
+</Override>

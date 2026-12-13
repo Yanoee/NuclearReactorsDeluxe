@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="120" viewBox="0 0 820 120">
+  <style>
+    .t { font: bold 46px 'Courier New', monospace; fill: #ffc428; }
+    .s { font: 20px 'Courier New', monospace; fill: #d8d2c0; }
+    .type { animation: type 2.4s steps(24) 0.2s both, hold 9s 2.6s infinite; }
+    .line { animation: type2 2s steps(46) 2.8s both; }
+    .cur { animation: blink 0.8s step-end infinite; }
+    @keyframes type { from { width: 0 } to { width: 820px } }
+    @keyframes type2 { from { width: 0 } to { width: 820px } }
+    @keyframes blink { 50% { opacity: 0 } }
+  </style>
+  <rect width="820" height="120" fill="#0b0c0d"/>
+  <line x1="0" y1="118" x2="820" y2="118" stroke="#ffc428" stroke-width="3"/>
+  <clipPath id="c1"><rect class="type" x="0" y="0" height="70"/></clipPath>
+  <clipPath id="c2"><rect class="line" x="0" y="70" height="50"/></clipPath>
+  <text class="t" x="20" y="56" clip-path="url(#c1)">NUCLEAR REACTORS DELUXE</text>
+  <text class="s" x="22" y="96" clip-path="url(#c2)">&gt; pressurised-water plant for Barotrauma_</text>
+  <rect class="cur" x="790" y="26" width="18" height="34" fill="#ffc428"/>
+</svg>

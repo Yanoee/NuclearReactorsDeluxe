@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- design/14 and 15: Geiger counter, PDA link chip, fuel box, spent fuel cooling chamber, soap water, decon booth, the decon
+     lance and its pack, Class D extinguisher, Prussian blue. Art: Art/radgear.py. Sprites on top of radgear.png, inventory
+     icons in the 64 px rows at y=448 and y=384. -->
+<Items>
+  <!-- Survey radiometer: a needle meter in roentgen per hour with six ranges. Runs on a battery cell. -->
+  <Item name="" identifier="nuc_geiger" category="Equipment" tags="smallitem,nuc_geiger,tool" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="reactorcab" />
+    <PreferredContainer secondary="outpostreactorcab" spawnprobability="0.3" />
+    <Price baseprice="175" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="electrical" level="20" />
+      <RequiredItem identifier="fpgacircuit" />
+      <RequiredItem identifier="copper" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="copper" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="0,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="0,0,80,60" depth="0.55" origin="0.5,0.5" />
+    <Body width="80" height="60" density="15" />
+    <Holdable slots="Any,RightHand+LeftHand" holdangle="10" handle1="62,-4" handle2="-16,-12" holdpos="10,-25" aimpos="45,-5" aimable="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnActive" targettype="Contained" targets="mobilebattery" Condition="-0.05">
+        <RequiredItem items="mobilebattery" type="Contained" />
+      </StatusEffect>
+    </Holdable>
+    <NucGeiger drawhudwhenequipped="true" characterusable="false" allowuioverlap="true">
+      <GuiFrame relativesize="0.33,0.39" minsize="560,400" maxsize="840,600" anchor="CenterRight" relativeoffset="-0.006,0.0" />
+    </NucGeiger>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
+      <Containable items="mobilebattery" />
+    </ItemContainer>
+  </Item>
+
+  <!-- The PDA's link chip: with it in the PDA's second slot, the PDA reads the reactor. -->
+  <Item name="" identifier="nuc_pdachip" category="Electrical" tags="smallitem,nuc_pdachip" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="70" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="15">
+      <RequiredSkill identifier="electrical" level="30" />
+      <RequiredItem identifier="fpgacircuit" amount="2" />
+      <RequiredItem identifier="copper" />
+    </Fabricate>
+    <Deconstruct time="5">
+      <Item identifier="copper" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="84,0,32,24" depth="0.55" origin="0.5,0.5" />
+    <Body width="32" height="24" density="10" />
+    <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <!-- Carry box for fresh fuel: four canisters and nothing else, held in both hands. No shielding, no cooling. -->
+  <Item name="" identifier="nuc_fuelbox" category="Equipment" tags="nuc_fuelbox,container" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy" showcontentsintooltip="true">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="250" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="15">
+      <RequiredSkill identifier="mechanical" level="15" />
+      <RequiredItem identifier="steel" amount="2" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="128,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="120,0,96,64" depth="0.55" origin="0.5,0.5" />
+    <Body width="96" height="60" density="20" />
+    <Holdable slots="RightHand+LeftHand" holdpos="0,-60" handle1="-15,10" handle2="15,10" aimable="false" msg="ItemMsgPickUpSelect" />
+    <ItemContainer capacity="4" maxstacksize="1" canbeselected="true" hideitems="true" slotsperrow="4" uilabel="" msg="ItemMsgOpen">
+      <Containable items="nuc_fuel,nuc_spent" />
+    </ItemContainer>
+  </Item>
+
+  <!-- Spent fuel cooling chamber: a lead-lined pool hung on a wall. Shields and cools four canisters. -->
+  <Item name="" identifier="nuc_coolchamber" category="Equipment" tags="nuc_coolchamber,container" cargocontaineridentifier="metalcrate" scale="0.8" impactsoundtag="impact_metal_heavy" showcontentsintooltip="true" isshootable="true" GrabWhenSelected="true">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="1500" minavailable="1" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="40">
+      <RequiredSkill identifier="mechanical" level="40" />
+      <RequiredItem identifier="steel" amount="3" />
+      <RequiredItem identifier="lead" amount="2" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="steel" amount="2" />
+      <Item identifier="lead" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="320,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="0,70,120,150" depth="0.8" origin="0.5,0.5" />
+    <Body width="110" height="140" density="40" />
+    <Holdable selectkey="Select" pickkey="Select" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="8.0" aimpos="65,-10" handle1="-20,0" handle2="20,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true">
+      <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+    </Holdable>
+    <NucCoolChamber />
+    <ItemContainer capacity="4" maxstacksize="1" canbeselected="true" hideitems="true" slotsperrow="4" uilabel="" msg="ItemMsgOpen">
+      <Containable items="nuc_fuel,nuc_spent" />
+    </ItemContainer>
+    <LightComponent range="120" lightcolor="255,150,30,255" powerconsumption="0" IsOn="true" castshadows="false" blinkfrequency="1" allowingameediting="false">
+      <IsActive targetitemcomponent="NucCoolChamber" hot="eq true" />
+    </LightComponent>
+    <LightComponent range="80" lightcolor="60,220,90,200" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucCoolChamber" safe="eq true" />
+    </LightComponent>
+  </Item>
+
+  <!-- Soap water: decon solution for the shower and the sprayer. Condition is how full it is. -->
+  <Item name="" identifier="nuc_soapwater" maxstacksize="8" maxstacksizecharacterinventory="1" category="Medical" tags="smallitem,nuc_soap" cargocontaineridentifier="mediccrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="60" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredItem identifier="sodium" />
+      <RequiredItem identifier="organicfiber" />
+    </Fabricate>
+    <Deconstruct time="5" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="192,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="220,0,36,48" depth="0.55" origin="0.5,0.5" />
+    <Body width="36" height="48" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <!-- Decon booth: a walk-in shower frame. Hang it anywhere with a wrench, put a soap water canister in it, use it for an
+       8 second wash of everyone standing inside. The monitor on the left post lights green (clean) or red (still dirty). -->
+  <Item name="" identifier="nuc_decon" category="Equipment" tags="nuc_decon" cargocontaineridentifier="metalcrate" scale="0.9" impactsoundtag="impact_metal_heavy" isshootable="true" GrabWhenSelected="true">
+    <Price baseprice="1345" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="35">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredItem identifier="steel" amount="3" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="rubber" />
+      <RequiredItem identifier="fpgacircuit" />
+    </Fabricate>
+    <Deconstruct time="15">
+      <Item identifier="steel" />
+      <Item identifier="steel" />
+      <Item identifier="plastic" />
+      <Item identifier="rubber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="384,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="124,70,150,250" depth="0.85" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="480,70,16,16" depth="0.84" offset="-68,34" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucDecon" frisk="eq 1" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="480,90,16,16" depth="0.84" offset="-58,34" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucDecon" frisk="eq 2" />
+    </DecorativeSprite>
+    <Body width="140" height="240" density="30" />
+    <Holdable selectkey="Select" pickkey="Select" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="8.0" aimpos="65,-10" handle1="-60,0" handle2="60,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true">
+      <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+    </Holdable>
+    <NucDecon canbeselected="true" selectkey="Use" msg="nuc.itemmsg.wash" />
+    <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="true" containedstateindicatorstyle="tank" msg="ItemMsgOpen">
+      <Containable items="nuc_soap" />
+    </ItemContainer>
+    <LightComponent range="160" lightcolor="120,200,255,180" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucDecon" washing="eq true" />
+    </LightComponent>
+  </Item>
+
+  <!-- Decon lance: the hand piece on the sprayer pack's hose. Wear the pack, aim and use to spray. -->
+  <Item name="" identifier="nuc_sprayer" category="Equipment" tags="mediumitem,nuc_sprayer,tool" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="500" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="rubber" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="rubber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="256,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="260,0,160,40" depth="0.55" origin="0.5,0.5" />
+    <Body width="150" height="36" density="20" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="50,0" handle1="-46,-10" handle2="14,0" msg="ItemMsgPickUpSelect" />
+    <NucSprayer drawhudwhenequipped="true" />
+    <aitarget sightrange="1000" soundrange="1000" fadeouttime="1" />
+  </Item>
+
+  <!-- Sprayer pack, laid out like an M2 tank group: two soap water tanks and an air bottle on a back frame.
+       Wear it in the bag slot; it feeds the decon lance. -->
+  <Item name="" identifier="nuc_sprayerpack" category="Equipment" tags="nuc_sprayerpack" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy" showcontentsintooltip="true">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="750" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="30">
+      <RequiredSkill identifier="mechanical" level="25" />
+      <RequiredItem identifier="steel" amount="2" />
+      <RequiredItem identifier="rubber" />
+      <RequiredItem identifier="organicfiber" />
+    </Fabricate>
+    <Deconstruct time="15">
+      <Item identifier="steel" />
+      <Item identifier="steel" />
+      <Item identifier="rubber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="0,384,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="280,70,96,120" depth="0.55" origin="0.5,0.5" />
+    <Body width="90" height="116" density="25" />
+    <Wearable slots="Any,Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="280,70,96,120" limb="Torso" canbehiddenbyotherwearables="false" inheritlimbdepth="false" depth="0.6" scale="0.55" origin="0.85,0.55" />
+    </Wearable>
+    <ItemContainer capacity="3" maxstacksize="1" hideitems="true" slotsperrow="3" containedstateindicatorstyle="tank">
+      <Containable items="nuc_soap,oxygensource" />
+    </ItemContainer>
+  </Item>
+
+  <!-- Class D extinguisher: salt powder for burning metal. Weak on ordinary flames; the only thing that puts a metal fire out. -->
+  <Item name="" identifier="nuc_classd" category="Equipment" tags="mediumitem,nuc_classd,fireextinguisher,extinguisher,provocative" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="reactorcab" />
+    <PreferredContainer secondary="outpostreactorcab" spawnprobability="0.2" />
+    <Price baseprice="475" minavailable="1" displaynonempty="true" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="mechanical" level="25" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="sodium" amount="3" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="sodium" mincondition="0.5" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="64,384,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="380,70,48,112" depth="0.55" origin="0.5,0.5" />
+    <Body width="40" height="104" density="10" />
+    <Holdable slots="RightHand+LeftHand" controlpose="true" aimpos="40,-20" handle1="-6,36" handle2="18,2" msg="ItemMsgPickUpSelect" />
+    <RepairTool extinguishamount="25.0" range="420" barrelpos="18,30" repairthroughholes="true" hititems="false" IgnoreCharacters="true">
+      <ParticleEmitter particle="extinguisher" velocitymin="700.0" velocitymax="1100.0" particlespersecond="70" colormultiplier="255,240,200,255" />
+      <StatusEffect type="OnUse" targettype="This" Condition="-3.3" />
+      <sound file="Content/Items/Tools/Extinguisher.ogg" type="OnUse" range="500.0" loop="true" frequencymultiplier="0.8" />
+    </RepairTool>
+    <NucPowder />
+    <aitarget sightrange="1000" soundrange="1000" fadeouttime="1" />
+  </Item>
+
+  <!-- Prussian blue capsules: bind the caesium you swallowed so it leaves faster. Slowly takes radiation sickness down. -->
+  <Item name="" identifier="nuc_pblue" category="Medical" tags="smallitem,medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="mediccrate" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_soft" RequireAimToUse="True">
+    <PreferredContainer primary="medcab" />
+    <SuitableTreatment identifier="radiationsickness" suitability="60" />
+    <Price baseprice="120" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="medicalfabricator" requiredtime="15">
+      <RequiredSkill identifier="medical" level="30" />
+      <RequiredItem identifier="iron" />
+      <RequiredItem identifier="carbon" />
+      <RequiredItem identifier="potassium" />
+    </Fabricate>
+    <Deconstruct time="2" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="128,384,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="432,70,40,48" depth="0.6" origin="0.5,0.5" />
+    <Body width="38" height="46" density="10.05" />
+    <MeleeWeapon canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="0,0" holdangle="10" reload="1.0" msg="ItemMsgPickUpSelect" HitOnlyCharacters="true">
+      <StatusEffect type="OnUse" target="This" Condition="-100.0" setvalue="true" />
+      <StatusEffect statuseffecttags="medical" type="OnSuccess" target="UseTarget">
+        <Affliction identifier="nuc_pblue" strength="600" />
+      </StatusEffect>
+      <StatusEffect statuseffecttags="medical" type="OnFailure" target="UseTarget">
+        <Affliction identifier="nuc_pblue" strength="300" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </MeleeWeapon>
+  </Item>
+</Items>

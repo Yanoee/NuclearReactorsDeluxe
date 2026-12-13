@@ -1,0 +1,426 @@
+// One of the five crew books (design/52). NucHandbookGui.cs lays it out on square pages.
+// # chapter (gets a thumb tab)   ## heading (goes in the index)   - bullet   1. step   [ ] tick box   [x] ticked box
+// !! warning box   >> biro note   ~~ pencil note   (( circled red note   -> biro note with an arrow to the line above
+// ** yellow highlighter   ++ pink highlighter   __ underlined   $ COMMAND | what it does   @tile Red|Amber|White NAME | meaning
+// @item identifier | text   @sticky yellow|pink | note   = TERM | meaning   --- new page   // comment
+// House style: hint, don't state. No exact timings or spawn tables, except what an operator would have on a card.
+// @paper r,g,b   tints the pages. The binder is Items/Handbook/<book>_board.png, if there is one
+@paper 255,255,255
+@title RX-1 REACTOR OPERATION MANUAL
+@subtitle NUC-PLANT  ·  MANEUVERING COPY  ·  REV. 13 (ANNOTATED)
+For the small pressurised-water plant fitted to your boat. What we know about it, what we learnt the hard way, and what we still argue about.
+Keep it in maneuvering. Every engineer draws their own copy, so don't try flogging this one ashore.
+Do not use it as a coaster.
+>> too late
+~~ property of the engineering dept. if found floating, return to the reactor room
+>> split up at last. fixing: green book. dust and suits: blue. the doc's pills: white. the red one is everybody's
+@sticky yellow | lost? ->\nCONTENTS\nnext page
+
+# 1 QUICK START
+## Who may run it
+The console answers to engineers: whoever has the reactor watch. Anyone else needs real electrical training, or it only lets them look. SCRAM answers to anyone.
+>> the cook tried. the cook got LOOK ONLY. good.
+## Starting up with AUTO
+The regulator upgrade does the work. You only set it going.
+[ ] REACTOR page: at least one canister in the fuel strip.
+[ ] Both coolant pumps on FAST: their knobs on the SWITCHBOARD. Click a pump in the picture and it takes you there.
+[ ] SCRAM RESET if the reactor is scrammed (lit amber on the SWITCHBOARD).
+[ ] AUTO REGULATOR to AUTO, or SKALA: AUTO ON.
+[ ] Wait. AUTO pulls the central rod, brings the core critical, heats it up, starts the turbine and follows the load.
+A few minutes from cold, less from hot. Watch the advice chip: the codes walk you through it.
+!! AUTO won't pull a rod on a dark plant. No power, no pumps, no pressure: it waits with the rods in. Power first (From cold).
+>> or put a bot on the console. same thing, less coffee. bots get AUTO even without the regulator. lazy sods
+## Starting up by hand
+No regulator? Then you are the regulator.
+1. Pumps to FAST.
+2. CENTRAL ROD out. The RODS lever stays locked until it's all the way out; the lock counts it up. Be patient.
+3. Raise the RODS lever a little at a time until power climbs on its own. That's critical. Then HOLD.
+4. Heat up at a good steady power until the water is nearly hot.
+5. Once there's real steam and the core is hot, TG-1 START on the SWITCHBOARD.
+6. Keep T-avg near the middle of the band with the RODS lever, or AUTO ON.
+!! Rise too fast and the rods wait for you (ROD BLOCK). Keep going and the reactor trips.
+~~ "a little at a time" means a LITTLE. ask me how I know
+(( where it goes critical moves as the fuel ages
+## From cold
+A new boat starts dark. Nothing on the console lights, only the little emergency lamp over the generator on door C. The dials rest on their stops and SKALA is black glass until there's power. Its own battery sits off the line until the generator has run once.
+[ ] Diesel in a generator slot, then the pull handle: pull when the needle is in the green. A few good pulls and it catches.
+[ ] Or shut SHIP POWER on door C and borrow the sub's batteries.
+Then fuel, pumps on FAST, and let the pressurizer heaters bring the pressure up first. Until they do, keep power very low or it trips. Then carry on as above.
+-> the heaters are quicker than you'd think. don't stand there
+## Shutting down
+The calm way: STOP REACTOR. It unloads the turbine and stops it, drives the rods in, then the central rod. The levers wait while it works. Press it again to cancel.
+[ ] STOP REACTOR, or: turbine load down, TURBINE TRIP, rods in.
+[ ] In a hurry: SCRAM. Lift the guard, press the red button.
+[ ] Pumps stay ON. A shut-down core is still hot.
+[ ] Pumps to SLOW once it settles, to save power.
+>> STOP is for the end of a watch. SCRAM is for when something is wrong
+~~ "cold iron" = everything off and cold. at sea we are never cold iron
+>> SCRAM first, ask questions later. - Chief
+~~ a trip you can hear from the next room: the rods clattering home
+
+# 2 THE CONSOLE
+## Pages
+Five pages along the top.
+- REACTOR: the whole plant as a picture, its gauges, the levers, SCRAM, STOP REACTOR, and the fuel strip with the canister slots.
+- SWITCHBOARD: three doors of knobs, lit buttons and lamps. Everything you switch rather than steer.
+- SKALA: the plant computer. Commands, the true numbers, heat, power and the log.
+- CORE MAP: the rods, the core's own numbers, the core by quarters (numbered like the canister slots), the canisters and the last few minutes.
+- ALARMS: every tile on the board, the plant faults, and FIRST OUT: what tripped first.
+>> the LOG lives in SKALA (F6). the old LOG page went to the scrapyard
+The ADVICE chip sits at the end of the tabs, on every page.
+## Gauges and the fuel strip
+Six dials beside the picture: primary pressure, T-avg and flow on the left; steam, steam generator level and output on the right. The green arc is where the needle should live. On OUTPUT the red mark is the load.
+Under the picture, each canister has its own display: what it is, how hot, how fast it burns, and the big number is how much is left.
+Three channels to start with. The 4th wears a lock until the hafnium rods go in.
+~~ the needle in the green, the coffee in the cup
+## Levers
+RODS, FLOW and TURBINE.
+- RODS: how far the control bank is out. More out, more power.
+- FLOW: how much of the pumps' water goes through the core.
+- TURBINE: the most the turbine may take from the steam.
+Scroll on a lever, use its step keys, or click its number and type. A dim lever is locked, and it says why.
+## Beside the levers
+- SCRAM: under a guard. Guard first, then the red button. Its lamp warns you: amber and slow when you're close to a trip, red and fast with the seconds during a pre-trip, steady red once it has tripped. The beacon on the reactor turns with it.
+- STOP REACTOR: the calm stop. Turbine off, rods in, central rod in.
+- ACKNOWLEDGE: silences the flashing. Fixes nothing.
+~~ a dark button is waiting for something. hover it, it tells you what. read it before you click it ten times
+## The switchboard
+Red lamp: open, running, pulled out. Green lamp: shut, stopped, safe. Amber: look at it. Click a knob to turn it to the next mark. Hover anything for its label. Hover a tab for what's on it.
+- DOOR A, REACTOR CONTROL: the central rod, the AUTO regulator and its T-avg setting, SCRAM RESET, OVERDRIVE, both coolant pumps, and BATTLE SHORT under its cover.
+- DOOR B, TURBINE AND STEAM: TG-1 START and TRIP, the governor valve, the steam valves, the accumulator, the generator's meters.
+- DOOR C, EMERGENCY: the emergency generator and its fuel tanks, what the pumps are running on, the SHIP POWER breaker, fire suppression and its cylinders, the vent flaps, the sea flood valve.
+~~ ship power breaker: shut = the pumps may drink the sub's batteries. open = turbine or diesel only. it opens itself once the turbine takes over, and shuts itself if the turbine drops out
+Lit buttons go in when you push them. Paired ones lock and sit half in: push TRIP and START jumps back out.
+The steam valves are on door B: V.1 and V.2 OPEN and SHUT, and the steam dump V.3 on a knob. AUTO lets it look after itself.
+>> LAMP TEST every watch. bottom of door C. a dark lamp is a lie waiting to happen
+~~ or push the one lamp you doubt. they're push-to-test, it lights while held
+The DIMMER beside it turns the lamps down for a dark control room.
+No power at all and the whole board goes dark, but the knobs still turn and the generator still pulls.
+## The advice chip
+A code and a word, at the end of the tabs. +2 means two more are waiting. Click it: SKALA lists them all and the chip stops blinking until something new comes up.
+When the advice means a control, that control gets a blinking teal frame, and its tab blinks until you get there.
+** If you don't know what to do, read the advice. It is usually right.
+~~ usually.
+@sticky pink | ADV T0e\n= read it at\nSKALA, not\nhere!!
+## Normal values
+The card that used to hang by the console. Copied here before it went the way of all cards.
+T-AVG: 300 °C (295 to 305)
+PRIMARY: 15.5 MPa
+T-HOT / T-COLD: 317 / 282 °C at full power
+STEAM: 5.5 to 8.5 MPa
+SG LEVEL: about half
+VOLTAGE: 1.00 (a little either side is fine; far over and junction boxes burn)
+HEAT MARGIN: comfortably above 1
+STARTUP RATE: zero in steady running
+>> copy these onto the wall. no, the OTHER wall
+
+# 3 SKALA
+## Talking to SKALA
+Click the green screen and type. Enter sends it, TAB finishes a word, the arrows bring old commands back, the wheel scrolls the answers. Case doesn't matter. Typo? It guesses what you meant.
+SKALA always shows the true numbers. When the panel and SKALA disagree, believe SKALA.
+__ It stays on once booted. It only boots again after a blackout.
+$ HELP | the commands, a page at a time. HELP 2 turns the page
+$ HELP <code or command> | what it means
+$ STATUS | power, T-avg, steam, output, levers, trips, faults
+$ ADV | the advice right now
+$ ADV ALL | every advice that's up
+$ ADV <code> | reads any advice code, with today's numbers
+## Pages (F1 to F6)
+F1 CORE: the true readings, the channel check, the faults and the advice. F2 TREND: the last stretch of T-avg and power. F3 REACT: where the reactivity is going. F4 HEAT: heat in against heat out, and where it all goes. F5 POWER: the generator, the batteries one by one, and who is eating your power. F6 LOG: what's up now, and the log under it.
+>> after a trip: FIRST OUT on the ALARMS page, then F6. the top line of the log is your culprit
+## Moving the plant
+$ ROD 45 | sets the RODS lever
+$ FLOW 100 | sets the FLOW lever
+$ TURB 80 | sets the TURBINE lever
+$ CTR ROD OUT | pulls the central rod (IN drops it)
+$ TURBINE START | starts the turbine
+$ TURBINE TRIP | stops the turbine by hand
+$ RESET | clears a scram
+$ ACK | acknowledges the alarms and the advice
+## AUTO
+$ AUTO ON | the regulator takes the rods
+$ AUTO OFF | the rods go back on the lever
+$ AUTO TAVG 300 | the temperature it holds, within the band
+A hotter setpoint, a touch more steam. A cooler one, more margin.
+## Faults and the accumulator
+$ FAULTS | the plant faults and their state
+$ TEST R | tests a system: R, S, P, G or T
+$ ID R1 | names a fault so it can be repaired
+$ ACCUM | charge, pressure and state
+## Fuel, MAINT and the water
+$ FUEL | what the sub gets from this load, the margin, and each canister
+$ MAINT ON | opens the core for fuel work at power, for half a minute. Logged with your name
+$ MAINT OFF | shuts it early. Either way it can't open again for a while
+$ WATER | how dirty the coolant is
+$ EXCHANGE | dumps and refills the coolant. Only in MAINT, empty, cold and unpressurised
+~~ MAINT is not a "make it safe" button. it's a "you have thirty seconds" button
+## The switchboard by keyboard
+Everything on the switchboard can be typed too.
+$ STOP | the calm stop (STOP CANCEL)
+$ SCRAM | every rod in. Anyone may
+$ PUMP A FAST | or B, or ALL; OFF, SLOW, FAST
+$ OVERDRIVE ON | or OFF
+$ ACCUM HOLD | or AUTO
+$ GEN START | or STOP: the emergency generator
+$ VENTS SHUT | or OPEN: Circle William
+$ FIRE ARM | DISARM, RELEASE, ABORT
+$ BATTLE SHORT ON | or OFF
+$ POWER | the electrical side in two lines
+$ HEAT | heat in and heat out
+~~ SEA FLOOD wants CONFIRM after it. it asks you once. that's once more than the sea does
+$ ACCUM HOLD | keeps the charge
+$ ACCUM AUTO | fills from spare steam, feeds the turbine on a trip
+>> SKALA does not answer to "please". tried.
+
+# 4 ALARMS AND ADVICE
+## Reading the tiles
+A new red tile buzzes until someone acknowledges it; leave it and a long, louder buzz calls the bridge too. Amber gives one short buzz, white a tick.
+>> the captain's panel by the helm can SCRAM, release suppression and shut the vents. it can't restart anything
+RED: act now. AMBER: something is wrong, look into it. WHITE: for your information.
+** A lit tile is a question, not a disaster.
+@tile Red SCRAM | every rod is in. The log names the cause.
+@tile Red HIGH POWER | power over the top of the scale. Trips just above.
+@tile Red HIGH SUR | power rising too fast. Ease the rods back.
+@tile White ROD BLOCK | rising fast: the rods wait for you.
+@tile Red LOW FLOW | not enough coolant for the power. Pumps!
+@tile Amber PZR PRESSURE | primary pressure out of band.
+@tile Red PORV OPEN | the relief valve is venting the primary.
+@tile Red LOW SUBCOOL | the primary is close to boiling.
+@tile Red HIGH TEMP | the hottest fuel is too hot.
+@tile Red PRE-TRIP | a trip is counting down.
+@tile Red TURBINE TRIP | the turbine tripped on its own.
+@tile White TURBINE OFF | stopped, nothing wrong.
+@tile Amber TURBINE RUNBACK | short of heat or steam: it unloads.
+@tile Amber PLANT FAULT | something found. FAULTS at SKALA, then the green book.
+@tile White ON ACCUMULATOR | the turbine is on stored steam.
+@tile Red ACCUMULATOR LOW | stored steam nearly gone.
+@tile Amber SG LEVEL LOW | the steam generator is short of water.
+@tile White STEAM DUMP OPEN | spare steam going to the condenser.
+@tile Red HIGH VOLTS | too much voltage. Junction boxes next.
+@tile Amber ON BATTERY | the sub is on batteries.
+@tile Red BATTERY LOW | not much left. Restart.
+@tile Red SAFETY INJECTION | emergency water into the primary.
+@tile Red FAILED FUEL | broken cladding. The room is getting hot.
+@tile White XENON TRANSIENT | the core may not restart yet.
+@tile Amber LOW FUEL | the core is nearly burnt out, or empty.
+@tile White BATTLE SHORT | the trips are off.
+~~ if every tile is red: the red crew manual, then run
+## Advice codes
+The ADVICE chip gives a code and a word. The letter is the system, the small letter which piece of advice.
+= C | core and temperatures
+= R | rods, reactivity, start-up
+= T | turbine, steam, accumulator
+= E | electrical, pump power
+= P | pumps
+= F | fuel
+= X | xenon and boron
+= H | hazards: fire, damage, radiation
+A 0 is everyday advice. A fault's own code with a small letter is advice about that fault: T1a is the first thing to do about T1. A 9 means SKALA knows the system is sick, but not yet which fault.
+** Red, flashing codes don't wait. Read them NOW.
+The ones we see every watch:
+- R0e: shut down. Central rod first.
+- C0g: heating up, not enough power.
+- T0g: steam's ready, start the turbine.
+- X0b: the pit. Wait.
+The rest you'll meet. Write them in the margin when you do.
+>> H0a: we don't talk about H0a.
+@sticky yellow | T0e?\nlook it up.\nthen look up\nwhy it happened
+## Trips
+Some trips are instant. Some give you a few seconds' warning: the PRE-TRIP window on the top row counts down, the SCRAM lamp flashes red, the beacon spins and the 1MC calls it. Fix the cause and the count stops.
+- Instant: SCRAM, a flooded core, too much power, power rising far too fast, no heat margin left.
+- A few seconds: low flow, primary pressure.
+- A little longer: temperatures, the steam generator's water.
+## Runback
+Short of heat or steam, the turbine unloads on its own to save the plant. Stay short and it trips. A sick condenser makes it give up sooner.
+## Restarting after a trip
+1. FIRST OUT on the ALARMS page names the cause. Fix that.
+2. Keep the pumps on.
+3. RESET, then AUTO ON or start by hand.
+## Xenon
+After a trip, xenon builds in the core and eats reactivity. It peaks a few minutes later, then fades over a long while.
+- Mid-life fuel: restart quickly, or settle in and wait.
+- Old fuel: can stall for a good while.
+- Fresh fuel, and the navy's stuff: hardly a stall. MOX barely notices.
+The xenon lives in the canisters, not the vessel. Stuck in a pit? Swap the poisoned canisters for fresh ones. The old ones come good again after a rest in the cask.
+-> heavy water beside the core shortens the pit too
+++ careful with the xenon pit!! power it down too fast and you'll be sitting in it
+XENON TRANSIENT means it may not restart yet. Pumps to SLOW and wait.
+>> the core is not broken. it is SULKING.
+Bots on the console reset a trip as soon as the core can restart, unless someone pressed SCRAM by hand.
+Take the console and the bot steps back. A plant you set up yourself, it leaves alone unless you order it on.
+
+# 5 FUEL AND ITEMS
+## Fuel
+A new boat comes with LEU in the core; bigger boats come with HALEU.
+Each canister carries so much power. The boat gets what the load carries or what the reactor is rated for, whichever is less. Short? Add a canister, or a stronger one.
+The rods can only hold down so many. Past that the core runs past its MARGIN: hot spots, wear, and a scram that may not stay shut. FUEL at SKALA tells you where you stand.
+@item nuc_fuel_leu | LEU: the everyday fuel. Cheap, short-lived, the rods hold plenty. Small boats run on it.
+@item nuc_fuel_haleu | HALEU: about twice LEU and longer-lived. The rods hold fewer.
+@item nuc_fuel_heu | HEU: naval fuel. One runs a big boat for ages. The rods hold only one. Cities, research and the navy sell it; nobody makes it. Needs the full fuel licence.
+@item nuc_fuel_mox | MOX: plutonium in an old spent canister. Long-lived, shrugs off xenon. Needs the blueprint, and the fuel licence.
+@item nuc_fuel_thmox | TH-MOX: plutonium in thorium. A little more than MOX.
+@item nuc_fuel_fumox | FU-MOX: plutonium in fulgurium. Strong and hot.
+** Any shop sells you any fuel. Whether your core may burn it is another matter: chapter 6, FUEL LICENCE.
+@item nuc_wgu | WEAPONS-GRADE: for the nuclear gun, shells and suits, not for us. Hot in the pocket, and it wears out on the shelf.
+(( never pull anything but LEU from a core at power
+Canisters made by a skilled engineer come out better and burn slower. Fresh canisters stack a few to a hand, if they're the same make.
+~~ spent ones never stack. one at a time, tongs, cask
+~~ nor does anything that's been in a running core, even a little
+>> fresh fuel is cold: you can carry it in your pocket. once it has been in a running core it is HOT for good
+>> a core that never got going leaves it cold. loaded and never started = still fresh
+## Handling fuel
+** A used canister out of the core: straight to the cask. Tongs, suit, no detours. Dawdle or drop it and the room is fouled, and it keeps fouling it until it's in the cask or cold.
+~~ a dead canister can sit in the core. it's shielded there and cools
+!! Don't crowd the cask. Strong fuel counts for more; a couple of HEU and it's full of trouble. Too much in one and it flashes.
+@item nuc_tongs | FUEL TONGS: the canister goes in the jaws and they hold it out at arm's length. The only way to move a used canister.
+~~ loaded tongs live in your hand. hands full and they fall out. dropped tongs = canister on the deck
+## Bots and fuel
+Bots won't touch used fuel and keep out of rooms too hot for their gear.
+The bot on the console changes a dead canister by the book: fresh one and tongs first, MAINT, swap, MAINT off, dead one to the cask. No fuel, no tongs or no room in the cask, and it tells you.
+Order a bot with tongs to clean up and it casks loose used canisters, once they've cooled.
+>> they put on what they carry. engineers go and fetch a suit
+!! A canister that has been in a running core burns your hand and you drop it. Fresh ones you can carry.
+@item nuc_fuelbox | FUEL BOX: four fresh canisters. No shielding, no cooling.
+@item nuc_cask | SPENT FUEL CASK: lead-lined. Shields, doesn't cool.
+@item nuc_fuel_spent | SPENT CANISTER: burnt out, still radioactive. Cask or chamber. The fabricator makes MOX and blankets out of them.
+@item nuc_coolchamber | COOLING CHAMBER: a lead-lined pool. The quickest way to cool a canister fresh out of the core.
+## Blankets
+@item nuc_blanket_du | DU BLANKET: beside a busy core it slowly breeds plutonium. Quickest beside HEU.
+@item nuc_blanket_bred | BRED BLANKET: the deconstructor gets the plutonium out.
+@item nuc_plutonium | PLUTONIUM: for MOX. Military and research outposts sell it too.
+## Water and power
+@item nuc_cleaner | REACTOR CLEANER: for coolant with ballast flora in it. Pour it in, then exchange.
+@item nuc_cartridge | CLEANUP CARTRIDGE: stronger fuels foul the water. Fit a fresh one at the reactor; the spent one goes in the cask.
+@item nuc_heavywater | HEAVY WATER: for the heavy water slots. Research outposts buy it back.
+@item nuc_d2ostill | HEAVY WATER STILL: makes heavy water from the sea, slowly, on a lot of power.
+@item nuc_diesel | DIESEL: for the emergency generator. One can per slot, a few minutes each. The empty can stays in the slot: take it out. Outposts sell it, or make it.
+@item nuc_rtg | RTG CELL: a battery that never runs down. In a charging dock it feeds the grid a little. Don't sleep next to it.
+
+# 6 UPGRADES
+## Reactor upgrades
+Bought at an outpost's upgrade station, under reactors.
+COOLANT PUMPS: more flow, more margin, faster cooldown.
+LEAD SHIELDING: each level cuts the reactor room's radiation a good deal.
+AUTOMATIC REGULATOR: unlocks AUTO.
+>> buy this first. trust me
+BREEDER BLANKET: two blanket slots around the core.
+BIGGER GENERATOR: more diesel slots for the emergency generator.
+GENERATOR AUTO START: starts the emergency generator by itself when the turbine stops carrying the plant, and stops it when the turbine is back. Needs diesel in a slot, like anyone.
+STEAM ACCUMULATOR: stores spare steam to keep the turbine turning after a scram. More levels, longer.
+HAFNIUM CONTROL RODS: opens the 4th fuel channel, and the rods hold one more canister of anything.
+HEAVY WATER SLOTS: two slots beside the core. A livelier core and shorter pits. They make tritium as they go; a worn-out one leaks it.
+FUEL LICENCE: the trip settings and paperwork for richer fuel. Level one lets the core burn the MOX family; level two, HEU. Bigger boats only.
+>> HEU flat out needs the bigger pumps. without them it won't go all the way
+## The accumulator upgrade
+It fills from spare steam whenever there's plenty. When the reactor stops making steam it takes over and ON ACCUMULATOR lights. ACCUMULATOR LOW means restart, now. ACCUM HOLD keeps the charge for later.
+## The fuel licence
+The core is set up for the fuel it came with. Load anything above its licence and nothing stops you, but it is not a happy core.
+- It creeps up on its own and faster as it goes. The rods can't hold it.
+- The automatic trips don't see it. Only a SCRAM by hand does. Advice F0d and the PA shout about it.
+- SCRAM in time: the core shuts down, but that canister melts in its cladding. FAILED FUEL, a hot room, a ruined canister.
+- Too late: a meltdown, and the bad canisters go off with it.
+!! Unlicensed fuel in the core at power: SCRAM. Don't think, SCRAM.
+>> "it's only for a minute" - famous last words, MOX edition
+## Breeding
+Blanket canisters come from the fabricator: two spent canisters with steel and lead. At a decent power the core's spare neutrons breed plutonium in them, over the better part of an hour.
+** Each blanket steals reactivity. A tired core may not go critical with two in.
+!! A finished blanket comes out hot. Treat it like spent fuel.
+
+# 7 REFUELLING AND TROUBLE
+## Spent fuel
+A canister fresh out of a running core is too hot for air. Heat only leaves it through water.
+@tile Red HOT | orange-white glow. Never pull it.
+@tile Amber WARM | dull red glow. Still too hot for air or the cask.
+@tile White SAFE TO PULL | no glow. Tongs, then the cask.
+Fastest in the cooling chamber. Slower in the shut-down core with the pumps on. In air, a box or a cabinet: an age, and a HOT one breaks open and dirties the room.
+!! COLD IS NOT SAFE. Spent fuel stays radioactive for good. Cask, tongs, deconstructor.
+Research outposts buy spent fuel. Nobody else will take it.
+~~ cask stays on board. don't sell the cask
+## Refuelling
+1. SCRAM. Every rod in, central rod too.
+2. Keep the pumps running.
+3. Wait for SAFE TO PULL, or move it straight into the cooling chamber.
+4. Swap the canisters. Enough to carry the load, no more than the rods can hold, and nothing above your licence.
+5. RESET, then AUTO.
+A new canister doesn't bite at once: it settles in over about a minute, and the power climbs with it.
+!! At power, the core is shut to you unless MAINT is open. Pull LEU and it scrams. Pull anything stronger and it goes off in your hand.
+>> topping up at power CAN be done. MAINT ON, quick hands, AUTO on. watch it the whole minute
+PA "REACTOR FUEL LOW": time to get canisters ready.
+## The coolant
+Running dirties the water. Dirty water carries less heat to the turbine: output falls.
+Ballast flora on the boat can get into the loop. Then it dirties fast. Cleaner first, then exchange.
+EXCHANGE: MAINT on, core empty, cold, no pressure. It dumps over the side: divers outside, keep clear.
+~~ exchange also clears boron after an injection, and the crud after failed fuel
+## Emergencies
+PUMPS LOST AT POWER: SCRAM at once.
+FIRE: the fixed suppression counts down, then floods the compartment. Clear out, or ABORT on door C if it's already out. Agents and cylinders: the red book.
+FLOODED: never pull fuel from a flooded core. Pump the compartment dry first.
+UNLICENSED FUEL: SCRAM at once. The canister is lost either way; the core doesn't have to be.
+BLACKOUT: the pumps fall back to the generator, then the sub's batteries if the SHIP POWER breaker is shut, then the reactor's own small battery. When that's flat, the console goes dark.
+GENERATOR: a can of diesel in its slot on the SWITCHBOARD, then the pull handle. Pull when the needle is in the green; a pull outside it doesn't count. Pull again to stop it.
+>> kick the starter box, works every time
+CORE DAMAGE: leave. CIRCLE WILLIAM. Keep everyone out while the rate is red.
+SEA FLOOD: the last resort, bottom of the SWITCHBOARD's door C. Lift the guard, hold the key. Floods the core with sea water. It never runs properly again until an outpost rebuilds it.
+BATTLE SHORT: the trips off. Only when losing power would sink the boat sooner than the reactor would.
+>> do NOT press sea flood to "see what it does". - Chief
+
+# 8 HOW IT WORKS
+## The plant
+PRIMARY LOOP: two pumps push water through the core. The pressurizer holds it at such a pressure that it never boils.
+STEAM GENERATOR: the hot primary water boils the secondary water into steam. The two never mix.
+TURBINE: steam spins it and the generator. It runs up, then takes the load.
+## Reactivity
+Critical: each fission causes exactly one more. The 1MC calls it "reactor on line". A little more and power climbs; a little less and it falls.
+A small share of neutrons come late. Those delayed neutrons make the core slow enough to steer. Plutonium and fulgurium have few of them: twitchy.
+Pull too far, too fast, and it goes critical on prompt neutrons alone. That's what the fast-rise trip is for.
+## Temperature
+Hotter water is thinner, slows fewer neutrons, and power falls. The core steadies itself. AUTO leans on this.
+++ certain temperatures behave differently: a cold core is livelier than a hot one
+## Decay heat
+A shut-down core is still hot. It makes a few percent of full power right after a trip and tails off over many minutes. With no cooling at all the fuel is damaged surprisingly quickly.
+!! Always cool it. Slow pumps are plenty.
+## Xenon, again
+Xenon-135 swallows neutrons. A running core burns it as fast as it forms. Stop the core and it piles up, then decays. That's the stall after a trip.
+
+# 9 PLANT TALK
+## Talking like a nuke
+Old hands talk in shorthand. Learn it, or you'll be the one asking what a "leaker" is while everyone else is already running.
+!! HOT means radioactive. COLD means clean. On the fuel tiles HOT also means heat: spent fuel is hot both ways.
+## Fuel and the core
+= HOT | radioactive, or dirty with radioactive dust. A hot canister, a hot room, a hot glove.
+= COLD | clean. Not radioactive, or so little it doesn't matter. Fresh fuel is cold.
+= FRESH FUEL | never been in a core. Safe to carry. The core makes it hot.
+= SPENT, BURNT | used up. No more power in it, but hot for good.
+= IRRADIATED | been in a running core. Hot, even if it still has power left.
+= BURNUP | how much of a canister is used. High burnup: old fuel, near the end.
+= LEAKER | a canister with broken cladding. FAILED FUEL lights and the room gets hot.
+= CLADDING | the metal skin round the fuel. Keeps the dirt in. Too hot and it splits.
+= CRUD | rust and grime in the primary loop. The core makes it hot, and it settles in pipes and filters.
+= POISON | anything that eats neutrons: xenon, the rods, a blanket.
+= THE PIT | after a trip, xenon piles up and the core can't restart. "We're in the pit." Wait it out.
+= MARGIN | how many canisters the rods can still hold down. Past it the core runs hot and wears.
+= MAINT | the half-minute window when the core is open for fuel work at power.
+= MOX | mixed oxide: plutonium in another metal. Long-lived fuel.
+= LICENCE | what fuel your core is set up to burn. Above it, the core runs away.
+= CRITICALITY FLASH | too much fuel in one place goes critical on its own. A blue flash, then the dose.
+## Running the plant
+= CRITICAL | each fission causes exactly one more. Steady power. Good news, not a disaster.
+= SUBCRITICAL | power dying away. Every shut-down core is.
+= SUPERCRITICAL | power climbing. Normal while you raise power, a little at a time.
+= PROMPT CRITICAL | climbing on prompt neutrons alone. Far too fast to steer. The fast-rise trip is there so you never see it.
+= PULLING RODS | raising them out. More power. DRIVING IN: the other way.
+= ROD WORTH | how much one rod can change the core.
+= PCM | per cent mille, a hundred-thousandth. The small change in reactivity a rod or a blanket makes.
+= DPM | decades per minute. How fast power multiplies by ten. The startup rate.
+= SCRAM | every rod in at once. The red button.
+= TRIP | the plant scrams itself, or stops the turbine, because a limit was crossed.
+= FIRST OUT | the trip that came first. The cause. Everything after it is fallout.
+= HOT STANDBY | hot, rods in, turbine off. A quick restart.
+= COLD IRON | everything shut down and cold. Only in port.
+= WORK ORDER | what SKALA prints after an ID: the fault, whose job, which part.
+= DECAY HEAT | the heat a core keeps making after it's shut down. Why the pumps stay on.
+= T-AVG | the average of T-HOT (leaving the core) and T-COLD (coming back).
+= SUBCOOLING | how far the primary is below boiling. LOW SUBCOOL: close to flashing to steam.
+= PORV | the pressurizer's relief valve. Open means the primary is venting.
+>> boat talk and radiation words: the red and blue books.
+>> end of book. go and run the plant.

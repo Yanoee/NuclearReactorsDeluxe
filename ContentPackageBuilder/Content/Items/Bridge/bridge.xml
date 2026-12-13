@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!-- The old captain's wall panel (design/56). Its controls moved to the nav terminal (design/59); this stays only so old
+       saves load, and the round removes it. -->
+  <Item name="" identifier="nuc_bridgepanel" category="Electrical" tags="nuc_bridgepanel" scale="0.21" linkable="false" isshootable="false" hideineditors="true">
+    <Sprite texture="%ModDir%/Content/Items/Bridge/bridge.png" sourcerect="0,0,480,352" depth="0.78" origin="0.5,0.5" />
+  </Item>
+</Items>

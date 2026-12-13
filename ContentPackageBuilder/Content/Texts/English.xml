@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <entityname.nuc_fuel_spent>Spent Fuel Canister</entityname.nuc_fuel_spent>
+  <entitydescription.nuc_fuel_spent>Burnt out, but still full of fission products. Keep it in the cask or the cooling chamber; research outposts buy it.</entitydescription.nuc_fuel_spent>
+  <entityname.nuc_handbook>RX-1 Reactor Operation Manual</entityname.nuc_handbook>
+  <entitydescription.nuc_handbook>The yellow book: standing the reactor watch, SKALA, alarms, fuel and upgrades. Hold it and right-click to read.</entitydescription.nuc_handbook>
+  <entityname.nuc_book_repair>FM-92 Plant Repair Manual</entityname.nuc_book_repair>
+  <entitydescription.nuc_book_repair>The green book: faults, work orders, fitting parts and steam leaks. Hold it and right-click to read.</entitydescription.nuc_book_repair>
+  <entityname.nuc_book_decon>DC-2 Decon Manual</entityname.nuc_book_decon>
+  <entitydescription.nuc_book_decon>The blue book: dust, suits, hot compartments and cleaning up. Hold it and right-click to read.</entitydescription.nuc_book_decon>
+  <entityname.nuc_book_medicine>NAVMED R-4 Medical Manual</entityname.nuc_book_medicine>
+  <entitydescription.nuc_book_medicine>The Doc's white book: doses, symptoms and what to give. Hold it and right-click to read.</entitydescription.nuc_book_medicine>
+  <entityname.nuc_book_crew>Crew Manual LSA &amp; FFA</entityname.nuc_book_crew>
+  <entitydescription.nuc_book_crew>The red book, for every hand: living next to a reactor, fire and life-saving gear. Hold it and right-click to read.</entitydescription.nuc_book_crew>
+  <entityname.nuc_pda>Reactor PDA</entityname.nuc_pda>
+  <entitydescription.nuc_pda>Rugged handheld dosimeter. With a reactor link chip in its second slot it reads the plant by radio. Needs a battery cell.</entitydescription.nuc_pda>
+  <nuc.pda.doseguide>BACKGROUND  0.1 to 0.3 uSv/h\nNORMAL NEAR THE REACTOR  about 10 uSv/h\nAMBER  above 2.5 uSv/h: don't stay\nRED  above 1 mSv/h: leave now\n\n100 mSv: no symptoms. 1 Sv: radiation sickness. Several Sv: deadly without treatment.</nuc.pda.doseguide>
+  <nuc.book.title.1>Plant overview</nuc.book.title.1>
+  <nuc.book.page.1>Your reactor is a small pressurised-water plant.\n\nPRIMARY LOOP: two pumps push water through the core. It leaves at about 317 °C and comes back at 282 °C. The pressuriser holds it at 15.5 MPa so it never boils.\n\nSTEAM GENERATOR: the hot primary water boils the secondary water into steam. The two waters never mix.\n\nTURBINE: steam spins the turbine and the generator. That is the power your sub uses.\n\nRODS: the central rod is either fully in or fully out. The RODS lever sets the control bank and so the power. With the regulator upgrade, AUTO moves the rods to hold T-avg at 300 °C and lets the turbine follow the load. A bot at the console does the same job.\n\nPUMP POWER: when the turbine stops, the pumps run from the sub's batteries, then the emergency generator, then the reactor's own battery.</nuc.book.page.1>
+  <nuc.book.title.2>Normal values</nuc.book.title.2>
+  <nuc.book.page.2>T-AVG  300 °C (295 to 305)\nPRIMARY  15.5 MPa\nT-HOT / T-COLD  317 / 282 °C at full power\nSTEAM  5.5 to 8.5 MPa\nSG LEVEL  about 50 %\nVOLTAGE  1.00 (0.9 to 1.3 is fine; above 2.0 junction boxes burn)\nHEAT MARGIN  above 1.0\nCONTROL BANK  about 35-45 % out when just critical, about 70 % at full power\nSTARTUP RATE  0 in steady running; rod block at 3 DPM, trip at 5 DPM\n\nA single annunciator tile is a question, not a disaster. Read the advice line under the tiles.</nuc.book.page.2>
+  <nuc.book.title.3>Start-up</nuc.book.title.3>
+  <nuc.book.page.3>THE EASY WAY: with the regulator upgrade, switch AUTO on and press RESET if the reactor is tripped. AUTO pulls the central rod, raises power at a safe rate, starts the turbine and follows the load. From cold it takes about 3 minutes; from hot standby about 2. No regulator? Put a bot on the console, or do it by hand.\n\nBY HAND:\n1. Pumps to FAST. CENTRAL ROD out, then wait about 20 s for CTR ROD OUT. The RODS lever stays locked until then.\n2. Raise the RODS lever a little at a time until power climbs on its own (the core is critical, usually around 35-45 %). Then hold. Over 3 DPM the rods wait (ROD BLOCK); 5 DPM trips.\n3. Heat up at 60-80 % power until 275 °C, then ease off.\n4. Above 285 °C with steam over 4 MPa, press TG-1 START on the SWITCHBOARD, then AUTO (or keep T-avg near 300 °C by hand).\n\nFROM COLD (a new sub): load fuel, pumps to FAST. The pressurizer heaters reach 13 MPa in under a minute; until then keep power under 5 % or it trips. The rest is the same. About 3 minutes in all.\n\nNEVER yank the lever at low power with the interlocks off: the core goes prompt critical in seconds.</nuc.book.page.3>
+  <nuc.book.title.4>Trips, xenon and restarting</nuc.book.title.4>
+  <nuc.book.page.4>A TRIP drops every rod. Power falls to a few percent within seconds, then fades slowly.\n\nFIRST OUT on the ALARMS page names the trip that came first. Fix that cause before RESET.\n\nXENON: after a trip, xenon builds up in the core and eats reactivity. It peaks about 6 minutes later.\n- Mid-life LEU: restart within 3 minutes, or wait about 10.\n- Old LEU: can stall from 1 to 14 minutes.\n- Fresh LEU, HEU: no stall.\nThe XENON TRANSIENT tile means the core may not be able to restart yet. Pumps to SLOW to save the battery while you wait.\n\nBots at the console reset a trip as soon as the core can restart, unless someone pressed SCRAM by hand.</nuc.book.page.4>
+  <nuc.book.title.5>Decay heat and the battery</nuc.book.title.5>
+  <nuc.book.page.5>A shut-down core is still hot. Right after a trip it makes 6.5 % of full power, 2.4 % after 2 minutes and 0.7 % after 10.\n\nALWAYS COOL IT. Slow pumps are plenty. With no cooling at all the fuel is damaged in about 3 minutes.\n\nWhile the turbine is stopped the pumps draw on the sub's batteries first, then the emergency generator, then the reactor's own battery (about 20 minutes).\n\nGENERATOR: put a can of diesel in the generator slot and pull the T-handle on the SWITCHBOARD. It may take a few pulls. One can runs it for about 6 minutes; the generator upgrade adds more tanks.\n\nThe real fix is to restart the reactor and the turbine. That recharges everything.</nuc.book.page.5>
+  <nuc.book.title.6>Refuelling</nuc.book.title.6>
+  <nuc.book.page.6>1. SCRAM the reactor. Every rod must be in.\n2. Keep the pumps running.\n3. Wait until the console shows SAFE TO PULL for the canister (about 3 to 4 minutes after a full-power scram), or move it straight into the cooling chamber.\n4. Swap the canisters. One canister is enough for full power; each extra one adds spare reactivity and spreads the burn, so the load lasts longer. One LEU canister lasts about 45 minutes at full power.\n5. RESET, then AUTO, or start up by hand.\n\nSPENT FUEL: see the last page, Spent fuel and cooling. Fresh fuel travels in the fuel box.\n\nBETTER CANISTERS: canisters made by a skilled engineer come out at a higher quality and burn slower.\n\nNEVER load fuel into a critical reactor. The power jumps and the reactor trips on HIGH SUR.\n\nFUELS: LEU (green) is cheap and forgiving. HEU (yellow) never stalls. Thorium (blue) gets livelier as it burns. Plutonium (orange-red) and fulgurium (violet) answer the rods fast; fulgurium also blows up if pulled from a hot core.</nuc.book.page.6>
+  <nuc.book.title.7>Radiation</nuc.book.title.7>
+  <nuc.book.page.7>Normal running gives about 10 uSv/h at one metre from the reactor and very little through the walls.\n\nTIME: dose is rate times time. Work fast near the core.\nDISTANCE: the dose rate falls with the square of the distance. Twice as far, a quarter of the dose.\nSHIELDING: every steel bulkhead halves it; lead shielding upgrades halve it again.\n\nLOOSE FUEL: a canister out of the core is a strong source. Only the core, the cask and the cooling chamber shield it.\n\nDOSE: up to 100 mSv shows no sickness. Around 1 Sv: radiation sickness. Several Sv: deadly without treatment. Anti-radiation medicine helps.\n\nROENTGEN: the survey radiometer reads in R/h. 1 R/h is about 10 mSv/h; 1 mR/h about 10 uSv/h. Start on a high range and switch down.\n\nThe DOSE app is your dosimeter. The MAP app colours each room by its dose rate. An area monitor on the wall watches a room for you.</nuc.book.page.7>
+  <nuc.book.title.8>Emergencies</nuc.book.title.8>
+  <nuc.book.page.8>FIRE: the 1MC calls the compartment. Masks on, extinguishers, close the doors. In the reactor room the suppression system takes over: see the next page.\n\nFLOODING: set material condition Zebra (close every watertight door), find the breach, weld, pump out.\n\nPUMPS LOST AT POWER: SCRAM at once. With trips bypassed, the fuel is damaged in about 6 seconds.\n\nBLACKOUT: if the turbine stops, the pumps run on batteries and the generator. Restart before they run dry.\n\nCORE DAMAGE: leave the reactor compartment. CIRCLE WILLIAM. Cool the core from outside. Keep everyone away while the dose rate is red.\n\nSEA FLOOD: the last resort. Opens the core to the sea: it cools at once and never restarts until the crew rebuilds it, and then only at 20 % until an outpost repairs it properly.\n\nBATTLE SHORT turns the trips off. Use it only when losing power would sink the sub sooner than the reactor would.</nuc.book.page.8>
+  <entityname.nuc_tongs>Fuel Tongs</entityname.nuc_tongs>
+  <entitydescription.nuc_tongs>Long-reach tongs. The only safe way to move a used canister: put it in their jaws and they hold it out in front of you.</entitydescription.nuc_tongs>
+  <entityname.nuc_ki>Potassium Iodide Tablets</entityname.nuc_ki>
+  <entitydescription.nuc_ki>Fills the thyroid with clean iodine, so breathed-in contamination does half the harm for a while. Useless against gamma.</entitydescription.nuc_ki>
+  <entityname.nuc_hazmat>NUC-3 Hazmat Coverall</entityname.nuc_hazmat>
+  <entitydescription.nuc_hazmat>PVC coverall, boots, gloves and a gas mask. With an oxygen tank it's sealed against dust and smoke. Takes some of the heat off a fire. No help against the core's gamma.</entitydescription.nuc_hazmat>
+  <entityname.nuc_hazmat_heavy>NUC-7 Liquidator Suit</entityname.nuc_hazmat_heavy>
+  <entitydescription.nuc_hazmat_heavy>Rubber coverall under a lead vest, with a full-face mask and air pack. Stops almost all dust, some gamma and most of a fire's heat, but it gets hot fast.</entitydescription.nuc_hazmat_heavy>
+  <entityname.nuc_hazmatheavyblueprint>Blueprint: NUC-7 Liquidator Suit</entityname.nuc_hazmatheavyblueprint>
+  <entitydescription.nuc_hazmatheavyblueprint>Read it to learn how to fabricate the NUC-7 liquidator suit.</entitydescription.nuc_hazmatheavyblueprint>
+  <afflictionname.nuc_heatstress>Heat stress</afflictionname.nuc_heatstress>
+  <afflictiondescription.nuc_heatstress>Sealed in a heavy rubber suit, the body can't shed its heat. Take the suit off or cool down under a decon shower.</afflictiondescription.nuc_heatstress>
+  <entityname.nuc_cask>Spent Fuel Cask</entityname.nuc_cask>
+  <entitydescription.nuc_cask>Lead-lined drum for eight canisters. Shields spent fuel, but doesn't cool it: a hot canister cooks the lining.</entitydescription.nuc_cask>
+  <entityname.nuc_radmonitor>Area Radiation Monitor</entityname.nuc_radmonitor>
+  <entityname.nuc_bridgepanel>Bridge Reactor Panel</entityname.nuc_bridgepanel>
+  <entitydescription.nuc_bridgepanel>The captain's reactor controls: SCRAM, fire suppression, vent dampers and the general alarm.</entitydescription.nuc_bridgepanel>
+  <entitydescription.nuc_radmonitor>Wall-mounted Geiger tube. Shows its room's dose rate, alarms over its setpoint, and puts both on wires.</entitydescription.nuc_radmonitor>
+  <entityname.nuc_agent_fm200>FM-200 Cylinder</entityname.nuc_agent_fm200>
+  <entitydescription.nuc_agent_fm200>Clean agent for the reactor's fire system. Puts the fire out and leaves the air breathable. The room won't catch again for a short while.</entitydescription.nuc_agent_fm200>
+  <entityname.nuc_agent_novec>Novec 1230 Cylinder</entityname.nuc_agent_novec>
+  <entitydescription.nuc_agent_novec>Newer clean agent for the reactor's fire system. Safer than FM-200, dearer and harder to find. Holds the room longer.</entitydescription.nuc_agent_novec>
+  <entityname.nuc_agent_co2>CO2 Cylinder</entityname.nuc_agent_co2>
+  <entitydescription.nuc_agent_co2>Cheap agent for the reactor's fire system. Smothers the fire by pushing the air out, along with anyone still inside.</entitydescription.nuc_agent_co2>
+  <entityname.nuc_agent_halon>Halon Cylinder</entityname.nuc_agent_halon>
+  <entitydescription.nuc_agent_halon>An old halon bottle from a wreck. Banned long ago, still works. Holds the room longest and never stings. Not sold anywhere.</entitydescription.nuc_agent_halon>
+  <afflictionname.nuc_ki>Potassium iodide</afflictionname.nuc_ki>
+  <afflictiondescription.nuc_ki>The thyroid is full of clean iodine: breathed-in contamination does half the harm.</afflictiondescription.nuc_ki>
+  <connection.nuc_rate_out>Dose rate out</connection.nuc_rate_out>
+  <connection.nuc_alarm_out>Alarm out</connection.nuc_alarm_out>
+  <nuc.book.title.9>Fire suppression</nuc.book.title.9>
+  <nuc.book.page.9>The reactor room has a fixed suppression system: two agent cylinders in the reactor's slots.\n\nAUTO RELEASE: after 10 seconds of fire the alarm sounds and a 30 second countdown starts. Get out, or press ABORT on the SWITCHBOARD if the fire is already out. You can also release it by hand.\n\nAGENTS:\nFM-200: puts the fire out; the air stays breathable, but a hot fire breaks a little of it into a gas that stings.\nNovec 1230: the same, newer and dearer, and it barely stings.\nCO2: puts the fire out by pushing the air out. Anyone left in the room suffocates.\nHalon: the best of the three, salvage only.\n\nEach release empties one cylinder. Replace them.</nuc.book.page.9>
+  <nuc.book.title.10>Contamination and Circle William</nuc.book.title.10>
+  <nuc.book.page.10>Failed or melted fuel, or a canister left hot in the open, leaks radioactive dust and gas into the room. Unlike the core's gamma it moves: through open doors and gaps, and through the air vents to every room on the sub. It halves in about 20 minutes.\n\nIT STICKS TO YOU: stand in it and some of it ends up on your skin and clothes (CONTAMINATED). It keeps dosing you and you spread it to every room you walk into. Wash it off in the decon booth, or have someone spray you.\n\nCIRCLE WILLIAM (VENT FLAPS on the SWITCHBOARD): shuts every air vent on the sub. Close the doors too and the dust stays where it is. Your crew still needs air, so open it again once the leak stops.\n\nPROTECTION: the NUC-3 coverall with an oxygen tank in it is sealed: a twentieth gets through. Off air, 30 %. The heavy NUC-7 liquidator suit lets 2 % through on air and 30 % off it, and takes a third off gamma, but you can only stand it for a few minutes. Suits collect the dust instead of your skin: wash them too. Potassium iodide tablets halve what you breathe in, for 20 minutes. Nothing else stops gamma: for that, use time, distance and shielding.\n\nCLEANING A ROOM: wear the sprayer pack (two soap water tanks and an air tank), hold the lance, aim and use it. Each second of spray washes 15 % of the room's contamination away, and anyone in the spray gets cleaner too.
+
+METAL FIRES: a canister left hot in the open for long, or a melted core, sets the metal itself burning. An ordinary extinguisher or the core's suppression only knocks the flames down; they come back a few seconds later. Water makes it worse. Only the Class D extinguisher (salt powder) crusts it over and puts it out.</nuc.book.page.10>
+  <nuc.pda.fuellow>PDA: reactor fuel at [percent] %. Load a fresh canister (REACTOR page).</nuc.pda.fuellow>
+  <nuc.pda.nochip>NO LINK CHIP\n\nPut a reactor link chip in the PDA's second slot to read the plant.</nuc.pda.nochip>
+  <entityname.nuc_geiger>Survey Radiometer</entityname.nuc_geiger>
+  <entitydescription.nuc_geiger>Geiger counter reading in roentgen per hour, with a range switch. If the needle pegs, switch up. Needs a battery cell.</entitydescription.nuc_geiger>
+  <entityname.nuc_pdachip>Reactor Link Chip</entityname.nuc_pdachip>
+  <entitydescription.nuc_pdachip>Goes in the reactor PDA's second slot. Links it to your sub's reactor.</entitydescription.nuc_pdachip>
+  <entityname.nuc_fuelbox>Fuel Box</entityname.nuc_fuelbox>
+  <entitydescription.nuc_fuelbox>Steel carry box for four fresh canisters. No shielding, no cooling: not for spent fuel.</entitydescription.nuc_fuelbox>
+  <entityname.nuc_coolchamber>Spent Fuel Cooling Chamber</entityname.nuc_coolchamber>
+  <entitydescription.nuc_coolchamber>Lead-lined water pool for four canisters. Shields them and cools a hot one quickly. Mount it with a wrench.</entitydescription.nuc_coolchamber>
+  <entityname.nuc_soapwater>Soap Water Canister</entityname.nuc_soapwater>
+  <entitydescription.nuc_soapwater>Decontamination solution for the decon booth and the sprayer pack.</entitydescription.nuc_soapwater>
+  <entityname.nuc_decon>Decon Booth</entityname.nuc_decon>
+  <entitydescription.nuc_decon>Walk-in shower frame. Set it up with a wrench, load soap water, step in and get washed.</entitydescription.nuc_decon>
+  <entityname.nuc_sprayer>Decon Lance</entityname.nuc_sprayer>
+  <entitydescription.nuc_sprayer>Hand piece of the sprayer pack. Aim and use it to wash contamination off a room and anyone in the spray.</entitydescription.nuc_sprayer>
+  <entityname.nuc_sprayerpack>Sprayer Pack</entityname.nuc_sprayerpack>
+  <entitydescription.nuc_sprayerpack>Back frame with two soap water tanks and an air tank. Wear it in the bag slot, spray with the decon lance.</entitydescription.nuc_sprayerpack>
+  <nuc.sprayer.nopack>Wear the sprayer pack</nuc.sprayer.nopack>
+  <entityname.nuc_classd>Class D Extinguisher</entityname.nuc_classd>
+  <entitydescription.nuc_classd>Salt powder for burning metal. The only thing that puts a metal fire out. Weak against ordinary fires.</entitydescription.nuc_classd>
+  <entityname.nuc_pblue>Prussian Blue Capsules</entityname.nuc_pblue>
+  <entitydescription.nuc_pblue>Binds radioactive caesium taken into the body so it leaves. Slowly brings radiation sickness down.</entitydescription.nuc_pblue>
+  <afflictionname.nuc_pblue>Prussian blue</afflictionname.nuc_pblue>
+  <afflictiondescription.nuc_pblue>Caesium is leaving the body faster: radiation sickness is slowly going down.</afflictiondescription.nuc_pblue>
+  <nuc.sprayer.hint>[AIM] + [USE] spray</nuc.sprayer.hint>
+  <nuc.itemmsg.wash>[[use]] Wash (soap: [washes] washes)</nuc.itemmsg.wash>
+  <nuc.itemmsg.nosoap>No soap: [[select]] open, put soap water in</nuc.itemmsg.nosoap>
+  <nuc.decon.nosoap>The decon booth needs a soap water canister.</nuc.decon.nosoap>
+  <afflictionname.nuc_contaminated>Contaminated</afflictionname.nuc_contaminated>
+  <afflictiondescription.nuc_contaminated>Radioactive dust on you keeps dosing you and spreads wherever you go. Wash it off.</afflictiondescription.nuc_contaminated>
+  <nuc.book.title.11>Spent fuel and cooling</nuc.book.title.11>
+  <nuc.book.page.11>A canister fresh out of a running core is too hot for air. Heat only leaves it through water.\n\nHEAT STATES (console CORE page, PDA DIAG app, and the canister's own glow):\nHOT (orange-white glow): never pull it.\nWARM (dull red glow): still too hot for air or the cask.\nSAFE TO PULL (no glow): handle it with tongs and box it.\n\nWHERE IT COOLS:\nIn the shut-down core with the pumps on: about 3.5 minutes from full power.\nIn the cooling chamber: under 2 minutes, fully shielded.\nIn air, a fuel box or a cabinet: half an hour, and while it's HOT the cladding fails and it CONTAMINATES the room.\nIn the lead cask: as slow as air, and a hot canister cooks the cask.\n\nCOLD IS NOT SAFE: a spent canister stays radioactive for good. Keep it in the cask or the cooling chamber, carry it with tongs, and take it to a deconstructor, which turns it into depleted fuel and lead.</nuc.book.page.11>
+  <nuc.book.title.12>Breeding, sounds and warnings</nuc.book.title.12>
+  <nuc.book.page.12>BREEDING: with the Breeder upgrade the reactor has two blanket slots around the core (REACTOR page, fuel strip). Craft a blanket canister at a fabricator: depleted uranium (2 depleted fuel, steel, lead) or thorium (2 thorium, steel, lead). Above 10 % power the core's spare neutrons turn it into fuel: depleted uranium into plutonium, thorium into thorium fuel. About 40 minutes at full power. Each blanket costs 600 pcm of the core's reactivity, so a weak or old core may not go critical with two in. A finished blanket comes out hot: treat it like spent fuel.\n\nSTART-UP SOUNDS: the turbine's breaker clunks shut, then you hear it run up over half a minute. The electrical hum only comes once the generator makes power. A trip opens the breaker and the turbine coasts down for about a minute.\n\nWARNINGS: during a start-up the advice line shows the steps (FUEL, PUMPS, CTR ROD, CRITICAL, 285 °C, TURBINE) and lights each one green when it's done. Overheated fuel gets 20 seconds of warning before the cladding breaks. A PDA with a link chip warns when the core's fuel falls below 20 % and 10 %.</nuc.book.page.12>
+  <entityname.nuc_fuel_leu>LEU Fuel Canister</entityname.nuc_fuel_leu>
+  <entitydescription.nuc_fuel_leu>Low-enriched uranium. The everyday fuel: cheap, forgiving, short-lived. Small boats run on it.</entitydescription.nuc_fuel_leu>
+  <entityname.nuc_fuel_haleu>HALEU Fuel Canister</entityname.nuc_fuel_haleu>
+  <entitydescription.nuc_fuel_haleu>High-assay LEU. About twice the power of LEU and a longer life, but the rods hold fewer of them.</entitydescription.nuc_fuel_haleu>
+  <entityname.nuc_fuel_heu>HEU Fuel Canister</entityname.nuc_fuel_heu>
+  <entitydescription.nuc_fuel_heu>Highly enriched naval fuel. One runs a big boat for a long time; the rods hold only one. Never stalls after a trip.</entitydescription.nuc_fuel_heu>
+  <entityname.nuc_fuel_mox>MOX Fuel Canister</entityname.nuc_fuel_mox>
+  <entitydescription.nuc_fuel_mox>Plutonium mixed into depleted uranium. Long-lived and gentle on xenon.</entitydescription.nuc_fuel_mox>
+  <entityname.nuc_fuel_thmox>Th-MOX Fuel Canister</entityname.nuc_fuel_thmox>
+  <entitydescription.nuc_fuel_thmox>Plutonium in thorium. Long-lived, steady, a little stronger than MOX.</entitydescription.nuc_fuel_thmox>
+  <entityname.nuc_fuel_fumox>Fu-MOX Fuel Canister</entityname.nuc_fuel_fumox>
+  <entitydescription.nuc_fuel_fumox>Plutonium in fulgurium. Strong and hot; the rods hold fewer.</entitydescription.nuc_fuel_fumox>
+  <entityname.nuc_blanket_du>Depleted Uranium Blanket Canister</entityname.nuc_blanket_du>
+  <entitydescription.nuc_blanket_du>Depleted uranium for the breeder blanket. Beside a running core it slowly breeds plutonium. Comes out hot.</entitydescription.nuc_blanket_du>
+  <entityname.nuc_blanket_bred>Bred Blanket Canister</entityname.nuc_blanket_bred>
+  <entitydescription.nuc_blanket_bred>A blanket full of bred plutonium. Deconstruct it for the plutonium.</entitydescription.nuc_blanket_bred>
+  <entityname.nuc_wgu>Weapons-Grade Canister</entityname.nuc_wgu>
+  <entitydescription.nuc_wgu>Hot, highly enriched fuel for nuclear guns, shells and suits. Doses whoever carries it and wears out in storage, so use it.</entitydescription.nuc_wgu>
+  <entityname.nuc_plutonium>Plutonium</entityname.nuc_plutonium>
+  <entitydescription.nuc_plutonium>A sealed lead pot of plutonium. For MOX fuel. Its dust is dangerous to breathe.</entitydescription.nuc_plutonium>
+  <entityname.nuc_moxblueprint>Blueprint: MOX Fuel</entityname.nuc_moxblueprint>
+  <entitydescription.nuc_moxblueprint>Read it to learn how to fabricate MOX fuel.</entitydescription.nuc_moxblueprint>
+  <entityname.nuc_thmoxblueprint>Blueprint: Th-MOX Fuel</entityname.nuc_thmoxblueprint>
+  <entitydescription.nuc_thmoxblueprint>Read it to learn how to fabricate Th-MOX fuel.</entitydescription.nuc_thmoxblueprint>
+  <entityname.nuc_fumoxblueprint>Blueprint: Fu-MOX Fuel</entityname.nuc_fumoxblueprint>
+  <entitydescription.nuc_fumoxblueprint>Read it to learn how to fabricate Fu-MOX fuel.</entitydescription.nuc_fumoxblueprint>
+  <entityname.nuc_heavywater>Heavy Water Canister</entityname.nuc_heavywater>
+  <entitydescription.nuc_heavywater>Heavy water for the reactor's heavy water slots. Research outposts buy it back.</entitydescription.nuc_heavywater>
+  <entityname.nuc_cleaner>Reactor Cleaner</entityname.nuc_cleaner>
+  <entitydescription.nuc_cleaner>Caustic soda for a coolant loop with ballast flora in it. Hold it at the reactor and use it, then exchange the coolant.</entitydescription.nuc_cleaner>
+  <entityname.nuc_cartridge>Coolant Cleanup Cartridge</entityname.nuc_cartridge>
+  <entitydescription.nuc_cartridge>Filters the coolant of stronger fuels. Hold it at the reactor and use it; the old one comes out.</entitydescription.nuc_cartridge>
+  <entityname.nuc_cartridge_spent>Spent Cleanup Cartridge</entityname.nuc_cartridge_spent>
+  <entitydescription.nuc_cartridge_spent>Full of what it filtered out. Radioactive: keep it in the cask.</entitydescription.nuc_cartridge_spent>
+  <entityname.nuc_part_bearing>Ball Bearing</entityname.nuc_part_bearing>
+  <entitydescription.nuc_part_bearing>Spare part. For pump and turbine bearings. Hold it at the reactor and use it when a work order asks for it.</entitydescription.nuc_part_bearing>
+  <entityname.nuc_part_bearing_broken>Broken Ball Bearing</entityname.nuc_part_bearing_broken>
+  <entitydescription.nuc_part_bearing_broken>Worn out or ruined. The deconstructor gets some of it back.</entitydescription.nuc_part_bearing_broken>
+  <entityname.nuc_part_impeller>Pump Impeller</entityname.nuc_part_impeller>
+  <entitydescription.nuc_part_impeller>Spare part. For a worn coolant pump. Hold it at the reactor and use it when a work order asks for it.</entitydescription.nuc_part_impeller>
+  <entityname.nuc_part_impeller_broken>Broken Pump Impeller</entityname.nuc_part_impeller_broken>
+  <entitydescription.nuc_part_impeller_broken>Worn out or ruined. The deconstructor gets some of it back.</entitydescription.nuc_part_impeller_broken>
+  <entityname.nuc_part_sealant>Steam Pipe Sealant</entityname.nuc_part_sealant>
+  <entitydescription.nuc_part_sealant>Spare part. For leaky condenser and steam joints. Hold it at the reactor and use it when a work order asks for it.</entitydescription.nuc_part_sealant>
+  <entityname.nuc_part_sealant_broken>Broken Steam Pipe Sealant</entityname.nuc_part_sealant_broken>
+  <entitydescription.nuc_part_sealant_broken>Worn out or ruined. The deconstructor gets some of it back.</entitydescription.nuc_part_sealant_broken>
+  <entityname.nuc_part_descaler>Descaling Compound</entityname.nuc_part_descaler>
+  <entitydescription.nuc_part_descaler>Spare part. For a fouled steam generator. Hold it at the reactor and use it when a work order asks for it.</entitydescription.nuc_part_descaler>
+  <entityname.nuc_part_descaler_broken>Broken Descaling Compound</entityname.nuc_part_descaler_broken>
+  <entitydescription.nuc_part_descaler_broken>Worn out or ruined. The deconstructor gets some of it back.</entitydescription.nuc_part_descaler_broken>
+  <entityname.nuc_part_servo>Governor Servo Valve</entityname.nuc_part_servo>
+  <entitydescription.nuc_part_servo>Spare part. For a hunting turbine governor. Hold it at the reactor and use it when a work order asks for it.</entitydescription.nuc_part_servo>
+  <entityname.nuc_part_servo_broken>Broken Governor Servo Valve</entityname.nuc_part_servo_broken>
+  <entitydescription.nuc_part_servo_broken>Worn out or ruined. The deconstructor gets some of it back.</entitydescription.nuc_part_servo_broken>
+  <entityname.nuc_part_sensorhead>Sensor Head</entityname.nuc_part_sensorhead>
+  <entitydescription.nuc_part_sensorhead>Spare part. For a dead temperature channel. Hold it at the reactor and use it when a work order asks for it.</entitydescription.nuc_part_sensorhead>
+  <entityname.nuc_part_sensorhead_broken>Broken Sensor Head</entityname.nuc_part_sensorhead_broken>
+  <entitydescription.nuc_part_sensorhead_broken>Worn out or ruined. The deconstructor gets some of it back.</entitydescription.nuc_part_sensorhead_broken>
+  <entityname.nuc_zndtpa>Zn-DTPA Injection</entityname.nuc_zndtpa>
+  <entitydescription.nuc_zndtpa>Binds plutonium taken into the body so it leaves. Does nothing against gamma.</entitydescription.nuc_zndtpa>
+  <entityname.nuc_dosimeter>Dosimeter Badge</entityname.nuc_dosimeter>
+  <entitydescription.nuc_dosimeter>Adds up your dose. Click to read it; it beeps past a deadly dose. A medic can clear it.</entitydescription.nuc_dosimeter>
+  <entityname.nuc_wipes>Decon Wipes</entityname.nuc_wipes>
+  <entitydescription.nuc_wipes>A pack of ten. Each takes some of the dust off one person, without a booth, and leaves a used wipe.</entitydescription.nuc_wipes>
+  <entityname.nuc_usedwipe>Used Decon Wipe</entityname.nuc_usedwipe>
+  <entitydescription.nuc_usedwipe>Dirty. Waste bag, cask or deconstructor.</entitydescription.nuc_usedwipe>
+  <entityname.nuc_wastebag>Radioactive Waste Bag</entityname.nuc_wastebag>
+  <entitydescription.nuc_wastebag>Holds six dirty things and keeps their dust in. Research outposts buy a full one.</entitydescription.nuc_wastebag>
+  <entityname.nuc_alphaprobe>Alpha Probe</entityname.nuc_alphaprobe>
+  <entitydescription.nuc_alphaprobe>Reads plutonium dust on the floor, which a radiometer can't see. Click to read the room.</entitydescription.nuc_alphaprobe>
+  <entityname.nuc_samplekit>Coolant Sample Kit</entityname.nuc_samplekit>
+  <entitydescription.nuc_samplekit>Hold it at the reactor to draw a sample: dirt, activity, growth and tritium. Ten samples.</entitydescription.nuc_samplekit>
+  <entityname.nuc_rtg>RTG Cell</entityname.nuc_rtg>
+  <entitydescription.nuc_rtg>A battery cell that never runs down. In a charging dock it feeds the grid. A little radioactive.</entitydescription.nuc_rtg>
+  <entityname.nuc_d2ostill>Heavy Water Still</entityname.nuc_d2ostill>
+  <entitydescription.nuc_d2ostill>Slowly makes heavy water from seawater. Needs a lot of power. Mount it with a wrench and wire it.</entitydescription.nuc_d2ostill>
+  <afflictionname.nuc_fatigue>Radiation fatigue</afflictionname.nuc_fatigue>
+  <afflictiondescription.nuc_fatigue>Tired, slow and queasy. An early sign of a large dose.</afflictiondescription.nuc_fatigue>
+  <afflictionname.nuc_int_iodine>Internal iodine</afflictionname.nuc_int_iodine>
+  <afflictiondescription.nuc_int_iodine>Radioactive iodine breathed in, settling in the thyroid. It passes on its own; potassium iodide beforehand stops it.</afflictiondescription.nuc_int_iodine>
+  <afflictionname.nuc_int_caesium>Internal caesium</afflictionname.nuc_int_caesium>
+  <afflictiondescription.nuc_int_caesium>Radioactive caesium taken in. It keeps dosing the body until Prussian blue clears it.</afflictiondescription.nuc_int_caesium>
+  <afflictionname.nuc_int_plutonium>Internal plutonium</afflictionname.nuc_int_plutonium>
+  <afflictiondescription.nuc_int_plutonium>Plutonium dust breathed in. It stays and keeps dosing the body until Zn-DTPA clears it.</afflictiondescription.nuc_int_plutonium>
+  <afflictionname.nuc_int_tritium>Internal tritium</afflictionname.nuc_int_tritium>
+  <afflictiondescription.nuc_int_tritium>Tritium from a heavy water leak. Mild, and it passes on its own.</afflictiondescription.nuc_int_tritium>
+  <afflictionname.nuc_betaburn>Beta burn</afflictionname.nuc_betaburn>
+  <afflictiondescription.nuc_betaburn>Radioactive dust left on the skin has burned it. Wash the dust off; treat it like a burn.</afflictiondescription.nuc_betaburn>
+  <afflictionname.nuc_zndtpa>Zn-DTPA</afflictionname.nuc_zndtpa>
+  <afflictiondescription.nuc_zndtpa>Plutonium in the body is being bound and passed.</afflictiondescription.nuc_zndtpa>
+  <entityname.nuc_suitlocker>Hazmat Suit Locker</entityname.nuc_suitlocker>
+  <entitydescription.nuc_suitlocker>Holds one hazmat suit and tops up its yellow air bottle.</entitydescription.nuc_suitlocker>
+  <entityname.nuc_hazmatshelf>Hazmat Bottle Shelf</entityname.nuc_hazmatshelf>
+  <entitydescription.nuc_hazmatshelf>Holds three yellow air bottles and keeps them full.</entitydescription.nuc_hazmatshelf>
+  <entityname.nuc_oxygentank>Hazmat Air Bottle</entityname.nuc_oxygentank>
+  <entitydescription.nuc_oxygentank>Lead-collared air bottle. Fits hazmat suits only. The suit locker refills it.</entitydescription.nuc_oxygentank>
+  <entityname.nuc_diesel>Diesel Can</entityname.nuc_diesel>
+  <entitydescription.nuc_diesel>Fuel for the reactor's emergency generator. One can runs it for about six minutes. Empty, it's scrap.</entitydescription.nuc_diesel>
+  <entityname.nuc_spraybottle>Decon Spray Bottle</entityname.nuc_spraybottle>
+  <entitydescription.nuc_spraybottle>Concentrated soap. Each squirt takes a good part of the dust off skin and suit. Five squirts.</entitydescription.nuc_spraybottle>
+  <entityname.nuc_dustmask>Dust Mask</entityname.nuc_dustmask>
+  <entitydescription.nuc_dustmask>Keeps fallout dust out of your lungs. Gives no air.</entitydescription.nuc_dustmask>
+  <entityname.nuc_radioprotector>Radioprotector</entityname.nuc_radioprotector>
+  <entitydescription.nuc_radioprotector>One shot halves the harm from gamma for about ten minutes. Works best under a suit.</entitydescription.nuc_radioprotector>
+  <afflictionname.nuc_radioprotect>Radioprotector</afflictionname.nuc_radioprotect>
+  <afflictiondescription.nuc_radioprotect>Gamma does half the harm for now.</afflictiondescription.nuc_radioprotect>
+  <override>
+    <tutorial.campaign.objective_supplies_fuelrods>Reactor fuel</tutorial.campaign.objective_supplies_fuelrods>
+    <tutorial.campaign.objective_restock_fuel>Reactor fuel</tutorial.campaign.objective_restock_fuel>
+    <tutorial.campaign.introduction.conversation_3>“We'll need some supplies for our first voyage. Reactor fuel is a must, without it I cannot keep our submarine powered. We should make sure we have some spare canisters. Welding Fuel, too, as without it we have no way to patch hull damage. Of course, let's try to avoid hull damage, but just in case.\nI'll transfer my last savings to the shared bank account to contribute.”</tutorial.campaign.introduction.conversation_3>
+  </override>
+</infotexts>

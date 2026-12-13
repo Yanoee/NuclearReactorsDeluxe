@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Our fuel canisters (design/42). Each fuel carries a set power per canister and the rods are made for a set number of
+     them (NucReactor.Specs). LEU and HALEU anyone can press; HEU only comes from outposts; the MOX kinds need a blueprint and
+     plutonium. Column i of fuel.png is fuel i; the row below is the pellet glow, shown while there is fuel left; rows three
+     and four glow warm (heat over 0.15) and hot (over 0.5). -->
+<Items>
+  <Item name="" identifier="nuc_fuel_leu" category="Fuel" tags="smallitem,nuc_fuel,reactorfuel" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer primary="reactorcab,outpostreactorcab" />
+    <Price baseprice="196" displaynonempty="true" minavailable="1">
+      <Price storeidentifier="merchantoutpost" />
+      <Price storeidentifier="merchantcity" />
+      <Price storeidentifier="merchantresearch" />
+      <Price storeidentifier="merchantmilitary" />
+      <Price storeidentifier="merchantmine" />
+      <Price storeidentifier="merchantengineering" />
+      <Price storeidentifier="merchanttutorial" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="30">
+      <RequiredSkill identifier="electrical" level="25" />
+      <RequiredItem identifier="uranium" amount="2" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="lead" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="steel" />
+      <Item identifier="uranium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Fuel/fuel_icons.png" sourcerect="0,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="0,0,40,104" depth="0.55" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="0,104,40,104" depth="0.549" origin="0.5,0.5">
+      <IsActiveConditional condition="gt 1" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="0,208,40,104" depth="0.548" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="0,312,40,104" depth="0.547" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </DecorativeSprite>
+    <LightComponent range="90" lightcolor="255,60,20,150" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </LightComponent>
+    <LightComponent range="200" lightcolor="255,150,50,220" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false" pulsefrequency="0.5" pulseamount="0.25">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </LightComponent>
+    <Body radius="18" height="68" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <Quality />
+    <NucFuel />
+  </Item>
+
+  <Item name="" identifier="nuc_fuel_haleu" category="Fuel" tags="smallitem,nuc_fuel,reactorfuel" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer primary="reactorcab,outpostreactorcab" />
+    <PreferredContainer secondary="wreckreactorcab,abandonedreactorcab,piratereactorcab" amount="1" spawnprobability="0.3" />
+    <Price baseprice="420" minavailable="1" displaynonempty="true" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="45">
+      <RequiredSkill identifier="electrical" level="40" />
+      <RequiredItem identifier="uranium" amount="2" />
+      <RequiredItem identifier="sulphuricacid" />
+      <RequiredItem identifier="magnesium" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="steel" />
+      <Item identifier="uranium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Fuel/fuel_icons.png" sourcerect="64,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="40,0,40,104" depth="0.55" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="40,104,40,104" depth="0.549" origin="0.5,0.5">
+      <IsActiveConditional condition="gt 1" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="40,208,40,104" depth="0.548" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="40,312,40,104" depth="0.547" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </DecorativeSprite>
+    <LightComponent range="90" lightcolor="255,60,20,150" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </LightComponent>
+    <LightComponent range="200" lightcolor="255,150,50,220" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false" pulsefrequency="0.5" pulseamount="0.25">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </LightComponent>
+    <Body radius="18" height="68" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <Quality />
+    <NucFuel />
+  </Item>
+
+  <Item name="" identifier="nuc_fuel_heu" category="Fuel" tags="smallitem,nuc_fuel,reactorfuel" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer secondary="outpostreactorcab" amount="1" spawnprobability="0.25" />
+    <PreferredContainer secondary="wreckreactorcab,piratereactorcab" amount="1" spawnprobability="0.1" minleveldifficulty="40" />
+    <Price baseprice="1100" minavailable="1" displaynonempty="true" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+    </Price>
+    <Deconstruct time="20">
+      <Item identifier="steel" />
+      <Item identifier="uranium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Fuel/fuel_icons.png" sourcerect="128,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="80,0,40,104" depth="0.55" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="80,104,40,104" depth="0.549" origin="0.5,0.5">
+      <IsActiveConditional condition="gt 1" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="80,208,40,104" depth="0.548" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="80,312,40,104" depth="0.547" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </DecorativeSprite>
+    <LightComponent range="90" lightcolor="255,60,20,150" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </LightComponent>
+    <LightComponent range="200" lightcolor="255,150,50,220" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false" pulsefrequency="0.5" pulseamount="0.25">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </LightComponent>
+    <Body radius="18" height="68" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <Quality />
+    <NucFuel />
+  </Item>
+
+  <Item name="" identifier="nuc_fuel_mox" category="Fuel" tags="smallitem,nuc_fuel,reactorfuel" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer primary="reactorcab,outpostreactorcab" />
+    <Price baseprice="650" minavailable="1" displaynonempty="true" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="50" requiresrecipe="true">
+      <RequiredSkill identifier="electrical" level="50" />
+      <RequiredItem identifier="nuc_plutonium" />
+      <RequiredItem identifier="nuc_fuel_spent" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="steel" />
+      <Item identifier="nuc_plutonium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Fuel/fuel_icons.png" sourcerect="192,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="120,0,40,104" depth="0.55" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="120,104,40,104" depth="0.549" origin="0.5,0.5">
+      <IsActiveConditional condition="gt 1" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="120,208,40,104" depth="0.548" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="120,312,40,104" depth="0.547" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </DecorativeSprite>
+    <LightComponent range="90" lightcolor="255,60,20,150" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </LightComponent>
+    <LightComponent range="200" lightcolor="255,150,50,220" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false" pulsefrequency="0.5" pulseamount="0.25">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </LightComponent>
+    <Body radius="18" height="68" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <Quality />
+    <NucFuel />
+  </Item>
+
+  <Item name="" identifier="nuc_fuel_thmox" category="Fuel" tags="smallitem,nuc_fuel,reactorfuel" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer primary="reactorcab,outpostreactorcab" />
+    <Price baseprice="700" sold="false" displaynonempty="true" />
+    <Fabricate suitablefabricators="fabricator" requiredtime="50" requiresrecipe="true">
+      <RequiredSkill identifier="electrical" level="55" />
+      <RequiredItem identifier="nuc_plutonium" />
+      <RequiredItem identifier="thorium" amount="2" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="steel" />
+      <Item identifier="thorium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Fuel/fuel_icons.png" sourcerect="256,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="160,0,40,104" depth="0.55" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="160,104,40,104" depth="0.549" origin="0.5,0.5">
+      <IsActiveConditional condition="gt 1" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="160,208,40,104" depth="0.548" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="160,312,40,104" depth="0.547" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </DecorativeSprite>
+    <LightComponent range="90" lightcolor="255,60,20,150" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </LightComponent>
+    <LightComponent range="200" lightcolor="255,150,50,220" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false" pulsefrequency="0.5" pulseamount="0.25">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </LightComponent>
+    <Body radius="18" height="68" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <Quality />
+    <NucFuel />
+  </Item>
+
+  <Item name="" identifier="nuc_fuel_fumox" category="Fuel" tags="smallitem,nuc_fuel,reactorfuel" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer primary="reactorcab,outpostreactorcab" />
+    <Price baseprice="800" sold="false" displaynonempty="true" />
+    <Fabricate suitablefabricators="fabricator" requiredtime="50" requiresrecipe="true">
+      <RequiredSkill identifier="electrical" level="60" />
+      <RequiredItem identifier="nuc_plutonium" amount="2" />
+      <RequiredItem identifier="fulgurium" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="steel" />
+      <Item identifier="fulgurium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Fuel/fuel_icons.png" sourcerect="320,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="200,0,40,104" depth="0.55" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="200,104,40,104" depth="0.549" origin="0.5,0.5">
+      <IsActiveConditional condition="gt 1" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="200,208,40,104" depth="0.548" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="200,312,40,104" depth="0.547" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </DecorativeSprite>
+    <LightComponent range="90" lightcolor="255,60,20,150" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </LightComponent>
+    <LightComponent range="200" lightcolor="255,150,50,220" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false" pulsefrequency="0.5" pulseamount="0.25">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </LightComponent>
+    <Body radius="18" height="68" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <Quality />
+    <NucFuel />
+  </Item>
+
+  <!-- A canister burnt to the end (design/33). Not fuel any more and still hot with fission products: keep it in the cask
+       or the cooling chamber, or it dirties the boat. Only research outposts take it off your hands. Deconstructed it gives
+       back its depleted uranium. -->
+  <Item name="" identifier="nuc_fuel_spent" category="Fuel" tags="smallitem,nuc_spent" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy" allowsellingwhenbroken="true">
+    <PreferredContainer primary="nuc_cask,nuc_coolchamber" />
+    <Price baseprice="150" sold="false" canbespecial="false">
+      <Price storeidentifier="merchantresearch" />
+    </Price>
+    <Deconstruct time="30">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Fuel/spent.png" sourcerect="48,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Fuel/spent.png" sourcerect="0,0,40,104" depth="0.55" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="0,208,40,104" depth="0.548" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="0,312,40,104" depth="0.547" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </DecorativeSprite>
+    <LightComponent range="90" lightcolor="255,60,20,150" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </LightComponent>
+    <Body radius="18" height="68" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucFuel />
+  </Item>
+
+  <!-- Breeder blanket (design/25, 42): depleted uranium for the two blanket slots (Breeder upgrade). Beside a running core
+       it slowly turns into a bred blanket, which the deconstructor splits into plutonium. Condition is what's left to breed. -->
+  <Item name="" identifier="nuc_blanket_du" category="Fuel" tags="smallitem,nuc_blanket" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <Price baseprice="200" sold="false">
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="40">
+      <RequiredSkill identifier="electrical" level="45" />
+      <RequiredItem identifier="nuc_fuel_spent" amount="2" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="lead" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="steel" />
+      <Item identifier="lead" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Fuel/fuel_icons.png" sourcerect="384,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="240,0,40,104" depth="0.55" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="240,208,40,104" depth="0.548" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="240,312,40,104" depth="0.547" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </DecorativeSprite>
+    <LightComponent range="90" lightcolor="255,60,20,150" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </LightComponent>
+    <Body radius="18" height="68" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucFuel />
+  </Item>
+  <Item name="" identifier="nuc_blanket_bred" category="Fuel" tags="smallitem,nuc_blanket_bred" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer primary="nuc_cask" />
+    <Price baseprice="500" sold="false" />
+    <Deconstruct time="40">
+      <Item identifier="nuc_plutonium" />
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Fuel/fuel_icons.png" sourcerect="448,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="280,0,40,104" depth="0.55" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="280,208,40,104" depth="0.548" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="280,312,40,104" depth="0.547" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </DecorativeSprite>
+    <LightComponent range="90" lightcolor="255,60,20,150" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </LightComponent>
+    <LightComponent range="200" lightcolor="255,150,50,220" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false" pulsefrequency="0.5" pulseamount="0.25">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </LightComponent>
+    <Body radius="18" height="68" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucFuel />
+  </Item>
+
+  <!-- Weapons-grade canister (design/42): what the nuclear shell, the nuclear depth charge, the nuclear gun and the PUCS run
+     on. Too hot to keep: it doses whoever carries it and loses a little every minute, so it has to be used. Our reactor
+     doesn't take it. -->
+  <Item name="" identifier="nuc_wgu" category="Fuel" tags="smallitem,reactorfuel,divingsuitfuel,nuc_wgu" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer secondary="nucleargun" minamount="1" maxamount="1" spawnprobability="1" />
+    <Price baseprice="250" minavailable="1" displaynonempty="true" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="30">
+      <RequiredSkill identifier="electrical" level="25" />
+      <RequiredItem identifier="uranium" amount="2" />
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="lead" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="steel" />
+      <Item identifier="uranium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Fuel/fuel_icons.png" sourcerect="512,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="320,0,40,104" depth="0.55" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="320,104,40,104" depth="0.549" origin="0.5,0.5">
+      <IsActiveConditional condition="gt 1" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="320,208,40,104" depth="0.548" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </DecorativeSprite>
+    <DecorativeSprite texture="%ModDir%/Content/Items/Fuel/fuel.png" sourcerect="320,312,40,104" depth="0.547" origin="0.5,0.5">
+      <IsActiveConditional targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </DecorativeSprite>
+    <LightComponent range="90" lightcolor="255,60,20,150" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.15" />
+    </LightComponent>
+    <LightComponent range="200" lightcolor="255,150,50,220" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false" pulsefrequency="0.5" pulseamount="0.25">
+      <IsActive targetitemcomponent="NucFuel" heat="gt 0.5" />
+    </LightComponent>
+    <Body radius="18" height="68" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <NucFuel baseactivity="0.0005" decayperminute="1" />
+  </Item>
+
+</Items>

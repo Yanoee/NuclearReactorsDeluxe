@@ -1,0 +1,166 @@
+using Barotrauma;
+using Barotrauma.Items.Components;
+using HarmonyLib;
+using ReactorSim;
+
+namespace NuclearReactorsDeluxe;
+
+// design/48 B8: bots and used fuel. Used canisters are off limits to bots (NucFuel tags them) with two exceptions, both done
+// with the tongs and ending in the cask:
+// - the operator at the console changes a burnt-out canister by the book, without a scram: it fetches a fresh canister and
+//   the tongs, sets MAINT, pulls the dead one into the tongs, loads the fresh one and carries the dead one to the cask.
+//   No fresh fuel, no tongs or no cask with room: it says so and leaves the dead one in the core, where it does no harm;
+// - a bot ordered to clean up, carrying tongs, casks loose used canisters once they have cooled.
+public class NucBotRefuel : AIObjective
+{
+    public override Identifier Identifier { get; set; } = "nuc refuel".ToIdentifier();
+
+    readonly NucReactor? reactor;  // null: a clean-up job
+    readonly Item dead;
+    Item? cask;
+    bool done;
+    AIObjectiveGetItem? getFuel, getTongs;
+    AIObjectiveGoTo? goTo;
+
+    public NucBotRefuel(Character bot, AIObjectiveManager manager, NucReactor? reactor, Item dead) : base(bot, manager, 1f)
+    {
+        this.reactor = reactor;
+        this.dead = dead;
+    }
+
+    protected override bool CheckObjectiveState() => done;
+
+    protected override float GetPriority() => Priority = AIObjectiveManager.LowestOrderPriority - 1;
+
+    Item? Owned(Func<Item, bool> what) => character.Inventory.FindItem(what, recursive: true);
+
+    bool Fresh(Item i) => i.HasTag("nuc_fuel".ToIdentifier()) && i.GetComponent<NucFuel>() is { Fissioned: false, Reactor: null } &&
+        NucReactor.LicenceFor(i) <= reactor!.FuelLicence;
+
+    static bool IsTongs(Item i) => i.GetComponent<NucTongs>() != null;
+
+    void GiveUp(string why)
+    {
+        character.Speak(why, identifier: "nuc_refuel".ToIdentifier(), minDurationBetweenSimilar: 60f);
+        if (reactor != null) { reactor.BotRefuelAt = Timing.TotalTime; }
+        Abandon = true;
+    }
+
+    // Walk up to it; true once it is in reach.
+    bool Reach(Item target, string fail)
+    {
+        if (character.CanInteractWith(target, out _, checkLinked: false)) { return true; }
+        TryAddSubObjective(ref goTo, () => new AIObjectiveGoTo(target, character, objectiveManager, minimumCloseEnoughDistance: 50f),
+            onAbandon: () => GiveUp(fail), onCompleted: () => RemoveSubObjective(ref goTo));
+        return false;
+    }
+
+    // The empty tongs into a hand.
+    Item? TongsInHand()
+    {
+        Item tongs = Owned(IsTongs)!;
+        if (!character.HeldItems.Contains(tongs)) { character.Inventory.TryPutItem(tongs, character, [InvSlotType.RightHand, InvSlotType.LeftHand]); }
+        if (character.HeldItems.Contains(tongs)) { return tongs; }
+        GiveUp("My hands are full.");
+        return null;
+    }
+
+    protected override void Act(float deltaTime)
+    {
+        if (dead.Removed || dead.Container is Item c && c.HasTag("nuc_cask".ToIdentifier())) { done = true; return; }
+        if (dead.Container is not Item jaws || !IsTongs(jaws) || jaws.GetRootInventoryOwner() != character)
+        {
+            if (reactor == null) { PickUp(); } else { Swap(); }
+            return;
+        }
+
+        // The used canister rides in the tongs to the cask.
+        if (cask == null || cask.Removed || cask.Condition <= 10f || cask.OwnInventory?.CanBePut(dead) != true)
+        {
+            cask = NucReactor.CaskFor(dead, character.WorldPosition);
+            goTo = null;
+            if (cask == null) { GiveUp("The cask is full."); return; }
+        }
+        if (!Reach(cask, "I can't reach the cask.")) { return; }
+        cask.OwnInventory.TryPutItem(dead, character);
+        done = dead.Container == cask;
+    }
+
+    void Swap()
+    {
+        if (dead.Container != reactor!.Item || dead.Condition > 0f) { done = true; return; }
+        if (Owned(Fresh) == null)
+        {
+            TryAddSubObjective(ref getFuel, () => new AIObjectiveGetItem(character, "nuc_fuel".ToIdentifier(), objectiveManager, equip: false)
+            {
+                ItemFilter = Fresh,
+                GetItemPriority = i => NucReactor.FuelOf(i) == NucReactor.FuelOf(dead) ? 1f : 0.5f,
+                AllowToFindDivingGear = false,
+            }, onAbandon: () => GiveUp("We're out of fuel. The dead canister stays in the core."));
+            return;
+        }
+        if (!GetTongs() || !Reach(reactor.Item, "I can't get back to the reactor.") || reactor.Plant is not Plant p) { return; }
+        cask = NucReactor.CaskFor(dead, character.WorldPosition);
+        if (cask == null) { GiveUp("No cask with room. The dead canister stays in the core."); return; }
+        if (p.MaintLeft <= 0 && p.MaintCooldown > 0) { return; }  // wait for MAINT to come back
+        Item fresh = Owned(Fresh)!;
+        if (TongsInHand() is not Item tongs) { return; }
+        if (p.MaintLeft <= 0)
+        {
+            p.MaintLeft = 30;
+            reactor.Log($"MAINT ON BY {character.Name.ToUpperInvariant()}: 30 S");
+        }
+        int slot = reactor.Item.OwnInventory.FindIndex(dead);
+        dead.Drop(character);
+        reactor.Item.OwnInventory.TryPutItem(fresh, slot, false, false, character);
+        tongs.OwnInventory?.TryPutItem(dead, character);
+        reactor.BotMaintOff = 2f;
+        reactor.Log($"FUEL CHANGED BY {character.Name.ToUpperInvariant()}: DEAD CANISTER TO THE CASK");
+    }
+
+    void PickUp()
+    {
+        if (!Loose(dead)) { Abandon = true; return; }
+        if (!GetTongs() || !Reach(dead.GetRootInventoryOwner() as Item ?? dead, "I can't reach that canister.")) { return; }
+        TongsInHand()?.OwnInventory?.TryPutItem(dead, character);
+    }
+
+    bool GetTongs()
+    {
+        if (Owned(IsTongs) != null) { return true; }
+        TryAddSubObjective(ref getTongs, () => new AIObjectiveGetItem(character, "nuc_tongs".ToIdentifier(), objectiveManager, equip: false)
+        {
+            AllowToFindDivingGear = false,
+        }, onAbandon: () => GiveUp("No fuel tongs. I'm not touching that canister."));
+        return false;
+    }
+
+    // Used fuel left where it fouls the boat, cool enough to carry.
+    static bool Loose(Item i) => i.GetComponent<NucFuel>() is { Fissioned: true, Shielded: false } f && f.Heat < NucFuel.SafeHeat &&
+        i.GetRootInventoryOwner() is not Character;
+
+    // The clean-up order: used canisters only for a bot with tongs, only when there's a cask with room, and never on its own.
+    [HarmonyPatch(typeof(AIObjectiveCleanupItems), "IsValidTarget", [typeof(Item)])]
+    static class CleanUpUsedFuel
+    {
+        static void Postfix(AIObjectiveCleanupItems __instance, Item target, ref bool __result)
+        {
+            if (target.GetComponent<NucFuel>() is not { Fissioned: true }) { return; }
+            Character bot = __instance.character;
+            bool started = __instance.Objectives.ContainsKey(target) && target.Container?.HasTag("nuc_cask".ToIdentifier()) != true;
+            __result = started || __instance.objectiveManager.IsOrder(__instance) && Loose(target) &&
+                bot.Inventory.FindItem(IsTongs, recursive: true) != null && NucReactor.CaskFor(target, bot.WorldPosition) != null;
+        }
+    }
+
+    [HarmonyPatch(typeof(AIObjectiveCleanupItems), "ObjectiveConstructor")]
+    static class CaskIt
+    {
+        static bool Prefix(AIObjectiveCleanupItems __instance, Item item, ref AIObjective __result)
+        {
+            if (item.GetComponent<NucFuel>() is not { Fissioned: true }) { return true; }
+            __result = new NucBotRefuel(__instance.character, __instance.objectiveManager, null, item);
+            return false;
+        }
+    }
+}

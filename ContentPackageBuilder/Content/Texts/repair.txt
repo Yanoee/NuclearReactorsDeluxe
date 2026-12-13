@@ -1,0 +1,123 @@
+// One of the five crew books (design/52). NucHandbookGui.cs lays it out on square pages.
+// # chapter (gets a thumb tab)   ## heading (goes in the index)   - bullet   1. step   [ ] tick box   [x] ticked box
+// !! warning box   >> biro note   ~~ pencil note   (( circled red note   -> biro note with an arrow to the line above
+// ** yellow highlighter   ++ pink highlighter   __ underlined   $ COMMAND | what it does   @tile Red|Amber|White NAME | meaning
+// @item identifier | text   @sticky yellow|pink | note   = TERM | meaning   --- new page   // comment
+// House style: hint, don't state. No exact timings or spawn tables, except what an operator would have on a card.
+// @paper r,g,b   tints the pages. The binder is Items/Handbook/<book>_board.png, if there is one
+@paper 236,240,226
+@title FM-92 PLANT REPAIR MANUAL
+@subtitle FIELD MANUAL  ·  MAINTENANCE OF THE NUC-PLANT  ·  CHANGE 5
+For the snipes: the mechanics and engineers who keep the plant turning. The watch finds the fault; you fix it.
+This manual supersedes all earlier changes, and the chief's napkin.
+>> the napkin was better
+~~ green = fixing it. yellow = running it. don't mix them up at 0300
+@sticky yellow | KEEP SPARES\nbearings go\nfirst. always.
+
+# 1 THE FAULT
+## How faults happen
+Running plant wears. Now and then SKALA finds something wrong: PLANT FAULT lights and the log names the system, never the fault. Two faults can look the same, so you test before you fix.
+@doodle burn | 287 -80
+__ A worn reactor, or one run flat out, breaks more. Usually one thing at a time; a hard-run plant can manage two.
+>> an engineer who really knows the plant names the fault just by sitting at the console. show-off.
+## Finding a fault
+1. FAULTS: see what was found.
+2. TEST the system. The reading tells look-alikes apart.
+3. ID the code. SKALA prints a WORK ORDER: what broke, whose job it is, and the part it takes. A wrong guess locks that system's tests for a while.
+4. Do the job (below).
+5. TEST again. It passes, the fault clears.
+The PDA's DIAG app does TEST and ID by radio too, and shows the open work orders.
+!! A screwdriver won't bite until the fault is identified.
+@sticky yellow | ID FIRST!!\nscrewdriver won't\nbite until SKALA\nknows the code
+## Why test first
+R1 and R2 read the same. So do S1 and S2, P1 and P2, and T1 and T4. TEST tells you which.
+~~ guess wrong and the tests lock you out. then you wait, the plant limps, and the chief asks why
+## Work orders
+ENGINEER, SCREWDRIVER: rods and channels. Repair the reactor.
+MECHANIC or ENGINEER, PART: fitted by hand. Chapter 3.
+Anyone can try anyone's job. The wrong trade is slow at it and gets no feel for it.
+Bots told to repair the reactor do the whole job themselves, parts and all.
+
+# 2 FAULT CODES
+## The codes
+What it does, then the fix. The work order says the same, shorter.
+= R1 ROD DRIVE SLOW | the whole bank crawls. Engineer, screwdriver at the reactor.
+= R2 ONE ROD STUCK | one rod won't move. Engineer, screwdriver at the reactor.
+= S1 T-AVG CHANNEL DRIFT | the panel reads hot. Engineer, screwdriver.
+= S2 POWER CHANNEL FAILED LOW | the panel reads power low. Engineer, screwdriver.
+= S3 SENSOR HEAD FAILED | core temperature reads nothing. Engineer, a new sensor head.
+= P1 PUMP B BEARING | pump B shakes and falls short at FAST. Mechanic, a ball bearing.
+= P2 PUMP B IMPELLER WORN | pump B quiet but short. Mechanic, a pump impeller.
+= G1 STEAM GENERATOR FOULED | silt on the tubes, the core runs hotter. Mechanic, descaling compound.
+= T1 GOVERNOR HUNTING | the turbine can't settle. Mechanic, a governor servo valve.
+= T2 TURBINE BEARING | the turbine shakes and gives less. Mechanic, a ball bearing.
+= T4 CONDENSER VACUUM LOW | less output, earlier runback. Mechanic, steam pipe sealant.
+= T7 STEAM LEAK, MAIN STEAM LINE | the steam chest flange blows. Mechanic, wrench at the pipe. Chapter 4.
+= T8 STEAM LEAK, CROSSOVER | the pipe between the casings blows. Mechanic, wrench at the pipe. Chapter 4.
+~~ S1 and S2 never need a part. the panel lies, SKALA doesn't
+@sticky pink | P1 or P2?\nTEST P first.\nshaking = bearing
+
+# 3 FITTING BY HAND
+## Before you start
+Hold the part at the reactor and use it. It goes in, then you have to fit it by hand. A short job, but it wants your eyes the whole time.
+The right trade who knows the job gets a faint hint from the plant. Everyone else works blind.
+!! Fit it wrong and the part is ruined and the fault stays. A broken part comes out either way: the deconstructor gets some of it back.
+>> the old hands get a little help from the plant. you'll get there
+## Bolted parts
+The impeller and the servo valve sit on a bolted flange.
+1. Tighten a bolt.
+2. Then the one straight across from it.
+3. Round you go, always across, never next door.
+Two wrong and the flange warps. That part is scrap.
+~~ like a car wheel. if you've never changed a car wheel, like a pizza
+## Bearings
+1. Turn the shaft slowly.
+2. Watch the marks. When they line up it clicks.
+3. SEAT it there, not a hair either side.
+@doodle burn | 200 -40
+-> the click is quiet. no talking during bearings
+## Sealant
+Bring the pressure up into the band and keep it there while the sealant sets.
+Too little and it never takes. Too much and it blows straight out.
+!! Steady hands. Chasing the needle up and down blows it out.
+## Descaling
+Pump the compound through and watch the flow climb.
+Let go when it peaks. Keep pumping past the top and it eats the pipe instead of the scale.
+>> it always looks like one more pump would help. it won't
+## Sensor head
+Turn the knob until the reading matches the test signal. Then CAL.
+Close is not the same. Match it.
+
+# 4 STEAM LEAKS
+## Stopping a leak
+T7 and T8 you can see and hear: a white jet roaring out of a flange on the turbine. It burns through clothes. Keep out of it. A screwdriver does nothing here: it's a pipe job.
+1. TEST T and ID it, so you know which pipe.
+2. Shut its valve on the SWITCHBOARD, door B. T7 is the main stop valve V.1, T8 the crossover valve V.2.
+3. Jet gone? Wrench in hand, click the flange and bolt it up. Tighten across: every bolt, then the one opposite.
+4. Open the valve, TEST T.
+Shutting the main stop valve trips the turbine. Shutting the crossover costs a good share of the output.
+@sticky pink | wrong valve =\nstill leaking\nAND less power
+
+# 5 TOOLS AND PARTS
+## Tools
+@item screwdriver | SCREWDRIVER: the reactor's own faults, once SKALA has the code.
+@item wrench | WRENCH: steam leaks, and the decon booth.
+@doodle burn | 330 -110
+## Parts
+~~ spare parts live in the engineering cabinet (no such cabinet: the reactor one). KEEP SPARES
+@item nuc_part_bearing | BALL BEARING: pump B and the turbine.
+@item nuc_part_impeller | PUMP IMPELLER: pump B.
+@item nuc_part_servo | GOVERNOR SERVO VALVE: the turbine's governor.
+@item nuc_part_sealant | STEAM PIPE SEALANT: the condenser.
+@item nuc_part_descaler | DESCALING COMPOUND: the steam generator.
+@item nuc_part_sensorhead | SENSOR HEAD: the core temperature channel.
+The engineering cabinet starts with one of each. After that the fabricator makes them, if you know your trade, and some outposts sell them.
+
+# 6 WHEN IT'S WRECKED
+## Melted or flooded
+A melted core, or one flooded with sea water, gives nothing until it's rebuilt.
+Engineers can patch it to limp along on a fraction of its power. Only an outpost puts it right.
+@doodle burn | 60 -30
+!! A melted core is a hot compartment. Suits on and a standby at the hatch before the tools go in. Blue book.
+>> the sea flood valve is not a repair. - Chief
+>> end of manual. put the tools back where you found them.

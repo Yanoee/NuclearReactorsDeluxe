@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The reactor PDA (design/07, design/14). Slot 1: a battery cell, drained while held. Slot 2: the reactor link chip,
+     without which it is only a dosimeter and handbook. -->
+<Items>
+  <Item name="" identifier="nuc_pda" category="Equipment" tags="smallitem,nuc_pda" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="reactorcab" minamount="1" maxamount="1" spawnprobability="1" />
+    <PreferredContainer secondary="outpostreactorcab" />
+    <Price baseprice="185" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="electrical" level="30" />
+      <RequiredItem identifier="fpgacircuit" />
+      <RequiredItem identifier="plastic" />
+      <RequiredItem identifier="copper" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="plastic" />
+      <Item identifier="copper" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/PDA/pda.png" sourcerect="48,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/PDA/pda.png" sourcerect="0,0,48,64" depth="0.55" origin="0.5,0.5" />
+    <Body width="40" height="56" density="15" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="20" handle1="-4,-8" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnActive" targettype="Contained" targets="mobilebattery" Condition="-0.05">
+        <RequiredItem items="mobilebattery" type="Contained" />
+      </StatusEffect>
+    </Holdable>
+    <NucPda drawhudwhenequipped="true" characterusable="false" allowuioverlap="true">
+      <GuiFrame relativesize="0.3,0.58" minsize="380,470" maxsize="620,760" anchor="CenterLeft" relativeoffset="0.006,-0.01" />
+    </NucPda>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorslot="0" containedstateindicatorstyle="battery">
+      <Containable items="mobilebattery" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="nuc_pdachip" />
+      </SubContainer>
+    </ItemContainer>
+    <AiTarget sightrange="1000" />
+  </Item>
+</Items>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The five crew books (design/32, 52): nuc_handbook is the reactor book. Hold it and right-click to read; NucHandbook draws the open binder. -->
+<Items>
+  <Item name="" identifier="nuc_handbook" maxstacksize="5" category="Equipment" tags="smallitem,nuc_handbook" cargocontaineridentifier="metalcrate" scale="0.6">
+    <PreferredContainer secondary="outpostreactorcab" />
+    <Price baseprice="50" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredItem identifier="organicfiber" amount="2" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="5">
+      <Item identifier="organicfiber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Handbook/handbook.png" sourcerect="0,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Handbook/handbook.png" sourcerect="72,13,40,38" depth="0.55" origin="0.5,0.5" />
+    <Body width="38" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" aimable="false" holdpos="30,-15" holdangle="10" handle1="0,-6" msg="ItemMsgPickUpSelect" />
+    <NucHandbook drawhudwhenequipped="true" characterusable="false" />
+    <AiTarget sightrange="500" />
+  </Item>
+  <Item name="" identifier="nuc_book_repair" maxstacksize="5" category="Equipment" tags="smallitem,nuc_handbook" cargocontaineridentifier="metalcrate" scale="0.6">
+    <PreferredContainer secondary="outpostengcab,wreckengcab" />
+    <Price baseprice="50" minavailable="1" sold="false">
+      <Price storeidentifier="merchantengineering" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredItem identifier="organicfiber" amount="2" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="5">
+      <Item identifier="organicfiber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Handbook/repair_cover.png" sourcerect="0,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Handbook/repair_cover.png" sourcerect="72,13,40,38" depth="0.55" origin="0.5,0.5" />
+    <Body width="38" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" aimable="false" holdpos="30,-15" holdangle="10" handle1="0,-6" msg="ItemMsgPickUpSelect" />
+    <NucHandbook book="repair" drawhudwhenequipped="true" characterusable="false" />
+    <AiTarget sightrange="500" />
+  </Item>
+  <Item name="" identifier="nuc_book_decon" maxstacksize="5" category="Equipment" tags="smallitem,nuc_handbook" cargocontaineridentifier="metalcrate" scale="0.6">
+    <Price baseprice="50" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredItem identifier="organicfiber" amount="2" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="5">
+      <Item identifier="organicfiber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Handbook/decon_cover.png" sourcerect="0,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Handbook/decon_cover.png" sourcerect="72,13,40,38" depth="0.55" origin="0.5,0.5" />
+    <Body width="38" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" aimable="false" holdpos="30,-15" holdangle="10" handle1="0,-6" msg="ItemMsgPickUpSelect" />
+    <NucHandbook book="decon" drawhudwhenequipped="true" characterusable="false" />
+    <AiTarget sightrange="500" />
+  </Item>
+  <Item name="" identifier="nuc_book_medicine" maxstacksize="5" category="Equipment" tags="smallitem,nuc_handbook" cargocontaineridentifier="metalcrate" scale="0.6">
+    <PreferredContainer primary="medcab" minamount="1" maxamount="1" spawnprobability="1" />
+    <PreferredContainer secondary="outpostmedcab,wreckmedcab" />
+    <Price baseprice="50" minavailable="1" sold="false">
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredItem identifier="organicfiber" amount="2" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="5">
+      <Item identifier="organicfiber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Handbook/medicine_cover.png" sourcerect="0,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Handbook/medicine_cover.png" sourcerect="72,13,40,38" depth="0.55" origin="0.5,0.5" />
+    <Body width="38" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" aimable="false" holdpos="30,-15" holdangle="10" handle1="0,-6" msg="ItemMsgPickUpSelect" />
+    <NucHandbook book="medicine" drawhudwhenequipped="true" characterusable="false" />
+    <AiTarget sightrange="500" />
+  </Item>
+  <Item name="" identifier="nuc_book_crew" maxstacksize="5" category="Equipment" tags="smallitem,nuc_handbook" cargocontaineridentifier="metalcrate" scale="0.6">
+    <PreferredContainer secondary="crewcab,outpostcrewcabinet" spawnprobability="0.3" />
+    <Price baseprice="50" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredItem identifier="organicfiber" amount="2" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="5">
+      <Item identifier="organicfiber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Handbook/crew_cover.png" sourcerect="0,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Handbook/crew_cover.png" sourcerect="72,13,40,38" depth="0.55" origin="0.5,0.5" />
+    <Body width="38" height="36" density="12" />
+    <Holdable slots="Any,RightHand,LeftHand" aimable="false" holdpos="30,-15" holdangle="10" handle1="0,-6" msg="ItemMsgPickUpSelect" />
+    <NucHandbook book="crew" drawhudwhenequipped="true" characterusable="false" />
+    <AiTarget sightrange="500" />
+  </Item>
+</Items>

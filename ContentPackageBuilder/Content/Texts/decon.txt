@@ -1,0 +1,116 @@
+// One of the five crew books (design/52). NucHandbookGui.cs lays it out on square pages.
+// # chapter (gets a thumb tab)   ## heading (goes in the index)   - bullet   1. step   [ ] tick box   [x] ticked box
+// !! warning box   >> biro note   ~~ pencil note   (( circled red note   -> biro note with an arrow to the line above
+// ** yellow highlighter   ++ pink highlighter   __ underlined   $ COMMAND | what it does   @tile Red|Amber|White NAME | meaning
+// @item identifier | text   @sticky yellow|pink | note   = TERM | meaning   --- new page   // comment
+// House style: hint, don't state. No exact timings or spawn tables, except what an operator would have on a card.
+// @paper r,g,b   tints the pages. The binder is Items/Handbook/<book>_board.png, if there is one
+@paper 228,234,242
+@title DC-2 DECON MANUAL
+@subtitle DAMAGE CONTROL  ·  THE BLUE BOOK  ·  FOR WHOEVER CLEANS UP
+Gamma you can walk away from. Dust comes with you. This book is about the dust: how it spreads, how to keep it off, and how to get it off.
+Security holds the hatch. Everyone in a suit cleans. The Old Man signs it clean.
+~~ wet floor signs don't count as a cordon
+
+# 1 RADIATION, IN SHORT
+## Shine and dust
+Two different things. SHINE comes through walls from the core or a hot canister: get away from it and it stops. DUST sticks to you and keeps dosing you wherever you go, until it's washed off.
+Time, distance and steel beat shine: the red book has it. Only suits, masks and soap beat dust.
+What a dose does to you: the doc's white book.
+
+# 2 CONTAMINATION
+## Dust
+Failed or melted fuel, or a hot canister left out, leaks radioactive dust. Unlike gamma it moves: through doors, gaps and air vents. It fades, slowly.
+Stand in it and it sticks to you (CONTAMINATED). You carry it to every room you walk into.
+You can't see it with your eyes. Hold a working radiometer, or wear a suit with a charged battery, and it shows.
+** Before you leave a dirty room, frisk: sweep yourself head to toe. Anything that ticks gets washed.
+~~ don't be the one who crapped up the galley
+## Where it comes from
+- Failed fuel: FAILED FUEL lights and the reactor room fouls.
+- A used canister left out of the cask, or dropped.
+- A melted core.
+- Water on hot fuel: a steam explosion throws it into the compartments beside. Chapter 5.
+MOX accidents leave plutonium dust too. Only the alpha probe finds it.
+## Keeping it in
+1. Shut the hatches.
+2. CIRCLE WILLIAM: VENT FLAPS on door C of the reactor's switchboard. Every vent on the boat shuts. Open it again once the leak stops: the crew still needs air.
+3. Masks on for everyone near it.
+4. Suits for anyone going in.
+Then find the source and stop it. Cleaning a room that's still being fouled is a waste of soap.
+
+# 3 SUITS AND GEAR
+## Suits
+@item nuc_hazmat | NUC-3 COVERALL: sealed on its yellow air bottle. Off air it leaks a fair bit. Takes some of the edge off gamma, and some of the burns off a fire.
+@item nuc_hazmat_heavy | NUC-7 LIQUIDATOR SUIT: almost nothing gets through, it takes the edge off gamma, and fire barely singes you. You'll cook in it before long.
+@item nuc_oxygentank | HAZMAT AIR BOTTLE: the yellow one. Suits take nothing else, and it fits nothing else.
+@item nuc_suitlocker | SUIT LOCKER: next to the reactor cabinet. One suit, three yellow bottles on the shelf below. Both keep them full.
+A battery cell in either suit lights its visor: dust shows as blue-green specks.
+-> work in shifts in the NUC-7. the decon shower cools you off too
+## Entering a hot compartment
+Treat it as a confined space. Nobody goes in alone, and nobody goes in unannounced.
+[ ] KI before you go in. The doc has it.
+[ ] Suit on, yellow bottle in, battery in for the visor.
+[ ] Radiometer in hand, dosimeter on.
+[ ] A standby at the hatch who knows who's inside and for how long.
+[ ] A buddy in with you. One works, one watches the meter.
+>> the standby does NOT go in after you. they raise the alarm. then you have two problems instead of three
+## Coming out
+[ ] Frisk at the door: radiometer head to toe.
+[ ] Anything that ticks: wash it.
+[ ] Dirty things in a waste bag, not on the deck.
+>> the suit keeps you clean. it does not keep ITSELF clean. spray it down
+## Instruments
+@item nuc_geiger | SURVEY RADIOMETER: case in one hand, probe in the other. Right-click holds the probe out to check a spot. If it pegs, turn the range up. BAT, LAMP and BUZZ test it. In your hand it shows dust as faint blue-green specks.
+@item nuc_radmonitor | AREA MONITOR: watches a room from the wall.
+@item nuc_alphaprobe | ALPHA PROBE: finds plutonium dust the radiometer can't see. After a MOX accident, check the floor.
+~~ the Geiger going quiet is not always good news. check the range
+
+# 4 CLEANING UP
+## The cleaning gear
+@item nuc_decon | DECON BOOTH: wrench it up, soap water in, step in.
+@item nuc_sprayerpack | SPRAYER PACK: two soap tanks and an air tank. Spray with the lance.
+@item nuc_soapwater | SOAP WATER: for the booth and the sprayer.
+@item nuc_wipes | DECON WIPES: a quick clean without the booth. A pack of ten.
+@item nuc_usedwipe | USED WIPE: the dust is on it now. Waste bag, cask or deconstructor. Not your pocket.
+@item nuc_spraybottle | SPRAY BOTTLE: better than wipes. Point it at someone, or yourself. Gets the suit too.
+~~ wipes, then the bottle, then the lance, then the booth. the booth is best
+-> the lance does floors and walls too. nothing else cleans a room
+@item nuc_wastebag | WASTE BAG: dirty things in, dust stays in. Two in the reactor cabinet. Research buys a full one.
+## Cleaning a person
+Wipes for a speck. The spray bottle for more. The booth for the full job.
+Don't let anyone walk around dirty for long. Burns are the doc's.
+## Cleaning a room
+1. Stop the source first.
+2. Suits on, lance in hand.
+3. Floors and walls, the whole room.
+4. After MOX: check the floor with the alpha probe.
+5. Frisk the room again before you say it's clean.
+-> it fades on its own too. slowly. slower than the captain's patience
+
+# 5 HOT FUEL AND WATER
+## Hot fuel in water
+A flooded room and a hot canister don't mix. It fizzes for a few seconds, then the water flashes to steam and blows.
+- The blast, then dust all over that compartment and the ones beside it. MOX leaves plutonium dust too.
+- The canister keeps burning, hot enough that only Class D touches it.
+The PA calls it and advice H0f lights in those few seconds. Get clear first, then come back with Class D and a suit.
+>> steam explosion. not a nuke. just everything you own, glowing, on the ceiling
+
+# 6 RADIATION WORDS
+## Radiation work
+= DOSE | how much radiation you took, in sieverts (Sv).
+= DOSE RATE | how fast you're taking it. The number on the PDA.
+= R/h | roentgen an hour, what the radiometer reads.
+= ALARA | as low as reasonably achievable. No more time near it than the job needs.
+= STAY TIME | how long you can work in a compartment before you hit your limit.
+= STANDBY | the hand at the hatch of a hot or confined space. Counts heads in, counts heads out.
+= FRISK | sweeping yourself with the radiometer before you leave a dirty room.
+= HOT SPOT | one spot far hotter than the rest of the room. Usually the leak.
+= HOT PARTICLE | a speck of fuel dust. Tiny, and very hot if it sticks to you.
+= CRAPPED UP | old plant slang: contaminated. "Don't touch that, it's crapped up."
+= LOOSE / FIXED | loose dust rubs off and spreads; fixed has soaked in and stays put.
+= DECON | decontamination. Soap water, scrubbing, the booth.
+= STEAM EXPLOSION | water hitting hot fuel and flashing to steam all at once. Not a nuclear blast, just a very dirty one.
+= SHINE | radiation coming through a wall or round a corner, not dust you can wash off.
+= GLOW | nothing glows. The blue light in reactor water is Cherenkov light, and you'll never see it from here.
+= GLOWBOY | a worker brought in to soak up dose on a dirty job, so the regulars keep theirs.
+>> end of book. wash your hands.

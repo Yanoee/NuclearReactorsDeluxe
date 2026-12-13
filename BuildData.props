@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <!-- 
+    IMPORTANT: Don't make use of special (ie: spaces / : ; , \ < > ?) (periods "." are good) and non-english characters in the ModName.
+     -->    
+    <ModName>NuclearReactorsDeluxe</ModName>
+    <RepositoryURL></RepositoryURL>
+
+    <!-- 
+    Enables the use of Publicized assemblies in place of the standard Barotrauma assemblies, allowing access to members that were 
+    previously restricted by access modifiers. Enable only if you know what you are doing.
+     -->
+    <UsePublicizedAssemblies>false</UsePublicizedAssemblies>
+    <!-- Version of the Barotrauma.ReferenceAssemblies.* NuGet packages to compile against. Keep it at or just below
+         the game version you play (1.15.38.1 since the 2026-12-09 patch). The template's floating "*"
+         could pick up unstable-branch packages. -->
+    <BarotraumaVersion>1.15.38.1</BarotraumaVersion>
+  </PropertyGroup>
+
+  <Import Project="UserBuildData.props" />
+</Project>

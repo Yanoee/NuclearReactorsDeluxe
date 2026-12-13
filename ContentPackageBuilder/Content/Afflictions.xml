@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Potassium iodide (nuc_ki): the thyroid is full of clean iodine, so breathed-in contamination does half the harm. 20 minutes. -->
+<Afflictions>
+  <!-- design/43-44: radiation sickness redone. The plugin raises it from the dose (never faster than 20 a minute for a person),
+       nothing lowers it but medicine: no self-healing. Each point takes 1 % of vitality, so 100 knocks you out and 200 kills;
+       from 50 the body keeps getting worse on its own until a medic treats it. -->
+  <Override>
+  <Affliction name="Radiation sickness" identifier="radiationsickness" description="Burns and sores can be seen on patient's skin. They seem to be spreading."
+    causeofdeathdescription="Died of radiation sickness." selfcauseofdeathdescription="You have died of radiation sickness."
+    limbspecific="false" indicatorlimb="Torso" showiconthreshold="5" showinhealthscannerthreshold="1" karmachangeonapplied="-1" treatmentthreshold="5"
+    maxstrength="200" affectmachines="false" healcostmultiplier="4.0" MedicalSkillGain="0.5">
+    <Description textidentifier="afflictiondescription.radiationsickness.low.self" target="Self" minstrength="0" maxstrength="75"/>
+    <Description textidentifier="afflictiondescription.radiationsickness.high.self" target="Self" minstrength="75" maxstrength="200"/>
+    <Description textidentifier="afflictiondescription.radiationsickness" target="OtherCharacter" minstrength="0" maxstrength="75"/>
+    <Description textidentifier="afflictiondescription.radiationsickness.high" target="OtherCharacter" minstrength="75" maxstrength="200"/>
+    <Effect minstrength="0" maxstrength="25" strengthchange="0" multiplybymaxvitality="true" minvitalitydecrease="0" maxvitalitydecrease="0.25"
+      mingrainstrength="0" maxgrainstrength="0.25" minchromaticaberration="0" maxchromaticaberration="0" minbodytint="255,0,0,0" maxbodytint="255,0,0,0">
+    </Effect>
+    <Effect minstrength="25" maxstrength="50" strengthchange="0" multiplybymaxvitality="true" minvitalitydecrease="0.25" maxvitalitydecrease="0.5"
+      mingrainstrength="0.25" maxgrainstrength="0.4" minchromaticaberration="0" maxchromaticaberration="1" minbodytint="255,0,0,0" maxbodytint="255,0,0,30">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" interval="1" disabledeltatime="true">
+        <Affliction identifier="burn" amount="0.01" dividebylimbcount="true" penetration="1.0" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="50" maxstrength="80" strengthchange="0" multiplybymaxvitality="true" minvitalitydecrease="0.5" maxvitalitydecrease="0.8"
+      mingrainstrength="0.4" maxgrainstrength="0.55" minchromaticaberration="1" maxchromaticaberration="3" minbodytint="255,0,0,30" maxbodytint="255,0,0,60">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" interval="1" disabledeltatime="true">
+        <Affliction identifier="burn" amount="0.02" dividebylimbcount="true" penetration="1.0" />
+        <Affliction identifier="organdamage" amount="0.05" penetration="1.0" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="80" maxstrength="120" strengthchange="0" multiplybymaxvitality="true" minvitalitydecrease="0.8" maxvitalitydecrease="1.2"
+      mingrainstrength="0.55" maxgrainstrength="0.75" minchromaticaberration="3" maxchromaticaberration="5" minbodytint="255,0,0,60" maxbodytint="255,0,0,100">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" interval="1" disabledeltatime="true">
+        <Affliction identifier="burn" amount="0.03" dividebylimbcount="true" penetration="1.0" />
+        <Affliction identifier="organdamage" amount="0.08" penetration="1.0" />
+        <Affliction identifier="nausea" amount="1.2" />
+      </StatusEffect>
+    </Effect>
+    <Effect minstrength="120" maxstrength="200" strengthchange="0" multiplybymaxvitality="true" minvitalitydecrease="1.2" maxvitalitydecrease="2"
+      mingrainstrength="0.75" maxgrainstrength="1.0" minchromaticaberration="5" maxchromaticaberration="5" minbodytint="255,0,0,100" maxbodytint="255,0,0,180">
+      <StatusEffect target="Character" multiplyafflictionsbymaxvitality="true" interval="1" disabledeltatime="true">
+        <Affliction identifier="burn" amount="0.05" dividebylimbcount="true" penetration="1.0" />
+        <Affliction identifier="organdamage" amount="0.12" penetration="1.0" />
+        <Affliction identifier="nausea" amount="1.6" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="896,768,128,128" color="195,136,60,255" origin="0,0"/>
+  </Affliction>
+  </Override>
+
+  <!-- Radioprotector (amifostine), made by a medic: for 10 minutes radiation does half the harm. With the coverall 70 %,
+       with the liquidator suit 90 % (Radiation.cs). -->
+  <Affliction name="" identifier="nuc_radioprotect" type="nuc_radioprotect" isbuff="true" limbspecific="false" maxstrength="600" affectmachines="false" showiconthreshold="1">
+    <Effect minstrength="0" maxstrength="600" strengthchange="-1" />
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="384,256,128,128" color="230,200,60,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="nuc_ki" type="nuc_ki" isbuff="true" limbspecific="false" maxstrength="1200" affectmachines="false" showiconthreshold="1">
+    <Effect minstrength="0" maxstrength="1200" strengthchange="-1" />
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="0,0,128,128" color="10,193,114,255" origin="0,0" />
+  </Affliction>
+  <!-- Contamination carried on the body and clothes, in mSv/h. The plugin adds it, doses with it and washes it off. -->
+  <Affliction name="" identifier="nuc_contaminated" type="nuc_contaminated" isbuff="false" limbspecific="false" maxstrength="1000" affectmachines="false" showiconthreshold="0.05" healableinmedicalclinic="true" healcostmultiplier="0.2">
+    <Effect minstrength="0" maxstrength="1000" />
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="128,0,128,128" color="170,210,40,255" origin="0,0" />
+  </Affliction>
+  <!-- Prussian blue (nuc_pblue): caesium leaves the body faster, so radiation sickness slowly goes down. 10 minutes. -->
+  <Affliction name="" identifier="nuc_pblue" type="nuc_pblue" isbuff="true" limbspecific="false" maxstrength="600" affectmachines="false" showiconthreshold="1">
+    <Effect minstrength="0" maxstrength="600" strengthchange="-1">
+      <StatusEffect target="Character" interval="1" disabledeltatime="true">
+        <ReduceAffliction identifier="radiationsickness" amount="0.15" />
+        <ReduceAffliction identifier="nuc_int_caesium" amount="0.5" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="256,0,128,128" color="40,80,200,255" origin="0,0" />
+  </Affliction>
+  <!-- Heat stress (nuc_heatstress) from working in the sealed liquidator suit. The plugin adds it while the suit is worn
+       (about 5 minutes to reach 60); it cools off on its own once the suit is off, and fast under the decon shower. -->
+  <Affliction name="" identifier="nuc_heatstress" type="nuc_heatstress" isbuff="false" limbspecific="false" maxstrength="100" affectmachines="false" showiconthreshold="30">
+    <Effect minstrength="0" maxstrength="60" strengthchange="-0.5" />
+    <Effect minstrength="60" maxstrength="100" strengthchange="-0.5" multiplybymaxvitality="true" minvitalitydecrease="0" maxvitalitydecrease="0.35" minscreenblur="0" maxscreenblur="1.5" />
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="384,0,128,128" color="230,120,40,255" origin="0,0" />
+  </Affliction>
+
+  <!-- design/42 health. Like husk, the health scanner sees these early; the patient's own icon only shows late, so the medic
+       has to work it out. Each internal one keeps adding radiation sickness until it is gone. -->
+  <Affliction name="" identifier="nuc_fatigue" type="nuc_fatigue" isbuff="false" limbspecific="false" maxstrength="100" affectmachines="false"
+    showiconthreshold="60" showinhealthscannerthreshold="1" healableinmedicalclinic="true" healcostmultiplier="0.5">
+    <Effect minstrength="0" maxstrength="40" strengthchange="-0.01" minspeedmultiplier="1" maxspeedmultiplier="0.9" />
+    <Effect minstrength="40" maxstrength="100" strengthchange="-0.01" minspeedmultiplier="0.9" maxspeedmultiplier="0.7" minscreenblur="0" maxscreenblur="0.8">
+      <StatusEffect target="Character" interval="10" disabledeltatime="true">
+        <Affliction identifier="nausea" strength="15" probability="0.08" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="0,128,128,128" color="150,170,120,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="nuc_int_iodine" type="nuc_internal" isbuff="false" limbspecific="false" maxstrength="100" affectmachines="false"
+    showiconthreshold="70" showinhealthscannerthreshold="1" healableinmedicalclinic="true" healcostmultiplier="0.5">
+    <Effect minstrength="0" maxstrength="100" strengthchange="-0.1">
+      <StatusEffect target="Character" interval="1" disabledeltatime="true">
+        <Affliction identifier="radiationsickness" strength="0.04" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="128,128,128,128" color="200,120,200,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="nuc_int_caesium" type="nuc_internal" isbuff="false" limbspecific="false" maxstrength="100" affectmachines="false"
+    showiconthreshold="70" showinhealthscannerthreshold="1" healableinmedicalclinic="true" healcostmultiplier="0.5">
+    <Effect minstrength="0" maxstrength="100" strengthchange="-0.005">
+      <StatusEffect target="Character" interval="1" disabledeltatime="true">
+        <Affliction identifier="radiationsickness" strength="0.05" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="256,128,128,128" color="90,120,230,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="nuc_int_plutonium" type="nuc_internal" isbuff="false" limbspecific="false" maxstrength="100" affectmachines="false"
+    showiconthreshold="70" showinhealthscannerthreshold="1" healableinmedicalclinic="true" healcostmultiplier="1">
+    <Effect minstrength="0" maxstrength="100">
+      <StatusEffect target="Character" interval="1" disabledeltatime="true">
+        <Affliction identifier="radiationsickness" strength="0.04" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="384,128,128,128" color="230,90,40,255" origin="0,0" />
+  </Affliction>
+  <Affliction name="" identifier="nuc_int_tritium" type="nuc_internal" isbuff="false" limbspecific="false" maxstrength="100" affectmachines="false"
+    showiconthreshold="70" showinhealthscannerthreshold="1" healableinmedicalclinic="true" healcostmultiplier="0.3">
+    <Effect minstrength="0" maxstrength="100" strengthchange="-0.15">
+      <StatusEffect target="Character" interval="1" disabledeltatime="true">
+        <Affliction identifier="radiationsickness" strength="0.02" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="0,256,128,128" color="120,220,230,255" origin="0,0" />
+  </Affliction>
+  <!-- Beta burns: dust left on the skin burns the limb it sat on. Burn treatments work on it. -->
+  <Affliction name="" identifier="nuc_betaburn" type="burn" isbuff="false" limbspecific="true" maxstrength="100" affectmachines="false"
+    showiconthreshold="15" showinhealthscannerthreshold="1" healableinmedicalclinic="true" burnoverlayalpha="0.6">
+    <Effect minstrength="0" maxstrength="100" multiplybymaxvitality="true" minvitalitydecrease="0" maxvitalitydecrease="0.6" />
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="128,256,128,128" color="230,170,60,255" origin="0,0" />
+  </Affliction>
+  <!-- Zn-DTPA (nuc_zndtpa): binds plutonium so the body passes it. 10 minutes. -->
+  <Affliction name="" identifier="nuc_zndtpa" type="nuc_zndtpa" isbuff="true" limbspecific="false" maxstrength="600" affectmachines="false" showiconthreshold="1">
+    <Effect minstrength="0" maxstrength="600" strengthchange="-1">
+      <StatusEffect target="Character" interval="1" disabledeltatime="true">
+        <ReduceAffliction identifier="nuc_int_plutonium" amount="0.5" />
+      </StatusEffect>
+    </Effect>
+    <icon texture="%ModDir%/Content/UI/nuc_icons.png" sourcerect="256,256,128,128" color="230,230,230,255" origin="0,0" />
+  </Affliction>
+</Afflictions>

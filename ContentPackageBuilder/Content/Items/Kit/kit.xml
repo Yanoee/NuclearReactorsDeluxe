@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- design/44 kit: the hazmat suit locker, the suits' yellow air bottle, diesel for the emergency generator, the soap spray
+     bottle, the dust mask and the radioprotector. Art: Art/kit44.py (kit.png). -->
+<Items>
+  <!-- Placed by the plugin next to the reactor cabinet on every sub with a reactor. Holds one suit and refills its bottle. -->
+  <Item name="" identifier="nuc_suitlocker" category="Equipment" tags="container,nuc_suitlocker,nuc_suitlockerwindow" pickdistance="50" scale="0.5">
+    <Sprite texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="384,0,99,256" depth="0.84" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="384,260,64,12" depth="0.83" origin="0.5,0.5" offset="0,134" />
+    <LightComponent range="140" lightcolor="90,170,255,200" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false" />
+    <!-- One suit, seen through the glass (its ContainedSprite). The bottles go on the shelf under it, like vanilla's lockers. -->
+    <ItemContainer hideitems="false" itempos="0,0" iteminterval="0,0" drawinventory="true" capacity="1" slotsperrow="1" canbeselected="true" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.2,0.25" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI" />
+      <SlotIcon slotindex="0" texture="Content/Map/LabelIcons.png" sourcerect="512,0,256,256" origin="0.5,0.5" />
+      <Containable items="nuc_hazmat" />
+    </ItemContainer>
+    <NucSuitLocker />
+  </Item>
+  <Item name="" identifier="nuc_hazmatshelf" category="Equipment" tags="container,nuc_hazmatshelf" pickdistance="50" scale="0.5">
+    <Sprite texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="220,84,99,82" depth="0.84" origin="0.5,0.5" />
+    <ItemContainer hideitems="false" drawinventory="true" capacity="3" ItemsUseInventoryPlacement="true" maxstacksize="1" slotsperrow="3" itempos="27,-42" iteminterval="22.5,0" itemrotation="0" canbeselected="true" containedspritedepth="0.83" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.16,0.18" anchor="Center" style="ItemUI" />
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <Containable items="nuc_oxygentank" />
+    </ItemContainer>
+    <NucSuitLocker />
+  </Item>
+
+  <!-- The hazmat suits' air: a vanilla bottle painted yellow with a lead collar. Only suits take it; only the locker fills it. -->
+  <Item name="" identifier="nuc_oxygentank" category="Diving,Equipment" health="200" maxstacksize="8" maxstacksizecharacterinventory="1" MaxStackSizeHoldableOrWearableInventory="1" tags="smallitem,nuc_oxygentank" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="nuc_hazmat,nuc_hazmatshelf" />
+    <Price baseprice="110" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="15" outcondition="0.0">
+      <RequiredItem identifier="oxygentank" />
+      <RequiredItem identifier="lead" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="aluminium" />
+      <Item identifier="lead" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="192,32,24,66" depth="0.55" origin="0.5,0.5" />
+    <Body width="22" height="64" density="11" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-15" handle1="0,5" handle2="0,-5" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <!-- Diesel for the reactor's emergency generator: one can per slot, about six minutes each. -->
+  <Item name="" identifier="nuc_diesel" category="Fuel" tags="smallitem,nuc_diesel" maxstacksize="3" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="130" minavailable="1" maxavailable="4" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+      <Price storeidentifier="merchanttutorial" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredItem identifier="carbon" amount="2" />
+      <RequiredItem identifier="sulphuricacid" />
+    </Fabricate>
+    <Deconstruct time="5" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="128,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="224,32,40,48" depth="0.55" origin="0.5,0.5" />
+    <Body width="38" height="46" density="14" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="30,-15" handle1="0,10" msg="ItemMsgPickUpSelect" />
+  </Item>
+
+  <!-- Soap spray bottle: between the wipes and the lance. Five squirts, half the dust off each time. -->
+  <Item name="" identifier="nuc_spraybottle" category="Medical" tags="smallitem,medical,nuc_spraybottle" cargocontaineridentifier="mediccrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="medcab" />
+    <Price baseprice="70" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredItem identifier="nuc_soapwater" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="2" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="192,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="272,32,22,48" depth="0.55" origin="0.5,0.5" />
+    <Body width="20" height="46" density="11" />
+    <Holdable slots="Any,RightHand,LeftHand" holdpos="40,0" handle1="0,-8" aimpos="50,10" aimable="true" msg="ItemMsgPickUpSelect" />
+    <NucSprayBottle />
+  </Item>
+
+  <!-- Dust mask: keeps fallout dust out of your lungs. Gives no air. -->
+  <Item name="" identifier="nuc_dustmask" category="Equipment" tags="smallitem,nuc_dustmask" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="25" minavailable="3" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+      <Price storeidentifier="merchanttutorial" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="8" amount="2">
+      <RequiredItem identifier="organicfiber" />
+      <RequiredItem identifier="plastic" />
+    </Fabricate>
+    <Deconstruct time="2" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="256,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="300,32,32,24" depth="0.55" origin="0.5,0.5" />
+    <Body width="30" height="22" density="8" />
+    <Wearable limbtype="Head" slots="Any,Head" msg="ItemMsgPickUpSelect">
+      <sprite texture="%ModDir%/Content/Items/Kit/kit.png" limb="Head" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.7" hidelimb="false" hideotherwearables="false" sourcerect="0,80,69,68" origin="0.4,0.3" hidewearablesoftype="moustache,beard" />
+    </Wearable>
+  </Item>
+
+  <!-- Radioprotector: one shot halves the harm from the next ten minutes of gamma. Made by the medic. -->
+  <Item name="" identifier="nuc_radioprotector" category="Medical" tags="smallitem,medical,syringe" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="mediccrate" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_soft" RequireAimToUse="True">
+    <PreferredContainer primary="medcab" />
+    <Price baseprice="160" minavailable="1" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="medicalfabricator" requiredtime="20">
+      <RequiredSkill identifier="medical" level="40" />
+      <RequiredItem identifier="antibloodloss1" />
+      <RequiredItem identifier="stabilozine" />
+    </Fabricate>
+    <Deconstruct time="5" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="320,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="300,64,48,12" depth="0.6" origin="0.5,0.5" />
+    <Body width="46" height="10" density="10" />
+    <MeleeWeapon canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="-10,0" holdangle="10" reload="1.0" msg="ItemMsgPickUpSelect" HitOnlyCharacters="true">
+      <StatusEffect type="OnUse" target="This" Condition="-100.0" setvalue="true" />
+      <StatusEffect statuseffecttags="medical" type="OnSuccess" target="UseTarget">
+        <Affliction identifier="nuc_radioprotect" strength="600" />
+      </StatusEffect>
+      <StatusEffect statuseffecttags="medical" type="OnFailure" target="UseTarget">
+        <Affliction identifier="nuc_radioprotect" strength="300" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </MeleeWeapon>
+  </Item>
+</Items>

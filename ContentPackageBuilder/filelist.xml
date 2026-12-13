@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="NuclearReactors Deluxe" modversion="1.0.0_b" corepackage="false">
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+  <Item file="%ModDir%/Content/Items/Reactor/reactor1.xml" />
+  <Item file="%ModDir%/Content/Items/Fuel/fuel.xml" />
+  <Item file="%ModDir%/Content/Items/PDA/pda.xml" />
+  <Item file="%ModDir%/Content/Items/Handbook/handbook.xml" />
+  <Item file="%ModDir%/Content/Items/Gear/gear.xml" />
+  <Item file="%ModDir%/Content/Items/Gear/radgear.xml" />
+  <Item file="%ModDir%/Content/Items/Bridge/bridge.xml" />
+  <Item file="%ModDir%/Content/Items/Rebalance/rebalance.xml" />
+  <Item file="%ModDir%/Content/Items/Kit/kit.xml" />
+  <Item file="%ModDir%/Content/Items/Vanilla/overrides.xml" />
+  <Afflictions file="%ModDir%/Content/Afflictions.xml" />
+  <Text file="%ModDir%/Content/Texts/English.xml" />
+  <UpgradeModules file="%ModDir%/Content/Upgrades/upgrades.xml" />
+</contentpackage>

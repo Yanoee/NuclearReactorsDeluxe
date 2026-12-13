@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reactor gear: tongs, KI tablets, hazmat suit (its own sheet, hazmat.png), spent-fuel cask, area radiation monitor, suppression agent cylinders.
+     Art: Art/items.py. Sprites are on the top of items.png, inventory icons in the 64 px row at y=160. -->
+<Items>
+  <Item name="" identifier="nuc_tongs" category="Equipment" tags="smallitem,tool,nuc_tongs" maxstacksize="1" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="120" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="15">
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <Deconstruct time="5">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="0,448,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="0,0,160,28" depth="0.55" origin="0.5,0.5714" />
+    <Body width="150" height="10" density="20" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="-62,0" holdpos="25,-20" aimpos="55,0" holdangle="0" aimable="false" msg="ItemMsgPickUpSelect" />
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="94,0" canbeselected="false" drawinventory="true">
+      <Containable items="nuc_fuel,nuc_spent,nuc_wgu" />
+    </ItemContainer>
+    <NucTongs />
+  </Item>
+
+  <Item name="" identifier="nuc_ki" category="Medical" tags="smallitem,medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="mediccrate" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_soft" RequireAimToUse="True">
+    <PreferredContainer primary="medcab" />
+    <Price baseprice="45" minavailable="2">
+      <Price storeidentifier="merchantoutpost" />
+      <Price storeidentifier="merchantcity" />
+      <Price storeidentifier="merchantmedical" multiplier="0.9" />
+      <Price storeidentifier="merchantresearch" />
+    </Price>
+    <Fabricate suitablefabricators="medicalfabricator" requiredtime="10" amount="2">
+      <RequiredSkill identifier="medical" level="15" />
+      <RequiredItem identifier="sodium" />
+      <RequiredItem identifier="potassium" />
+    </Fabricate>
+    <Deconstruct time="2" />
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="64,160,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="32,0,44,30" depth="0.6" origin="0.5,0.5" />
+    <Body width="42" height="28" density="10.05" />
+    <MeleeWeapon canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="0,0" holdangle="10" reload="1.0" msg="ItemMsgPickUpSelect" HitOnlyCharacters="true">
+      <StatusEffect type="OnUse" target="This" Condition="-100.0" setvalue="true" />
+      <StatusEffect statuseffecttags="medical" type="OnSuccess" target="UseTarget">
+        <Affliction identifier="nuc_ki" strength="1200" />
+      </StatusEffect>
+      <StatusEffect statuseffecttags="medical" type="OnFailure" target="UseTarget">
+        <Affliction identifier="nuc_ki" strength="1200" />
+      </StatusEffect>
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </MeleeWeapon>
+  </Item>
+
+  <!-- Yellow PVC coveralls, black rubber boots and gloves, a hood and a rubber gas mask (design/14). No pressure protection and
+       nothing against gamma. With an oxygen tank in its slot the suit is sealed on its own air and stops 95 % of contamination;
+       without one you breathe the room through the mask filter, which stops 70 %. Art: Art/hazmat_paint.py. -->
+  <Item name="" identifier="nuc_hazmat" category="Equipment" tags="clothing,nuc_hazmat" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft" fireproof="false" allowdroppingonswapwith="diving">
+    <PreferredContainer primary="nuc_suitlocker" />
+    <Price baseprice="475" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="25">
+      <RequiredItem identifier="organicfiber" amount="2" />
+      <RequiredItem identifier="plastic" amount="2" />
+      <RequiredItem identifier="rubber" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="plastic" />
+      <Item identifier="rubber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/hazmat.png" sourcerect="272,256,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" sourcerect="112,256,150,110" depth="0.55" origin="0.5,0.5" />
+    <ContainedSprite allowedcontainertags="nuc_suitlockerwindow" texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="80,160,77,204" depth="0.55" origin="-0.143,-0.127" />
+    <Body radius="45" width="34" density="20" />
+    <Wearable slots="OuterClothes" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select" displaycontainedstatus="true">
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="Head" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.65" hidelimb="true" hideotherwearables="true" sourcerect="0,256,104,104" origin="0.46,0.5" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="Torso" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="RightHand" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="RightArm" depthlimb="RightForearm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="RightForearm" depthlimb="RightArm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="Waist" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <StatusEffect type="OnWearing" target="Character" HideFace="true" ObstructVisionAmount="0.35" setvalue="true" disabledeltatime="true" />
+      <damagemodifier armorsector="0.0,360.0" afflictiontypes="burn" damagemultiplier="0.6" damagesound="" />
+      <StatValue stattype="WalkingSpeed" value="-0.1" />
+      <StatValue stattype="SwimmingSpeed" value="-0.1" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorslot="0" containedstateindicatorstyle="tank">
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <Containable items="nuc_oxygentank">
+        <StatusEffect type="OnWearing" target="Character" OxygenAvailable="1000.0" UseHullOxygen="false" />
+        <StatusEffect type="OnWearing" target="Contained" Condition="-0.3" comparison="And">
+          <Conditional TargetContainer="true" TargetGrandparent="true" IsDead="false" />
+          <Conditional TargetContainer="true" TargetGrandparent="true" DecreasedOxygenConsumption="lt 99" />
+          <Conditional TargetContainer="true" TargetGrandparent="true" NeedsAir="true" />
+        </StatusEffect>
+      </Containable>
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="mobilebattery">
+          <StatusEffect type="OnWearing" target="Contained" Condition="-0.03" />
+        </Containable>
+      </SubContainer>
+    </ItemContainer>
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="0,-50" handle1="-10,-20" handle2="10,-20" holdangle="45" msg="ItemMsgPickUpUse" canbeselected="false" canbepicked="true" pickkey="Use" />
+  </Item>
+
+  <!-- The NUC-7 liquidator suit (design/22): rubberised olive coverall under a lead vest, a full-face mask
+       and an air pack. Stops 98 % of contamination on air, 70 % off it, and 35 % of gamma. Heavy and hot: heat stress
+       builds while it is worn (Radiation.cs). Sold by a few stores, or fabricated after reading its blueprint. Art: Art/hazmat_heavy.py. -->
+  <Item name="" identifier="nuc_hazmat_heavy" category="Equipment" tags="clothing,nuc_hazmat,nuc_hazmat_heavy" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy" fireproof="true" allowdroppingonswapwith="diving">
+    <PreferredContainer primary="nuc_suitlocker" />
+    <Price baseprice="1250" minavailable="1" sold="false">
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="60" requiresrecipe="true">
+      <RequiredSkill identifier="mechanical" level="45" />
+      <RequiredItem identifier="ballisticfiber" amount="2" />
+      <RequiredItem identifier="plastic" amount="2" />
+      <RequiredItem identifier="rubber" />
+      <RequiredItem identifier="lead" />
+      <RequiredItem identifier="fpgacircuit" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="ballisticfiber" />
+      <Item identifier="lead" />
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" sourcerect="272,256,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" sourcerect="112,256,150,110" depth="0.55" origin="0.5,0.5" />
+    <ContainedSprite allowedcontainertags="nuc_suitlockerwindow" texture="%ModDir%/Content/Items/Kit/kit.png" sourcerect="0,180,77,204" depth="0.55" origin="-0.143,-0.127" />
+    <Body radius="45" width="34" density="30" />
+    <Wearable slots="OuterClothes" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select" displaycontainedstatus="true">
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="Head" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.65" hidelimb="true" hideotherwearables="true" sourcerect="0,256,104,104" origin="0.48,0.44">
+        <LightComponent range="260.0" lightcolor="255,236,190,255" powerconsumption="0" IsOn="true" allowingameediting="false">
+          <StatusEffect type="OnWearing" target="This,Character" Voltage="1.0" Interval="0.1" setvalue="true">
+            <Conditional IsDead="false" />
+          </StatusEffect>
+          <LightTexture texture="Content/Lights/divinghelmetlight.png" origin="0.05, 0.5" size="1.0,1.0" />
+        </LightComponent>
+      </sprite>
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="Torso" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="RightHand" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="LeftHand" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="RightArm" depthlimb="RightForearm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="LeftArm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="RightForearm" depthlimb="RightArm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="LeftForearm" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="Waist" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="RightThigh" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="LeftThigh" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="RightLeg" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="LeftLeg" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="LeftFoot" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <sprite texture="%ModDir%/Content/Items/Gear/hazmat_heavy.png" limb="RightFoot" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
+      <StatusEffect type="OnWearing" target="Character" HideFace="true" ObstructVisionAmount="0.5" setvalue="true" disabledeltatime="true" />
+      <damagemodifier armorsector="0.0,360.0" afflictiontypes="burn" damagemultiplier="0.25" damagesound="" />
+      <StatValue stattype="WalkingSpeed" value="-0.3" />
+      <StatValue stattype="SwimmingSpeed" value="-0.45" />
+    </Wearable>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorslot="0" containedstateindicatorstyle="tank">
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <Containable items="nuc_oxygentank">
+        <StatusEffect type="OnWearing" target="Character" OxygenAvailable="1000.0" UseHullOxygen="false" />
+        <StatusEffect type="OnWearing" target="Contained" Condition="-0.3" comparison="And">
+          <Conditional TargetContainer="true" TargetGrandparent="true" IsDead="false" />
+          <Conditional TargetContainer="true" TargetGrandparent="true" DecreasedOxygenConsumption="lt 99" />
+          <Conditional TargetContainer="true" TargetGrandparent="true" NeedsAir="true" />
+        </StatusEffect>
+      </Containable>
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="mobilebattery">
+          <StatusEffect type="OnWearing" target="Contained" Condition="-0.03" />
+        </Containable>
+      </SubContainer>
+    </ItemContainer>
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="0,-50" handle1="-10,-20" handle2="10,-20" holdangle="45" msg="ItemMsgPickUpUse" canbeselected="false" canbepicked="true" pickkey="Use" />
+  </Item>
+
+  <!-- Read it (secondary use) to learn to fabricate the liquidator suit; the vanilla blueprint pattern. -->
+  <Item name="" identifier="nuc_hazmatheavyblueprint" category="Misc" Tags="smallitem" UnlockedRecipeInToolTip="nuc_hazmat_heavy" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_soft">
+    <Price baseprice="2000" minavailable="1" maxavailable="1" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+    </Price>
+    <PreferredContainer secondary="abandonedengcab,wreckengcab" amount="1" spawnprobability="0.03" />
+    <InventoryIcon texture="Content/Items/InventoryIconAtlas2.png" sourcerect="512,576,64,64" origin="0.5,0.5" />
+    <Sprite texture="Content/Items/Alien/AlienRuins_Items_02.png" sourcerect="0,1744,112,32" depth="0.6" origin="0.5,0.5" />
+    <Body width="110" height="30" density="8" />
+    <Holdable slots="Any,RightHand+LeftHand" aimable="false" aimpos="40,-20" handle1="5,0" aimangle="260" swingamount="0,3" swingspeed="0.5" swingwhenaiming="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnSecondaryUse" target="This" Condition="-10" />
+      <StatusEffect type="OnSecondaryUse" target="This,Character" unlockrecipe="nuc_hazmat_heavy" disabledeltatime="true">
+        <Conditional Condition="lte 0" />
+        <RemoveItem />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+
+  <!-- Lead-lined cask for spent and hot canisters. Shields them while it holds above 10 % condition; a hot canister cooks it. -->
+  <Item name="" identifier="nuc_cask" category="Equipment" tags="nuc_cask,container" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy" showcontentsintooltip="true">
+    <Price baseprice="300" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
+      <Price storeidentifier="merchantmedical" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="40">
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredItem identifier="lead" amount="4" />
+      <RequiredItem identifier="steel" amount="2" />
+    </Fabricate>
+    <Deconstruct time="20">
+      <Item identifier="lead" amount="2" />
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="384,160,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="264,0,120,150" depth="0.55" origin="0.5,0.5" />
+    <Body width="110" height="146" density="40" />
+    <Holdable slots="RightHand+LeftHand" holdpos="0,-60" handle1="-15,10" handle2="15,10" aimable="false" msg="ItemMsgPickUpSelect" />
+    <ItemContainer capacity="8" maxstacksize="1" canbeselected="true" hideitems="true" slotsperrow="4" uilabel="" msg="ItemMsgOpen">
+      <Containable items="nuc_fuel,nuc_spent" />
+    </ItemContainer>
+    <Repairable selectkey="Action" header="mechanicalrepairsheader" fixDurationHighSkill="10" fixDurationLowSkill="30" msg="ItemMsgRepairWrench">
+      <GuiFrame relativesize="0.25,0.3" minsize="420,320" anchor="Center" style="ItemUI" />
+      <RequiredSkill identifier="mechanical" level="30" />
+      <RequiredItem items="wrench" type="equipped" />
+    </Repairable>
+  </Item>
+
+  <!-- Area radiation monitor: hang it on a wall. Reads the room it's in. -->
+  <Item name="" identifier="nuc_radmonitor" category="Electrical" tags="smallitem,sensor" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" isshootable="true" GrabWhenSelected="true">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="200" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="electrical" level="30" />
+      <RequiredItem identifier="fpgacircuit" />
+      <RequiredItem identifier="copper" />
+      <RequiredItem identifier="steel" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="copper" />
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="320,160,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="180,0,80,110" depth="0.8" origin="0.5,0.5" />
+    <Body width="76" height="106" density="15" />
+    <NucRadMonitor canbeselected="true" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.2,0.22" minsize="360,260" maxsize="460,320" anchor="Center" style="ItemUI" />
+    </NucRadMonitor>
+    <LightComponent range="160" lightcolor="255,140,30,255" powerconsumption="0" IsOn="true" castshadows="false" blinkfrequency="2" allowingameediting="false">
+      <IsActive targetitemcomponent="NucRadMonitor" alarm="eq true" />
+    </LightComponent>
+    <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true">
+      <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
+    </Holdable>
+    <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+      <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel" />
+      <RequiredItem identifier="screwdriver" type="Equipped" />
+      <output name="rate_out" displayname="connection.nuc_rate_out" />
+      <output name="alarm_out" displayname="connection.nuc_alarm_out" />
+    </ConnectionPanel>
+  </Item>
+
+  <!-- Suppression agent cylinders for the reactor's two agent slots. FM-200 is safe to breathe at design strength;
+       Novec 1230 (FK-5-1-12) is the newer, dearer clean agent that stings less in a hot fire; CO2 smothers the fire and
+       anyone left in the room; halon is old salvage. -->
+  <Item name="" identifier="nuc_agent_fm200" category="Equipment" tags="smallitem,nuc_agent" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="250" minavailable="2" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+    </Price>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="128,160,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="80,0,30,90" depth="0.55" origin="0.5,0.5" />
+    <Body width="28" height="88" density="20" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" identifier="nuc_agent_novec" category="Equipment" tags="smallitem,nuc_agent" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <Price baseprice="450" minavailable="1">
+      <Price storeidentifier="merchantcity" />
+      <Price storeidentifier="merchantresearch" />
+      <Price storeidentifier="merchantengineering" />
+    </Price>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="448,160,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="390,0,30,90" depth="0.55" origin="0.5,0.5" />
+    <Body width="28" height="88" density="20" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" identifier="nuc_agent_co2" category="Equipment" tags="smallitem,nuc_agent" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer primary="reactorcab" />
+    <Price baseprice="120" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+    </Price>
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredItem identifier="steel" />
+      <RequiredItem identifier="carbon" amount="2" />
+    </Fabricate>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="192,160,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="112,0,30,90" depth="0.55" origin="0.5,0.5" />
+    <Body width="28" height="88" density="20" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+  <Item name="" identifier="nuc_agent_halon" category="Equipment" tags="smallitem,nuc_agent" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
+    <PreferredContainer secondary="wreckengcab,abandonedengcab,pirateengcab,wreckreactorcab,piratereactorcab" amount="1" spawnprobability="0.06" />
+    <Price baseprice="1000" sold="false" />
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="256,160,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Items/Gear/items.png" sourcerect="144,0,30,90" depth="0.55" origin="0.5,0.5" />
+    <Body width="28" height="88" density="20" />
+    <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
+  </Item>
+</Items>
