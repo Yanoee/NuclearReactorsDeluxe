@@ -83,10 +83,11 @@ public partial class NucCleaner : ItemComponent
 
     public override bool Use(float deltaTime, Character? character = null)
     {
-        if (character == null || item.Condition <= 0f || Net.IsClient) { return false; }
+        if (character == null || item.Condition <= 0f) { return false; }
         var reactor = Item.ItemList.Select(i => i.GetComponent<NucReactor>())
             .FirstOrDefault(r => r is { FullMode: true, Plant: not null } && Vector2.Distance(r.Item.WorldPosition, character.WorldPosition) < 450f);
         if (reactor == null) { return false; }
+        if (Net.IsClient) { return true; }
         item.Condition -= item.MaxCondition * deltaTime / 3f;
         if (item.Condition > 0f) { return true; }
         if (Cartridge) { reactor.FitCartridge(character); } else { reactor.PourCleaner(character); }

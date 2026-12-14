@@ -186,7 +186,7 @@
       <IsActiveConditional targetitemcomponent="NucDecon" frisk="eq 2" />
     </DecorativeSprite>
     <Body width="110" height="210" density="30" />
-    <Holdable selectkey="Select" pickkey="Select" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="8.0" aimpos="55,-10" handle1="-35,0" handle2="35,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true">
+    <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="8.0" aimpos="55,-10" handle1="-35,0" handle2="35,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true">
       <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
     </Holdable>
     <NucDecon canbeselected="true" selectkey="Select" msg="nuc.itemmsg.wash">
@@ -262,9 +262,9 @@
       <sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="280,70,96,120" limb="Torso" canbehiddenbyotherwearables="false" inheritlimbdepth="false" depth="0.6" scale="0.55" origin="0.85,0.55" />
     </Wearable>
     <ItemContainer capacity="2" maxstacksize="1" hideitems="true" slotsperrow="3" containedstateindicatorstyle="tank">
+      <SlotIcon slotindex="2" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
       <Containable items="nuc_soap" />
       <SubContainer capacity="1" maxstacksize="1">
-        <SlotIcon slotindex="2" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
         <Containable items="oxygensource" />
       </SubContainer>
     </ItemContainer>

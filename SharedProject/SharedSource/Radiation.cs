@@ -161,7 +161,7 @@ static class Radiation
             {
                 bot.Inventory.TryPutItem(suit, bot, [InvSlotType.OuterClothes]);
             }
-            else if (bot.Info?.Job?.Prefab.Identifier == "engineer" && bot.AIController is HumanAIController ai)
+            else if (bot.Info?.Job?.Prefab.Identifier.Value is "engineer" or "mechanic" && bot.AIController is HumanAIController ai)
             {
                 if (!fetching.TryGetValue(bot, out var f) || f.Job.Abandon && Timing.TotalTime - f.At > 60 || f.Job.IsCompleted)
                 {

@@ -52,7 +52,7 @@ public partial class NucGeiger : ItemComponent
 // Fuel tongs (design/43): a used canister only leaves the core, the cask or the cooling chamber in their jaws. Loaded, the inner
 // rod slides out to full reach in half a second and the arm holds them out in front; empty, they're carried short. The canister
 // hangs drawn in the jaws (its glow stays on); the plugin draws the rod and the jaws (NucGearClient).
-public partial class NucTongs : ItemComponent
+public partial class NucTongs : ItemComponent, INucActor
 {
     public const float Mouth = 76f, Reach = 110f;  // sprite px: where the outer tube ends, and how far the rod slides out
     public float Extend { get; private set; }
@@ -87,6 +87,15 @@ public partial class NucTongs : ItemComponent
         if (warned.Add(who)) { Note.Show(who, "Too hot to hold. Use the fuel tongs.", true); }
     }
 
+    public void Act(Character who, byte action, float value)
+    {
+        if (action != 0 || Net.IsClient || Held is not Item canister) { return; }
+        if (Entity.FindEntityByID((ushort)value) is not Item target ||
+            !(target.HasTag("nuc_cask".ToIdentifier()) || target.HasTag("nuc_coolchamber".ToIdentifier())) ||
+            target.OwnInventory == null || Vector2.Distance(who.WorldPosition, target.WorldPosition) > 350f) { return; }
+        target.OwnInventory.TryPutItem(canister, who);
+    }
+
     // Clicking a cask or cooling chamber while holding tongs with a used/hot canister puts it straight in without dropping the tongs.
     [HarmonyLib.HarmonyPatch(typeof(Item), nameof(Item.TryInteract))]
     static class TongsIntoCask
@@ -96,6 +105,21 @@ public partial class NucTongs : ItemComponent
             if (user == null || !(__instance.HasTag("nuc_cask".ToIdentifier()) || __instance.HasTag("nuc_coolchamber".ToIdentifier())) || __instance.OwnInventory == null) { return true; }
             NucTongs? tongs = user.HeldItems.Select(i => i.GetComponent<NucTongs>()).FirstOrDefault(t => t?.Held?.GetComponent<NucFuel>() is { Fissioned: true });
             if (tongs?.Held is not Item canister) { return true; }
+            if (Net.IsClient)
+            {
+                if (__instance.OwnInventory.CanBePut(canister))
+                {
+                    Net.Act(tongs.Item, 0, __instance.ID);
+                    Note.Show(user, $"Placed {canister.Name} into {__instance.Name}.");
+                    __result = true;
+                }
+                else
+                {
+                    Note.Show(user, $"{__instance.Name} is full.", true);
+                    __result = false;
+                }
+                return false;
+            }
             if (__instance.OwnInventory.TryPutItem(canister, user))
             {
                 __result = true;

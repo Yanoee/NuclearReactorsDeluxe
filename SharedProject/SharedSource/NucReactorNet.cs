@@ -105,7 +105,7 @@ public partial class NucReactor : INucActor, INucFx
                 if (!Net.IsClient) { Log($"{(Stopping ? "STOP REACTOR" : "STOP CANCELLED")} BY {who.Name.ToUpperInvariant()}"); }
                 break;
             case Do.Scram when !p.ReactorTripped: PowerOn = false; break;
-            case Do.Reset when p.HasPower: PowerOn = true; p.ResetTrip(); break;
+            case Do.Reset when p.HasPower: PowerOn = true; p.ResetTrip(); ClearBotReset(); break;
             case Do.StartTurbine when p.CanStartTurbine: p.StartTurbine(); break;
             case Do.TripTurbine when !p.TurbineTripped:
                 p.TurbineTripped = true;

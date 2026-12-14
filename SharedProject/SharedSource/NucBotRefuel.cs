@@ -295,7 +295,7 @@ public class NucBotRepair : AIObjective
     readonly string code;
     readonly string part;
     readonly bool isLeak;
-    float workTimer;
+    float workTimer, brokenWait;
     bool fitted, done;
     Item? brokenPart, cabinet;
     AIObjectiveGetItem? getItem;
@@ -342,7 +342,13 @@ public class NucBotRepair : AIObjective
         if (fitted)
         {
             brokenPart ??= Owned(IsBroken);
-            if (brokenPart == null || brokenPart.Removed || brokenPart.GetRootInventoryOwner() != character)
+            if (brokenPart == null)
+            {
+                if ((brokenWait += deltaTime) < 1.5f) { return; }  // wait for Entity.Spawner to deliver the broken part
+                done = true;
+                return;
+            }
+            if (brokenPart.Removed || brokenPart.GetRootInventoryOwner() != character)
             {
                 done = true;
                 return;

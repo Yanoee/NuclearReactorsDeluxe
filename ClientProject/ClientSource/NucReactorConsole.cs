@@ -733,10 +733,11 @@ public partial class NucReactor
         ink.Write(code == "" ? "NORMAL" : code, 52, 20, colour, GUIStyle.MonospacedFont, maxWidth: 74);
         ink.TextScale = small;
         bool lookOnly = !Qualified(Character.Controlled);
-        float right = lookOnly || code != "" ? 120 : 0, more = adviceMore > 0 ? 44 : 0;
+        float right = lookOnly || ManualOverride || code != "" ? 124 : 0, more = adviceMore > 0 ? 44 : 0;
         ink.Write(code == "" ? "" : title, 136, 20, colour, GUIStyle.SubHeadingFont, maxWidth: w - 150 - right - more);
         if (more > 0) { ink.Write($"+{adviceMore}", w - 14 - right, 20, new Color(255, 186, 60), GUIStyle.SubHeadingFont, align: 1, maxWidth: more - 6); }
         if (lookOnly) { ink.Write("LOOK ONLY", w - 14, 20, Ink.Red, align: 1, maxWidth: right - 10); }
+        else if (ManualOverride) { ink.Write("CREW OVERRIDE", w - 14, 20, Ink.Amber, align: 1, maxWidth: right - 10); }
         else if (code != "") { ink.Write($"SKALA: ADV {code}", w - 14, 20, Ink.Dim, align: 1, maxWidth: right - 10); }
     }
 
@@ -1033,7 +1034,7 @@ public partial class NucReactor
     {
         if (!AnyoneMay(what) && !Qualified(Character.Controlled))
         {
-            GUI.AddMessage("Not qualified: an engineer or electrical 50 runs the reactor", GUIStyle.Red);
+            GUI.AddMessage("Not qualified: Engineer, Mechanic, Electrical 50, or Captain's Crew Override required", GUIStyle.Red);
             return;
         }
         Net.Act(item, (byte)what, value);

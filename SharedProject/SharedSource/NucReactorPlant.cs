@@ -609,11 +609,19 @@ public partial class NucReactor
     string botResetCause = "";
     bool botResetHeld;
 
+    void ClearBotReset()
+    {
+        botResetAt = -999;
+        botResetCause = "";
+        botResetHeld = false;
+    }
+
     // Every rod in: the central rod and the bank. Fuel can go in by hand.
     public bool ShutDown => Plant is Plant p && p.ShutdownBank <= 0.01 && p.ControlBank <= 0.01;
 
-    // The core still wants a canister: its live ones can't carry the boat's full output, and a channel is free.
-    public bool WantsFuel => Live(Rods()).Sum(r => Specs[FuelOf(r)].KW) < GetMaxOutput() && FreeCoreSlot() >= 0;
+    // The core still wants a canister: its live ones can't carry the boat's full output, a channel is free, and rod margin has room.
+    public bool WantsFuel => Live(Rods()).Sum(r => Specs[FuelOf(r)].KW) < GetMaxOutput() &&
+        Live(Rods()).Sum(r => 1.0 / MarginOf(r)) < 0.999 && FreeCoreSlot() >= 0;
 
     // This canister fits the rods' margin on top of the live ones (burnt-out ones don't count).
     public bool HasMarginFor(Item fresh) => Live(Rods()).Sum(r => 1.0 / MarginOf(r)) + 1.0 / MarginOf(fresh) <= 1.0001;

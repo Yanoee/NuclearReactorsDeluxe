@@ -16,7 +16,7 @@ static partial class Note
 // Medical 30). Like a real electronic dosimeter it chirps with the dose rate (every 4 s above 0.1 mSv/h, twice a second above
 // 10 mSv/h, a steady alarm above 1 Sv/h), beeps three times as the dose passes 1 Sv and 2 Sv, and alarms past 8 Sv.
 // Click to read it; right-click mutes the chirps for 20 s (the alarms can't be muted).
-public partial class NucDosimeter : ItemComponent
+public partial class NucDosimeter : ItemComponent, INucActor
 {
     public const float Deadly = 8000f;
 
@@ -75,13 +75,24 @@ public partial class NucDosimeter : ItemComponent
         if (held == 0f) { Note.Show(character, $"DOSIMETER: {Reading:0} mSv, NOW {Rate:0.0} mSv/h", Reading > 1000f); }
         if (held > 3f && held - deltaTime <= 3f && character.GetSkillLevel("medical".ToIdentifier()) >= 30f)
         {
-            Reading = 0f;
-            windowStart = 0f;
-            window = 0f;
-            Rate = 0f;
+            if (Net.IsClient) { Net.Act(item, 0); }
+            else { Clear(); }
             Note.Show(character, "DOSIMETER CLEARED");
         }
         return true;
+    }
+
+    public void Act(Character who, byte action, float value)
+    {
+        if (action == 0 && who.GetSkillLevel("medical".ToIdentifier()) >= 30f) { Clear(); }
+    }
+
+    void Clear()
+    {
+        Reading = 0f;
+        windowStart = 0f;
+        window = 0f;
+        Rate = 0f;
     }
 
     public override bool SecondaryUse(float deltaTime, Character? character = null)

@@ -432,7 +432,7 @@ public partial class NucReactor
         if ((fireArm || w[0] is not ("HELP" or "STATUS" or "FAULTS" or "ADV" or "ACK" or "TEST" or "ID" or "POWER" or "HEAT" or "FUEL" or "WATER" or "SCRAM" or "GEN" or "VENTS" or "FIRE"))
             && !Qualified(Character.Controlled))
         {
-            return "NOT QUALIFIED. LOOK ONLY: STATUS, POWER, HEAT, FUEL, WATER, FAULTS, ADV, HELP. ANYONE: SCRAM, GEN, VENTS, FIRE RELEASE/ABORT";
+            return "NOT QUALIFIED (NEEDS ENGINEER, MECHANIC, ELEC 50 OR CAPTAIN OVERRIDE). LOOK ONLY: STATUS, POWER, HEAT, FUEL, WATER, FAULTS, ADV, HELP. ANYONE: SCRAM, GEN, VENTS, FIRE RELEASE/ABORT";
         }
         switch (w[0])
         {
