@@ -26,12 +26,17 @@ const ITEM_GROUP_ICONS = {
 };
 
 // ---- sidebar ----
-let lastGroup = "";
-$("#nav").innerHTML = pages.map(p => {
-  const head = p.group !== lastGroup
-    ? `<h6><i class="${GROUP_ICONS[p.group] || "fa-solid fa-folder"}"></i>${(lastGroup = p.group)}</h6>` : "";
-  return `${head}<a href="#/${p.id}" data-id="${p.id}"><i class="${p.icon} nav-ico"></i><span>${p.title}</span></a>`;
-}).join("");
+const grouped = [];
+pages.forEach(p => {
+  let g = grouped.find(x => x.name === p.group);
+  if (!g) { g = { name: p.group, items: [] }; grouped.push(g); }
+  g.items.push(p);
+});
+$("#nav").innerHTML = grouped.map(g =>
+  `<div class="nav-group"><h6><i class="${GROUP_ICONS[g.name] || "fa-solid fa-folder"}"></i>${g.name}</h6>${
+    g.items.map(p => `<a href="#/${p.id}" data-id="${p.id}"><i class="${p.icon} nav-ico"></i><span>${p.title}</span></a>`).join("")
+  }</div>`
+).join("");
 
 // ---- router ----
 function show() {
