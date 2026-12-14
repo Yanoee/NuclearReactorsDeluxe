@@ -595,6 +595,14 @@ public class Plant
             ControlBankMove = ControlBank > 0 ? -1 : 0;
             return;
         }
+        // An empty core: nothing to start. The rods stay in until a live canister is loaded, so loading it trips nothing.
+        if (Canisters <= 0)
+        {
+            AutoRods = false;
+            ShutdownBankOut = false;
+            ControlBankMove = ControlBank > 0 ? -1 : 0;
+            return;
+        }
         bool heatingUp = TAvg < TAvgSetpoint - 5 && TurbineTripped;
         // The control bank holds any core shut down by itself, so the central rod always comes straight out first.
         ShutdownBankOut = true;

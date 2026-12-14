@@ -240,7 +240,7 @@
     <div class="tab"><img class="shot" src="media/03-skala.png" alt="SKALA tab"><p>Plant computer with <b>always-true readings</b> (use to verify drifting panel sensors), F1–F6 pages, full command line, fault testing, and event log.</p></div>
     <div class="tab"><img class="shot" src="media/04-coremap.png" alt="Core Map tab"><p>Rod bank indicators, core temperatures, 4-quarter cartogram matching canister slots 1–4, canister bars, and 10-minute trend graph.</p></div>
     <div class="tab"><img class="shot" src="media/05-alarms.png" alt="Alarms tab"><p>Full 34-tile annunciator board, active plant faults strip, and FIRST OUT trip cause.</p></div>
-    <div class="tab"><img class="shot" src="media/06-bridge.png" alt="Bridge panel"><p>Captain-only panel on the navigation terminal: status lamps, SCRAM, fire release/abort, Circle William vent dampers, General Alarm, and Alarm Silence.</p></div>
+    <div class="tab"><img class="shot" src="media/06-bridge.png" alt="Bridge panel"><p>Captain-only panel on the navigation terminal: status lamps, SCRAM, fire release/abort, Circle William vent dampers, General Alarm, Alarm Silence, and <b>Crew Override</b> (unlocks reactor controls for everyone).</p></div>
     <div class="tab"><img class="shot" src="media/07-pda.png" alt="Reactor PDA"><p>Handheld dosimeter + radio link (requires Link Chip): live plant status, remote TEST/ID fault diagnostics, alarm log, dose monitor, and ship radiation map.</p></div>
   </div>
   <h2 id="skala-cmds">Key SKALA Commands</h2>
@@ -257,7 +257,7 @@
     <tr><td><code>SCRAM</code> / <code>RESET</code> / <code>STOP</code></td><td>Emergency scram, trip reset, or calm shutdown</td></tr>
   </table></div>
   <h2 id="who">Permissions</h2>
-  <p>Engineers (or anyone with Electrical 50+) have full console control. Unqualified crew get <code>LOOK ONLY</code>, but <b>anyone</b> may SCRAM, run the generator, fight fire, shut vents, or run TEST/ID/part fits.</p>
+  <p>Engineers, Mechanics, and anyone with Electrical 50+ have full console control. If the Engineer and Mechanic are down, the Captain can flip <b>CREW OVERRIDE</b> on the Bridge Panel to unlock reactor controls for all crew. Unqualified crew otherwise get <code>LOOK ONLY</code>, though <b>anyone</b> may SCRAM, run the generator, fight fire, shut vents, or run TEST/ID/part fits.</p>
 </template>
 
 <template id="alarms" data-title="Trips & Alarms" data-group="Operation" data-icon="fa-solid fa-bell">

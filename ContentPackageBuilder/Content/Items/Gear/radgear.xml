@@ -135,7 +135,7 @@
   </Item>
 
   <!-- Soap water: decon solution for the shower and the sprayer. Condition is how full it is. -->
-  <Item name="" identifier="nuc_soapwater" maxstacksize="8" maxstacksizecharacterinventory="1" category="Medical" tags="smallitem,nuc_soap" cargocontaineridentifier="mediccrate" scale="0.5" impactsoundtag="impact_soft">
+  <Item name="" identifier="nuc_soapwater" maxstacksize="8" maxstacksizecharacterinventory="3" category="Medical" tags="smallitem,nuc_soap" cargocontaineridentifier="mediccrate" scale="0.5" impactsoundtag="impact_soft" health="100">
     <PreferredContainer primary="reactorcab" />
     <Price baseprice="60" minavailable="1" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
@@ -156,7 +156,7 @@
 
   <!-- Decon booth: a walk-in shower frame. Hang it anywhere with a wrench, put a soap water canister in it, use it for an
        8 second wash of everyone standing inside. The monitor on the left post lights green (clean) or red (still dirty). -->
-  <Item name="" identifier="nuc_decon" category="Equipment" tags="nuc_decon" cargocontaineridentifier="metalcrate" scale="0.9" impactsoundtag="impact_metal_heavy" isshootable="true" GrabWhenSelected="true">
+  <Item name="" identifier="nuc_decon" category="Equipment" tags="nuc_decon" cargocontaineridentifier="metalcrate" scale="0.55" impactsoundtag="impact_metal_heavy" isshootable="true" GrabWhenSelected="true">
     <Price baseprice="1345" minavailable="1" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
@@ -185,12 +185,14 @@
     <DecorativeSprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="480,90,16,16" depth="0.84" offset="-58,34" origin="0.5,0.5">
       <IsActiveConditional targetitemcomponent="NucDecon" frisk="eq 2" />
     </DecorativeSprite>
-    <Body width="140" height="240" density="30" />
-    <Holdable selectkey="Select" pickkey="Select" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="8.0" aimpos="65,-10" handle1="-60,0" handle2="60,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true">
+    <Body width="110" height="210" density="30" />
+    <Holdable selectkey="Select" pickkey="Select" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="8.0" aimpos="55,-10" handle1="-35,0" handle2="35,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true">
       <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
     </Holdable>
-    <NucDecon canbeselected="true" selectkey="Use" msg="nuc.itemmsg.wash" />
-    <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="true" containedstateindicatorstyle="tank" msg="ItemMsgOpen">
+    <NucDecon canbeselected="true" selectkey="Select" msg="nuc.itemmsg.wash">
+      <GuiFrame relativesize="0.18,0.2" minsize="300,190" maxsize="360,220" anchor="Center" relativeoffset="0,-0.08" style="ItemUI" />
+    </NucDecon>
+    <ItemContainer capacity="1" maxstacksize="1" canbeselected="true" hideitems="true" hudpos="0.5,0.68" containedstateindicatorstyle="tank" msg="ItemMsgOpen">
       <Containable items="nuc_soap" />
     </ItemContainer>
     <LightComponent range="160" lightcolor="120,200,255,180" powerconsumption="0" IsOn="true" castshadows="false" allowingameediting="false">
@@ -259,8 +261,12 @@
     <Wearable slots="Any,Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
       <sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="280,70,96,120" limb="Torso" canbehiddenbyotherwearables="false" inheritlimbdepth="false" depth="0.6" scale="0.55" origin="0.85,0.55" />
     </Wearable>
-    <ItemContainer capacity="3" maxstacksize="1" hideitems="true" slotsperrow="3" containedstateindicatorstyle="tank">
-      <Containable items="nuc_soap,oxygensource" />
+    <ItemContainer capacity="2" maxstacksize="1" hideitems="true" slotsperrow="3" containedstateindicatorstyle="tank">
+      <Containable items="nuc_soap" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <SlotIcon slotindex="2" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+        <Containable items="oxygensource" />
+      </SubContainer>
     </ItemContainer>
   </Item>
 

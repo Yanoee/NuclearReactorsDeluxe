@@ -12,13 +12,16 @@ public partial class NucReactor : INucActor, INucFx
     {
         Scram, Reset, StartTurbine, TripTurbine, Auto, CentralRod, Overdrive, PumpA, PumpB, Rods, Flow, Turbine,
         Generator, Flood, Release, Abort, AutoRelease, CircleWilliam, BattleShort, Test, Identify, Setpoint, AccumHold, Valve, PatchLeak, Stop,
-        Maint, Exchange, FitPart, ShipPower, DumpMode, GeneralAlarm, Silence
+        Maint, Exchange, FitPart, ShipPower, DumpMode, GeneralAlarm, Silence, ManualOverride
     }
 
     public enum Show : byte { Discharge, CircleWilliam, Flooded, GenStart, GenStop, GenCrank, Silenced }
 
-    // The bridge's GENERAL ALARM switch and ALARM SILENCE, on the nav terminal (design/59): the captain's alone.
+    // The bridge's GENERAL ALARM switch, ALARM SILENCE, and MANUAL OVERRIDE, on the nav terminal: the captain's alone.
     public bool GeneralAlarm;
+
+    [Serialize(false, IsPropertySaveable.Yes)]
+    public bool ManualOverride { get; set; }
 
     public static bool IsCaptain(Character? who) => who?.Info?.Job?.Prefab.Identifier == "captain";
 
@@ -29,7 +32,7 @@ public partial class NucReactor : INucActor, INucFx
 
     // TEST and ID also work by radio from a linked PDA; bridge controls work from the nav terminal.
     public static bool Remote(byte action) => action is (byte)Do.Test or (byte)Do.Identify;
-    public static bool FromBridge(byte action) => (Do)action is Do.Scram or Do.Release or Do.Abort or Do.CircleWilliam or Do.GeneralAlarm or Do.Silence;
+    public static bool FromBridge(byte action) => (Do)action is Do.Scram or Do.Release or Do.Abort or Do.CircleWilliam or Do.GeneralAlarm or Do.Silence or Do.ManualOverride;
 
     // An ID code travels as two characters packed in the value.
     public static float Pack(string code) => code.Length < 2 ? 0 : code[0] * 256 + code[1];
@@ -37,13 +40,14 @@ public partial class NucReactor : INucActor, INucFx
     // STOP REACTOR drives the rods and the turbine itself: those levers wait until it's done or cancelled.
     public bool LeverLocked(Plant p, int i) => Stopping && i != 1 || i == 0 && (!p.HasPower || p.Automation || p.ReactorTripped || p.ShutdownBank < 1);
 
-    // Engineers run the reactor whatever their electrical skill; anyone else needs the skill the item asks for.
+    // Engineers and Mechanics run the reactor whatever their electrical skill; anyone else needs the skill the item asks for,
+    // unless the Captain flips the Bridge Manual Override switch.
     // Without it the console is look-only, but anyone may SCRAM, fight a fire, run the generator or work the pipes.
-    public bool Qualified(Character? who) => who == null || HasRequiredSkills(who);
+    public bool Qualified(Character? who) => ManualOverride || who == null || HasRequiredSkills(who);
 
     public static bool AnyoneMay(Do what) =>
         what is Do.Scram or Do.Release or Do.Abort or Do.CircleWilliam or Do.Generator or Do.Valve or Do.PatchLeak or Do.Test or Do.Identify or Do.FitPart
-            or Do.GeneralAlarm or Do.Silence;
+            or Do.GeneralAlarm or Do.Silence or Do.ManualOverride;
 
     [HarmonyPatch]
     static class EngineersNeedNoSkill
@@ -53,7 +57,7 @@ public partial class NucReactor : INucActor, INucFx
 
         static void Postfix(ItemComponent __instance, Character character, ref Skill? insufficientSkill, ref bool __result)
         {
-            if (__result || __instance is not NucReactor || character?.Info?.Job?.Prefab.Identifier != "engineer") { return; }
+            if (__result || __instance is not NucReactor || character?.Info?.Job?.Prefab.Identifier.Value is not ("engineer" or "mechanic")) { return; }
             __result = true;
             insufficientSkill = null;
         }
@@ -64,13 +68,22 @@ public partial class NucReactor : INucActor, INucFx
         if (Plant is not Plant p) { return; }
         if (!AnyoneMay((Do)action) && !Qualified(who) || !float.IsFinite(value)) { return; }  // a client's number is never trusted
         bool on = value > 0.5f;
-        if ((Do)action is Do.GeneralAlarm or Do.Silence)
+        if ((Do)action is Do.GeneralAlarm or Do.Silence or Do.ManualOverride)
         {
             if (!IsCaptain(who) || Net.IsClient) { return; }
             if ((Do)action == Do.Silence)
             {
                 Net.Fx(item, (byte)Show.Silenced);
                 Log($"ALARMS SILENCED FROM THE BRIDGE BY {who.Name.ToUpperInvariant()}");
+            }
+            else if ((Do)action == Do.ManualOverride)
+            {
+                if (ManualOverride != on)
+                {
+                    ManualOverride = on;
+                    SyncTimer = 0f;
+                    Log($"REACTOR CREW OVERRIDE {(on ? "ON" : "OFF")} FROM THE BRIDGE BY {who.Name.ToUpperInvariant()}");
+                }
             }
             else if (GeneralAlarm != on)
             {
@@ -174,13 +187,14 @@ public partial class NucReactor : INucActor, INucFx
     partial void PlayFx(Show kind);
 
     public PlantMsg ToMsg() => new(item.ID, PlantState, FullMode, Wrecked, LimpMode, GeneratorRunning, CircleWilliam, SuppressionArmed,
-        SuppressionCountdown, Faults, AutoTemp, PowerOn, Stopping, LogTotal, EventLog.TakeLast(12).ToArray(), ShipPower, GeneralAlarm, TestLocksString);
+        SuppressionCountdown, Faults, AutoTemp, PowerOn, Stopping, LogTotal, EventLog.TakeLast(12).ToArray(), ShipPower, GeneralAlarm, TestLocksString, ManualOverride);
 
     public void Read(PlantMsg m)
     {
         var mine = Plant;
         PlantState = m.State;
         GeneralAlarm = m.GeneralAlarm;
+        ManualOverride = m.ManualOverride;
         ReadTestLocks(m.TestLocks);
         if (keepControls > 0f && mine != null && Plant is Plant p)
         {

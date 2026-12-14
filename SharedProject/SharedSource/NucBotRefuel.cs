@@ -35,7 +35,7 @@ public class NucBotRefuel : AIObjective
     Item? Owned(Func<Item, bool> what) => character.Inventory.FindItem(what, recursive: true);
 
     bool Fresh(Item i) => i.HasTag("nuc_fuel".ToIdentifier()) && i.GetComponent<NucFuel>() is { Fissioned: false, Reactor: null } &&
-        NucReactor.LicenceFor(i) <= reactor!.FuelLicence;
+        NucReactor.LicenceFor(i) <= reactor!.FuelLicence && reactor.HasMarginFor(i);
 
     static bool IsTongs(Item i) => i.GetComponent<NucTongs>() != null;
     static bool EmptyTongs(Item i) => i.GetComponent<NucTongs>() is { Held: null };
@@ -172,6 +172,263 @@ public class NucBotRefuel : AIObjective
         {
             if (item.GetComponent<NucFuel>() is not { Fissioned: true }) { return true; }
             __result = new NucBotRefuel(__instance.character, __instance.objectiveManager, null, item);
+            return false;
+        }
+    }
+}
+
+// Cold-start / low-fuel / empty-diesel loader for an operator bot.
+// Loads fresh licensed canisters (within rod margin) into a shut-down core until it covers the boat's output,
+// or fetches a fresh diesel can for the emergency generator.
+public class NucBotLoad : AIObjective
+{
+    public enum Job { Fuel, Diesel }
+
+    public override Identifier Identifier { get; set; } = "nuc load".ToIdentifier();
+
+    readonly NucReactor reactor;
+    readonly Job job;
+    bool done;
+    AIObjectiveGetItem? getItem;
+    AIObjectiveGoTo? goTo;
+
+    public NucBotLoad(Character bot, AIObjectiveManager manager, NucReactor reactor, Job job) : base(bot, manager, 1f)
+    {
+        this.reactor = reactor;
+        this.job = job;
+    }
+
+    protected override bool CheckObjectiveState() => done;
+
+    protected override float GetPriority() => Priority = AIObjectiveManager.LowestOrderPriority - 1;
+
+    Item? Owned(Func<Item, bool> what) => character.Inventory.FindItem(what, recursive: true);
+
+    bool FreshFuel(Item i) => i.HasTag("nuc_fuel".ToIdentifier()) && i.Condition > 0f &&
+        i.GetComponent<NucFuel>() is { Fissioned: false, Reactor: null } &&
+        NucReactor.LicenceFor(i) <= reactor.FuelLicence && reactor.HasMarginFor(i);
+
+    public static bool GoodDiesel(Item i, NucReactor reactor) =>
+        i.Prefab.Identifier == "nuc_diesel" && i.Condition > 0f && i.Container != reactor.Item;
+
+    void GiveUp(string why)
+    {
+        character.Speak(why, identifier: "nuc_load".ToIdentifier(), minDurationBetweenSimilar: 60f);
+        reactor.BotLoadAt = Timing.TotalTime;
+        Abandon = true;
+    }
+
+    bool Reach(Item target, string fail)
+    {
+        if (character.CanInteractWith(target, out _, checkLinked: false)) { return true; }
+        TryAddSubObjective(ref goTo, () => new AIObjectiveGoTo(target, character, objectiveManager, minimumCloseEnoughDistance: 50f),
+            onAbandon: () => GiveUp(fail), onCompleted: () => RemoveSubObjective(ref goTo));
+        return false;
+    }
+
+    protected override void Act(float deltaTime)
+    {
+        if (reactor.Item.Removed) { done = true; return; }
+        if (job == Job.Fuel)
+        {
+            if (!reactor.ShutDown || !reactor.WantsFuel) { done = true; return; }
+            if (Owned(FreshFuel) is not Item fuel)
+            {
+                TryAddSubObjective(ref getItem, () => new AIObjectiveGetItem(character, "nuc_fuel".ToIdentifier(), objectiveManager, equip: false)
+                {
+                    ItemFilter = FreshFuel,
+                    GetItemPriority = i => NucReactor.Specs[NucReactor.FuelOf(i)].KW / 5500f,
+                    AllowToFindDivingGear = false,
+                }, onAbandon: () => GiveUp(reactor.Rods().Any(r => r.Condition > 0f)
+                    ? "No more compatible fuel canisters aboard."
+                    : "No fresh fuel canisters aboard to start the reactor."));
+                return;
+            }
+            if (!Reach(reactor.Item, "I can't get back to the reactor.")) { return; }
+            int slot = reactor.FreeCoreSlot();
+            if (slot < 0) { done = true; return; }
+            if (reactor.Item.OwnInventory.TryPutItem(fuel, slot, false, false, character))
+            {
+                reactor.Log($"FUEL LOADED BY {character.Name.ToUpperInvariant()}: {fuel.Name.ToUpperInvariant()}");
+                RemoveSubObjective(ref getItem);
+            }
+            else { GiveUp("Can't fit the fuel canister in the core."); }
+            if (!reactor.WantsFuel) { done = true; }
+            return;
+        }
+
+        // Job.Diesel
+        if (reactor.GeneratorTanks.Any() || reactor.GeneratorSlotFree() < 0) { done = true; return; }
+        if (Owned(i => GoodDiesel(i, reactor)) is not Item can)
+        {
+            TryAddSubObjective(ref getItem, () => new AIObjectiveGetItem(character, "nuc_diesel".ToIdentifier(), objectiveManager, equip: false)
+            {
+                ItemFilter = i => GoodDiesel(i, reactor),
+                AllowToFindDivingGear = false,
+            }, onAbandon: () => GiveUp("No full diesel cans aboard for the emergency generator."));
+            return;
+        }
+        if (!Reach(reactor.Item, "I can't get back to the reactor.")) { return; }
+        int gslot = reactor.GeneratorSlotFree();
+        if (gslot < 0) { done = true; return; }
+        if (reactor.Item.OwnInventory.GetItemAt(gslot) is Item empty && empty.Condition <= 0f)
+        {
+            empty.Drop(character);
+        }
+        if (reactor.Item.OwnInventory.TryPutItem(can, gslot, false, false, character))
+        {
+            reactor.Log($"DIESEL LOADED BY {character.Name.ToUpperInvariant()}");
+            done = true;
+        }
+        else { GiveUp("Can't load the diesel can."); }
+    }
+}
+
+// Bot reactor fault repair: fetches the right spare part, fits it (swapping out the broken part),
+// puts the broken part away in the mechanic/reactor cabinet, and runs TEST to clear the fault.
+// Also handles steam-leak faults (T7/T8) by shutting the valve, patching with a wrench, testing, and reopening.
+public class NucBotRepair : AIObjective
+{
+    public override Identifier Identifier { get; set; } = "nuc repair".ToIdentifier();
+
+    readonly NucReactor reactor;
+    readonly string code;
+    readonly string part;
+    readonly bool isLeak;
+    float workTimer;
+    bool fitted, done;
+    Item? brokenPart, cabinet;
+    AIObjectiveGetItem? getItem;
+    AIObjectiveGoTo? goTo;
+
+    public NucBotRepair(Character bot, AIObjectiveManager manager, NucReactor reactor, string code) : base(bot, manager, 1f)
+    {
+        this.reactor = reactor;
+        this.code = code;
+        isLeak = NucReactor.AtPipe(code);
+        part = NucReactor.Orders.TryGetValue(code, out var o) ? o.Part : "";
+    }
+
+    protected override bool CheckObjectiveState() => done;
+
+    protected override float GetPriority() => Priority = AIObjectiveManager.LowestOrderPriority - 1;
+
+    Item? Owned(Func<Item, bool> what) => character.Inventory.FindItem(what, recursive: true);
+
+    bool IsSpare(Item i) => i.GetComponent<NucPart>()?.Part == part && i.Condition > 0f;
+    bool IsBroken(Item i) => i.Prefab.Identifier == $"nuc_part_{part}_broken";
+    static bool IsWrench(Item i) => i.Prefab.Identifier == "wrench" || i.HasTag("wrench".ToIdentifier());
+
+    void GiveUp(string why)
+    {
+        character.Speak(why, identifier: "nuc_repair".ToIdentifier(), minDurationBetweenSimilar: 60f);
+        reactor.BotRepairAt = Timing.TotalTime;
+        Abandon = true;
+    }
+
+    bool Reach(Item target, string fail)
+    {
+        if (character.CanInteractWith(target, out _, checkLinked: false)) { return true; }
+        TryAddSubObjective(ref goTo, () => new AIObjectiveGoTo(target, character, objectiveManager, minimumCloseEnoughDistance: 60f),
+            onAbandon: () => GiveUp(fail), onCompleted: () => RemoveSubObjective(ref goTo));
+        return false;
+    }
+
+    protected override void Act(float deltaTime)
+    {
+        if (reactor.Item.Removed || reactor.Plant is not Plant p) { done = true; return; }
+
+        // Phase 2: after fitting a spare part, carry the removed broken part into the mechanic or reactor cabinet.
+        if (fitted)
+        {
+            brokenPart ??= Owned(IsBroken);
+            if (brokenPart == null || brokenPart.Removed || brokenPart.GetRootInventoryOwner() != character)
+            {
+                done = true;
+                return;
+            }
+            if (cabinet == null || cabinet.Removed || cabinet.OwnInventory?.CanBePut(brokenPart) != true)
+            {
+                Item? rCab = Item.ItemList.FirstOrDefault(i => i.Submarine == reactor.Item.Submarine && i.HasTag("reactorcab".ToIdentifier()) && i.OwnInventory != null);
+                Item? mCab = NucReactor.MechanicCabinet(reactor.Item.Submarine!, rCab);
+                cabinet = (mCab?.OwnInventory?.CanBePut(brokenPart) == true ? mCab : null)
+                    ?? (rCab?.OwnInventory?.CanBePut(brokenPart) == true ? rCab : null);
+                RemoveSubObjective(ref goTo);
+                if (cabinet == null)
+                {
+                    brokenPart.Drop(character);
+                    done = true;
+                    return;
+                }
+            }
+            if (!Reach(cabinet, "I can't reach the cabinet for the broken part.")) { return; }
+            cabinet.OwnInventory.TryPutItem(brokenPart, character);
+            done = true;
+            return;
+        }
+
+        // Fault already cleared by someone else.
+        var entry = reactor.FaultList.FirstOrDefault(f => f.Code == code);
+        if (entry.Code == null || entry.State != 'I') { done = true; return; }
+
+        if (isLeak)
+        {
+            if (Owned(IsWrench) is not Item wrench)
+            {
+                TryAddSubObjective(ref getItem, () => new AIObjectiveGetItem(character, "wrench".ToIdentifier(), objectiveManager, equip: true)
+                {
+                    ItemFilter = IsWrench,
+                    AllowToFindDivingGear = false,
+                }, onAbandon: () => GiveUp($"Need a wrench to patch steam leak {code}."));
+                return;
+            }
+            if (!Reach(reactor.Item, "I can't reach the turbine.")) { return; }
+            if (!character.HeldItems.Contains(wrench)) { character.Inventory.TryPutItem(wrench, character, [InvSlotType.RightHand, InvSlotType.LeftHand]); }
+            int section = code == "T7" ? 1 : 2;
+            if (section == 1 && !p.InletShut) { p.InletShut = true; reactor.Log($"MAIN STEAM STOP VALVE SHUT BY {character.Name.ToUpperInvariant()}"); }
+            else if (section == 2 && !p.CrossoverShut) { p.CrossoverShut = true; reactor.Log($"CROSSOVER VALVE SHUT BY {character.Name.ToUpperInvariant()}"); }
+            if ((workTimer += deltaTime) < 3f) { return; }
+            reactor.PatchLeak(character, section);
+            reactor.TestSystem('T');
+            if (section == 1) { p.InletShut = false; } else { p.CrossoverShut = false; }
+            reactor.Log($"{NucReactor.ValveNames[section - 1]} OPENED BY {character.Name.ToUpperInvariant()}");
+            character.Speak($"Steam leak {code} patched and valve back open.", identifier: "nuc_repair_done".ToIdentifier(), minDurationBetweenSimilar: 20f);
+            done = true;
+            return;
+        }
+
+        // Spare-part fault: fetch the spare part, fit it at the reactor, test, then stow the broken part.
+        if (part.Length == 0) { done = true; return; }
+        if (Owned(IsSpare) == null)
+        {
+            string partName = NucReactor.PartNames.GetValueOrDefault(part, part);
+            TryAddSubObjective(ref getItem, () => new AIObjectiveGetItem(character, $"nuc_part_{part}".ToIdentifier(), objectiveManager, equip: false)
+            {
+                ItemFilter = IsSpare,
+                AllowToFindDivingGear = false,
+            }, onAbandon: () => GiveUp($"No {partName} aboard for reactor fault {code}."));
+            return;
+        }
+        if (!Reach(reactor.Item, "I can't reach the reactor to fit the part.")) { return; }
+        if ((workTimer += deltaTime) < 4f) { return; }
+        reactor.FitPart(character, code, ok: true);
+        reactor.TestSystem(code[0]);
+        character.Speak($"Reactor fault {code} fixed and back in service. Putting the broken part in the cabinet.", identifier: "nuc_repair_done".ToIdentifier(), minDurationBetweenSimilar: 20f);
+        fitted = true;
+    }
+
+    // Intercept vanilla repair bots targeting our reactor when an identified part or steam-leak fault is open.
+    [HarmonyPatch(typeof(AIObjectiveRepairItem), "Act")]
+    static class BotRepairReactorFault
+    {
+        static bool Prefix(AIObjectiveRepairItem __instance, Item ___item)
+        {
+            if (Net.IsClient || ___item?.GetComponent<NucReactor>() is not { FullMode: true, Wrecked: false } reactor) { return true; }
+            if (__instance.SubObjectives.Any(o => o is NucBotRepair)) { return false; }
+            if (Timing.TotalTime - reactor.BotRepairAt <= 60) { return true; }
+            var job = reactor.FaultList.FirstOrDefault(f => f.State == 'I' && (NucReactor.NeedsPart(f.Code) || NucReactor.AtPipe(f.Code)));
+            if (job.Code == null) { return true; }
+            __instance.AddSubObjective(new NucBotRepair(__instance.character, __instance.objectiveManager, reactor, job.Code));
             return false;
         }
     }

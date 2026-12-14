@@ -127,18 +127,33 @@ public partial class NucDecon : ItemComponent, INucActor, INucFx
 
     float washLeft;
 
-    public NucDecon(Item item, ContentXElement element) : base(item, element) { IsActive = true; }
+    public float WashProgress => washLeft > 0f ? Math.Clamp(1f - washLeft / WashTime, 0f, 1f) : 0f;
+    public float WashSecondsLeft => Math.Max(0f, washLeft);
+
+    public NucDecon(Item item, ContentXElement element) : base(item, element)
+    {
+        IsActive = true;
+        InitProjSpecific();
+    }
+
+    partial void InitProjSpecific();
 
     public Item? Soap => item.OwnInventory?.AllItems.FirstOrDefault(i => i.Condition > 0f);
 
     public int WashesLeft => Soap is Item soap ? (int)MathF.Ceiling(soap.Condition / soap.MaxCondition * 10f - 0.01f) : 0;
 
-    public override bool Select(Character character)
+    public float SoapPercent => Soap is Item soap ? Math.Clamp(soap.Condition / soap.MaxCondition, 0f, 1f) : 0f;
+
+    public override bool Select(Character character) => true;
+
+    public void TriggerWash(Character? character)
     {
-        if (washLeft <= 0f && Soap == null) { Say(character, "nuc.decon.nosoap"); }
+        if (washLeft <= 0f && Soap == null)
+        {
+            if (character != null) { Say(character, "nuc.decon.nosoap"); }
+        }
         else if (Net.IsClient) { Net.Act(item, 0); }
         else { StartWash(); }
-        return false;
     }
 
     public void Act(Character who, byte action, float value)

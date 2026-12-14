@@ -582,7 +582,6 @@ public partial class NucReactor
     // Tests and IDs of a system lock for 20 s after a wrong ID.
     readonly Dictionary<char, float> testLock = [];
     string lastFault = "";
-    bool botFixed;
 
     public string TestLocksString => string.Join(",", testLock.Where(kv => kv.Value > 0f)
         .Select(kv => FormattableString.Invariant($"{kv.Key}:{kv.Value:0.0}")));
@@ -615,16 +614,13 @@ public partial class NucReactor
         if (Net.IsClient) { return; }
 
         var list = FaultList;
-        // A bot given the repair order does the whole job, parts and all; a player's screwdriver only does the screwdriver jobs.
-        // Only while a part job is open: a bot patching the casing on its own earlier doesn't count.
-        if (item.GetComponent<Repairable>()?.CurrentFixer is { IsBot: true } bot && bot.CurrentOrders?.Any(o => o.Identifier.Value.StartsWith("repair")) == true &&
-            list.Any(f => f.State == 'I' && NeedsPart(f.Code))) { botFixed = true; }
-        bool Done((string Code, char State) f) => f.State == 'I' && !AtPipe(f.Code) && (botFixed || !NeedsPart(f.Code));
+        // Screwdriver faults (R1/R2/S1/S2) finish when the reactor condition is repaired to >= 90%.
+        // Spare-part faults (S3/P1/P2/G1/T1/T2/T4) require FitPart (by player or NucBotRepair), and leaks (T7/T8) require PatchLeak.
+        bool Done((string Code, char State) f) => f.State == 'I' && !AtPipe(f.Code) && !NeedsPart(f.Code);
         if (list.Any(Done) && item.Condition >= item.MaxCondition * 0.9f)
         {
             foreach (var f in list.Where(Done)) { Log($"{f.Code} REPAIRED: RUN TEST {f.Code[0]}"); }
             SetFaults(list.Select(f => Done(f) ? (f.Code, 'R') : f));
-            botFixed = false;
         }
         // Buzzin' engineers know the plant by ear: they find a fault as they work on it.
         if (list.Any(f => f.State == 'D') && Character.CharacterList.FirstOrDefault(c => c.SelectedItem == item && !c.IsDead && c.HasTalent("buzzing".ToIdentifier())) is Character buzz)
@@ -684,9 +680,31 @@ public partial class NucReactor
         list[at] = (code, 'I');
         SetFaults(list);
         Log($"WORK ORDER {code}: {WorkOrder(code)}");
+        item.Condition = Math.Min(item.Condition, item.MaxCondition * (AtPipe(code) ? 0.75f : 0.45f));
         if (AtPipe(code)) { return $"WORK ORDER {code}: {WorkOrder(code)}. {PipeFix(code)}"; }
-        item.Condition = Math.Min(item.Condition, item.MaxCondition * 0.45f);
         return $"WORK ORDER {code}: {WorkOrder(code)}";
+    }
+
+    public void AnnounceFault(Character bot, string code)
+    {
+        var info = FaultInfo.FirstOrDefault(i => i.Code == code);
+        string name = info.Name ?? code;
+        string msg;
+        if (AtPipe(code))
+        {
+            msg = $"Reactor steam leak {code} ({name}). Mechanic needed at the turbine with a wrench!";
+        }
+        else if (NeedsPart(code) && Orders.TryGetValue(code, out var order))
+        {
+            string partName = PartNames.GetValueOrDefault(order.Part, order.Part);
+            string trade = order.Trade == "MECHANIC" ? "Mechanic" : "Engineer";
+            msg = $"Reactor fault {code} ({name}). {trade} needed to replace {partName}!";
+        }
+        else
+        {
+            msg = $"Reactor fault {code} ({name}). Engineer needed for screwdriver repair!";
+        }
+        bot.Speak(msg, identifier: $"nuc_fault_{code}".ToIdentifier(), minDurationBetweenSimilar: 45f);
     }
 
     // Advice for the first fault on the list (Alarms.Tips): <code>a once identified, <code>b once repaired,
@@ -740,6 +758,7 @@ public partial class NucReactor
         if (list[at].State == 'D' && !who.HasTalent("buzzing".ToIdentifier())) { return "WHICH LEAK? TEST T AND ID THE CODE FIRST"; }
         list[at] = (code, 'R');
         SetFaults(list);
+        if (!list.Any(f => f.State == 'I' && !AtPipe(f.Code))) { item.Condition = Math.Max(item.Condition, item.MaxCondition * 0.9f); }
         Log($"{code} FIXED BY {who.Name.ToUpperInvariant()}: TEST T, THEN OPEN THE {ValveNames[section - 1]}");
         return $"LEAK FIXED. TEST T AT SKALA, THEN OPEN THE {ValveNames[section - 1]}";
     }

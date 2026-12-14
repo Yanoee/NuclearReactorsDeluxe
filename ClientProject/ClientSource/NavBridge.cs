@@ -179,11 +179,19 @@ sealed class NavBridge(bool full)
             Say(d, font, "ON", 96, 380, 9, Print);
             Say(d, font, "OFF", 96, 408, 9, Print);
             Pilot(d, font, 150, 394, 13, LampRed, ga && blink, "", "The general alarm is sounding.");
-            Lens(d, font, 222, 362, 40, LampWhite, false, "TEST", "LAMP TEST\nHold to light every lamp.", () => { }, anyone: true);
-            Say(d, font, "LAMP TEST", 242, 412, 8, Print);
-            Lens(d, font, 292, 362, 40, LampAmber, false, "SILENCE", "ALARM SILENCE\nQuiets the alarms sounding now. New ones still sound.", () => Act(Do.Silence));
-            Say(d, font, "ALARM SILENCE", 312, 412, 8, Print);
-            Taped(d, pen, 366, 362, 560, 404, 2, "CAPTAIN ONLY.", "everyone else: hands off");
+            Lens(d, font, 212, 362, 40, LampWhite, false, "TEST", "LAMP TEST\nHold to light every lamp.", () => { }, anyone: true);
+            Say(d, font, "LAMP TEST", 232, 412, 8, Print);
+            Lens(d, font, 276, 362, 40, LampAmber, false, "SILENCE", "ALARM SILENCE\nQuiets the alarms sounding now. New ones still sound.", () => Act(Do.Silence));
+            Say(d, font, "ALARM SILENCE", 296, 412, 8, Print);
+
+            bool ov = r.ManualOverride;
+            Engraved(d, font, "CREW OVERRIDE", 462, 346);
+            ToggleCustom(d, 408, 392, 34, ov,
+                $"REACTOR CREW OVERRIDE: {(ov ? "ON" : "OFF")}\nCaptain only. When ON, any crew member can operate the reactor.",
+                () => Act(Do.ManualOverride, ov ? 0f : 1f));
+            Say(d, font, "ON", 438, 380, 9, Print);
+            Say(d, font, "OFF", 438, 408, 9, Print);
+            Pilot(d, font, 512, 392, 13, LampAmber, ov, "UNLOCKED", "Reactor console unlocked for all crew.");
             foreach (var (x, y) in new[] { (22f, 22f), (22f, 418f), (578f, 418f) }) { Part(d, BoardArt.Screw, x - 7, y - 7, x + 7, y + 7); }
             // Close: a black knob in the top right corner with a white X.
             bool overX = d.Over(560, 6, 590, 36);
@@ -226,16 +234,21 @@ sealed class NavBridge(bool full)
     }
 
     // GENERAL ALARM: a bat toggle, up is on.
-    void Toggle(Ink d, float cx, float cy, float size, bool on)
+    void Toggle(Ink d, float cx, float cy, float size, bool on) =>
+        ToggleCustom(d, cx, cy, size, on,
+            $"GENERAL ALARM: {(on ? "ON" : "OFF")}\nSounds through the whole boat until switched off.",
+            () => Act(Do.GeneralAlarm, on ? 0f : 1f));
+
+    void ToggleCustom(Ink d, float cx, float cy, float size, bool on, string toggleTip, Action onClick)
     {
         Shadow(d, cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2, 3);
         d.Art(ConsoleArt.Toggle, cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2);
         float bw = size * 0.45f;
         if (on) { d.Art(ConsoleArt.BatUp, cx - bw / 2, cy - size, cx + bw / 2, cy); }
         else { d.Art(ConsoleArt.BatDown, cx - bw / 2, cy, cx + bw / 2, cy + size); }
-        hits.Add((d.R(cx - size * 0.6f, cy - size, cx + size * 0.6f, cy + size), $"GENERAL ALARM: {(on ? "ON" : "OFF")}\nSounds through the whole boat until switched off.", () =>
+        hits.Add((d.R(cx - size * 0.6f, cy - size, cx + size * 0.6f, cy + size), toggleTip, () =>
         {
-            Act(Do.GeneralAlarm, on ? 0f : 1f);
+            onClick();
             Click("ui_switch");
         }));
     }

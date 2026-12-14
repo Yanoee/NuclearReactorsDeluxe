@@ -129,6 +129,86 @@ public partial class NucGeiger
 
 public partial class NucDecon
 {
+    const float W = 320, H = 195;
+
+    partial void InitProjSpecific() => CreateGUI();
+
+    public override bool RecreateGUIOnResolutionChange => true;
+
+    protected override void CreateGUI()
+    {
+        if (GuiFrame == null) { return; }
+        new GUICustomComponent(new RectTransform(Vector2.One, GuiFrame.RectTransform),
+            (sb, c) => DrawBooth(new Ink(sb, c.Rect, W, H)),
+            (_, c) => ClickBooth(new Ink(null!, c.Rect, W, H)));
+        NucPda.CloseButton(GuiFrame, 4);
+    }
+
+    void DrawBooth(Ink ink)
+    {
+        ink.Box(0, 0, W, H, new Color(13, 21, 20, 245), new Color(68, 108, 96), 2);
+        ink.Box(0, 0, W, 30, new Color(18, 32, 30, 255));
+        ink.Write("DECON SHOWER BOOTH", 14, 15, Ink.Teal);
+
+        // Frisk status badge
+        Color friskCol = Frisk == 2 ? Ink.Red : Frisk == 1 ? Ink.Green : Ink.Dim;
+        string friskTxt = Frisk == 2 ? "CONTAMINATED" : Frisk == 1 ? "CLEAN" : "STANDBY";
+        ink.Box(W - 122, 6, W - 28, 24, friskCol * 0.2f, friskCol, 1);
+        ink.Write(friskTxt, W - 75, 15, friskCol, align: 0);
+
+        // Soap level & segmented 10-wash bar
+        int washes = WashesLeft;
+        float pct = SoapPercent;
+        ink.Write($"SOAP SOLUTION  {pct * 100f:0} %", 16, 46, Soap == null ? Ink.Red : Ink.Text);
+        ink.Write($"{washes} / 10 WASHES", W - 16, 46, washes > 0 ? Ink.Teal : Ink.Red, align: 1);
+
+        float bx = 16, by = 60, bw = W - 32, bh = 18;
+        ink.Box(bx, by, bx + bw, by + bh, new Color(8, 12, 12), new Color(55, 80, 74), 1);
+        if (pct > 0f)
+        {
+            Color barCol = pct > 0.35f ? new Color(75, 205, 175) : pct > 0.15f ? Ink.Amber : Ink.Red;
+            ink.Box(bx + 2, by + 2, bx + 2 + (bw - 4) * pct, by + bh - 2, barCol);
+        }
+        // 10 wash segment dividers
+        for (int i = 1; i < 10; i++)
+        {
+            float sx = bx + bw * i / 10f;
+            ink.Line(sx, by + 1, sx, by + bh - 1, new Color(10, 16, 15), 1.5f);
+        }
+
+        // Wash status / active progress bar
+        if (Washing)
+        {
+            float wp = WashProgress;
+            ink.Write($"WASHING...  {WashSecondsLeft:0.0} S", 16, 98, new Color(110, 210, 255));
+            ink.Box(16, 110, W - 16, 124, new Color(8, 12, 14), new Color(65, 125, 155), 1);
+            ink.Box(18, 112, 18 + (W - 36) * wp, 122, new Color(95, 200, 255));
+        }
+        else
+        {
+            string hint = Soap == null ? "LOAD SOAP WATER CANISTER BELOW" : "STEP IN WITH SUIT (AUTO) OR PRESS WASH";
+            ink.Write(hint, W / 2f, 108, Soap == null ? Ink.Red : Ink.Dim, align: 0);
+        }
+
+        // WASH button
+        bool canWash = !Washing && Soap != null;
+        bool over = canWash && ink.Over(16, 138, W - 16, 178);
+        Color btnBg = !canWash ? new Color(26, 30, 30) : over ? new Color(36, 115, 98) : new Color(24, 82, 70);
+        Color btnBd = !canWash ? new Color(60, 66, 66) : new Color(95, 220, 185);
+        ink.Box(16, 138, W - 16, 178, btnBg, btnBd, 2);
+        string btnTxt = Washing ? "SHOWER ACTIVE" : Soap == null ? "NO SOAP LOADED" : "START DECON WASH (8 S)";
+        ink.Write(btnTxt, W / 2f, 158, canWash ? Color.White : Ink.Dim, align: 0);
+    }
+
+    void ClickBooth(Ink ink)
+    {
+        if (!PlayerInput.PrimaryMouseButtonClicked()) { return; }
+        if (ink.Over(16, 138, W - 16, 178) && !Washing)
+        {
+            TriggerWash(Character.Controlled);
+        }
+    }
+
     partial void Say(Character character, string text)
     {
         if (character == Character.Controlled) { GUI.AddMessage(TextManager.Get(text), GUIStyle.Red); }
@@ -151,13 +231,13 @@ public partial class NucDecon
     partial void Water(float deltaTime)
     {
         if (GameMain.ParticleManager == null) { return; }
-        foreach (float x in new[] { -32f, 32f })
+        foreach (float x in new[] { -18f, 18f })
         {
-            Vector2 rose = item.WorldPosition + new Vector2(x, item.Rect.Height * 0.5f - 34f);
+            Vector2 rose = item.WorldPosition + new Vector2(x, item.Rect.Height * 0.5f - 20f);
             for (int i = 0; i < 2; i++)
             {
-                GameMain.ParticleManager.CreateParticle("waterdrop", rose + new Vector2(Rand.Range(-18f, 18f), 0f),
-                    new Vector2(Rand.Range(-25f, 25f), -Rand.Range(200f, 350f)), hullGuess: item.CurrentHull);
+                GameMain.ParticleManager.CreateParticle("waterdrop", rose + new Vector2(Rand.Range(-10f, 10f), 0f),
+                    new Vector2(Rand.Range(-20f, 20f), -Rand.Range(180f, 300f)), hullGuess: item.CurrentHull);
             }
         }
     }
@@ -210,23 +290,56 @@ public partial class NucSprayer
         sprayChannel = null;
     }
 
+    static Sprite? o2Icon;
+
     public override void DrawHUD(SpriteBatch spriteBatch, Character character)
     {
         if (character != Character.Controlled || GameMain.GameScreen?.Cam is not Camera cam) { return; }
         Item? pack = Pack(character);
-        string Level(Item? i) => i == null ? "--" : $"{i.Condition / i.MaxCondition * 100:0} %";
-        var soaps = pack?.OwnInventory?.AllItems.Where(i => i.HasTag("nuc_soap".ToIdentifier())).ToList() ?? [];
-        Item? air = pack?.OwnInventory?.AllItems.FirstOrDefault(i => i.HasTag("oxygensource".ToIdentifier()));
-        string text = pack == null ? TextManager.Get("nuc.sprayer.nopack").Value
-            : $"SOAP {Level(soaps.ElementAtOrDefault(0))} / {Level(soaps.ElementAtOrDefault(1))}   AIR {Level(air)}";
-        bool ready = Soap(pack) != null && Air(pack) != null;
-        Vector2 at = cam.WorldToScreen(character.WorldPosition + new Vector2(0f, -110f));
-        Vector2 size = GUIStyle.SmallFont.MeasureString(text);
-        GUI.DrawRectangle(spriteBatch, new Rectangle((int)(at.X - size.X / 2 - 6), (int)at.Y - 2, (int)size.X + 12, (int)size.Y * 2 + 6), Color.Black * 0.6f, isFilled: true);
-        GUIStyle.SmallFont.DrawString(spriteBatch, text, new Vector2((int)(at.X - size.X / 2), (int)at.Y), ready ? GUIStyle.Green : GUIStyle.Red);
-        string hint = TextManager.Get("nuc.sprayer.hint").Value;
+        Vector2 at = cam.WorldToScreen(character.WorldPosition + new Vector2(0f, -112f));
+        if (pack == null)
+        {
+            string nopack = TextManager.Get("nuc.sprayer.nopack").Value;
+            Vector2 ns = GUIStyle.SmallFont.MeasureString(nopack);
+            GUI.DrawRectangle(spriteBatch, new Rectangle((int)(at.X - ns.X / 2 - 8), (int)at.Y - 4, (int)ns.X + 16, (int)ns.Y + 8), new Color(12, 16, 16, 220), isFilled: true);
+            GUI.DrawRectangle(spriteBatch, new Rectangle((int)(at.X - ns.X / 2 - 8), (int)at.Y - 4, (int)ns.X + 16, (int)ns.Y + 8), Ink.Red * 0.8f, isFilled: false);
+            GUIStyle.SmallFont.DrawString(spriteBatch, nopack, new Vector2((int)(at.X - ns.X / 2), (int)at.Y), Ink.Red);
+            return;
+        }
+
+        var soaps = pack.OwnInventory?.AllItems.Where(i => i.HasTag("nuc_soap".ToIdentifier())).ToList() ?? [];
+        Item? air = pack.OwnInventory?.AllItems.FirstOrDefault(i => i.HasTag("oxygensource".ToIdentifier()));
+        float s1 = soaps.ElementAtOrDefault(0) is Item i1 ? Math.Clamp(i1.Condition / i1.MaxCondition, 0f, 1f) : 0f;
+        float s2 = soaps.ElementAtOrDefault(1) is Item i2 ? Math.Clamp(i2.Condition / i2.MaxCondition, 0f, 1f) : 0f;
+        float o2 = air != null ? Math.Clamp(air.Condition / air.MaxCondition, 0f, 1f) : 0f;
+        bool hasSoap = Soap(pack) != null;
+        bool hasAir = Air(pack) != null;
+
+        int w = 236, h = 54;
+        int x0 = (int)(at.X - w / 2f), y0 = (int)at.Y - 6;
+        GUI.DrawRectangle(spriteBatch, new Rectangle(x0, y0, w, h), new Color(10, 16, 16, 225), isFilled: true);
+        GUI.DrawRectangle(spriteBatch, new Rectangle(x0, y0, w, h), (hasSoap && hasAir ? Ink.Teal : Ink.Red) * 0.85f, isFilled: false);
+
+        void DrawMiniBar(int bx, int by, int bw, float frac, string label, Color fill)
+        {
+            GUIStyle.SmallFont.DrawString(spriteBatch, label, new Vector2(bx, by), frac > 0f ? Ink.Text : Ink.Red);
+            int barY = by + 15;
+            GUI.DrawRectangle(spriteBatch, new Rectangle(bx, barY, bw, 7), new Color(22, 28, 28), isFilled: true);
+            if (frac > 0f) { GUI.DrawRectangle(spriteBatch, new Rectangle(bx + 1, barY + 1, (int)((bw - 2) * frac), 5), fill, isFilled: true); }
+        }
+
+        DrawMiniBar(x0 + 8, y0 + 5, 58, s1, $"S1 {s1 * 100f:0}%", new Color(75, 205, 175));
+        DrawMiniBar(x0 + 74, y0 + 5, 58, s2, $"S2 {s2 * 100f:0}%", new Color(75, 205, 175));
+
+        // Small oxygen tank icon (red when missing or empty, cyan when loaded) + O2 bar
+        o2Icon ??= new Sprite("Content/UI/StatusMonitorUI.png", new Rectangle(64, 448, 64, 64), new Vector2(0.5f, 0.5f));
+        Color o2Col = !hasAir ? Ink.Red : o2 > 0.25f ? new Color(100, 210, 255) : Ink.Amber;
+        o2Icon.Draw(spriteBatch, new Vector2(x0 + 152, y0 + 17), o2Col, scale: 0.34f);
+        DrawMiniBar(x0 + 166, y0 + 5, 62, o2, hasAir ? $"O2 {o2 * 100f:0}%" : "NO O2!", o2Col);
+
+        string hint = !hasAir ? "LOAD OXYGEN TANK IN PACK" : !hasSoap ? "LOAD SOAP WATER IN PACK" : TextManager.Get("nuc.sprayer.hint").Value;
         Vector2 hs = GUIStyle.SmallFont.MeasureString(hint);
-        GUIStyle.SmallFont.DrawString(spriteBatch, hint, new Vector2((int)(at.X - hs.X / 2), (int)(at.Y + size.Y + 2)), GUIStyle.TextColorDim);
+        GUIStyle.SmallFont.DrawString(spriteBatch, hint, new Vector2((int)(x0 + (w - hs.X) / 2f), y0 + 34), hasAir && hasSoap ? GUIStyle.TextColorDim : Ink.Red);
     }
 }
 

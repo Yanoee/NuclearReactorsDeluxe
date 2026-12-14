@@ -140,9 +140,14 @@ public partial class NucReactor
         bool playerAtConsole = Character.CharacterList.Any(c => c.IsPlayer && c.SelectedItem == item);
         if (playerAtConsole && !HasRegulator && AutoTemp && Net.Authority) { AutoTemp = false; }
         bool botAtConsole = !playerAtConsole && LastAIUser?.SelectedItem == item && !LastAIUser.IsDead;
-        p.Automation = AutoTemp && (HasRegulator || botAtConsole);
-        // A bot with no power for the pumps cranks the diesel, or failing that shuts the ship power breaker.
-        if (botAtConsole && PowerSource == "NONE" && Net.Authority && (botPowerTimer -= deltaTime) < 0f)
+        // Keep AUTO alive during round start or while an ordered operator bot is walking back to the console.
+        bool botOrderedOnSub = !playerAtConsole && Character.CharacterList.Any(c =>
+            c.IsBot && !c.IsDead && c.Submarine == item.Submarine &&
+            c.CurrentOrders?.Any(o => o.Identifier == "operatereactor") == true);
+        p.Automation = AutoTemp && (HasRegulator || botAtConsole || botOrderedOnSub);
+        // A bot with no power for the pumps cranks the diesel, or failing that shuts the ship power breaker. Not for an empty
+        // core: there's nothing to cool, and it would only drain the diesel or the sub's batteries.
+        if (botAtConsole && PowerSource == "NONE" && Net.Authority && Live(Rods()).Count > 0 && (botPowerTimer -= deltaTime) < 0f)
         {
             botPowerTimer = 3f;
             if (GeneratorTanks.Any() && !GeneratorRunning) { CrankGenerator(); }
@@ -154,9 +159,20 @@ public partial class NucReactor
         if (!PowerOn) { p.ScramButton = true; }
         if (Stopping) { Stop(p, deltaTime); }
         // Bots: competent. One at the console resets a trip as soon as the core could restart.
+        // Not the same trip again right after it reset it: that's a fault tripping the core, and resetting it only cycles the plant.
         if (Net.Authority && LastAIUser?.SelectedItem == item && p.ReactorTripped && !p.Melted && p.SpareReactivity > 300 && p.TripCause != "manual scram")
         {
-            p.ResetTrip();
+            if (p.TripCause == botResetCause && Timing.TotalTime - botResetAt < 120)
+            {
+                if (!botResetHeld) { botResetHeld = true; Log($"BOT RESET HELD: {p.TripCause.ToUpperInvariant()} AGAIN"); }
+            }
+            else
+            {
+                botResetCause = p.TripCause;
+                botResetAt = Timing.TotalTime;
+                botResetHeld = false;
+                p.ResetTrip();
+            }
         }
         // The rod lever follows the rods while AUTO drives them, and drops to the bottom on a scram.
         if (p.Automation || p.RodTarget < 0 || p.ShutdownBank < 1) { p.RodTarget = p.ControlBank; }
@@ -354,7 +370,9 @@ public partial class NucReactor
             foreach (NucFuel f in fuels) { f.Xenon = (float)p.Xenon; f.Iodine = (float)p.Iodine; }
             return;
         }
-        if (loaded != null && p.ShutdownBank > 0.01 && !p.ReactorTripped && p.MaintLeft <= 0)
+        // Fuel into a core that had no live canister, with the control bank still in, is a first load: the bank holds it shut down.
+        bool firstFuel = loaded != null && Live(loaded.Where(r => !r.Removed).ToList()).Count == 0 && p.ControlBank <= 0.01 && !loaded.Except(rods).Any();
+        if (loaded != null && p.ShutdownBank > 0.01 && !p.ReactorTripped && p.MaintLeft <= 0 && !firstFuel)
         {
             foreach (Item gone in loaded.Except(rods).Where(r => !r.Removed && FuelOf(r) != Fuel.LEU))
             {
@@ -509,24 +527,71 @@ public partial class NucReactor
             bot.Speak("You have the reactor.", identifier: "nuc_reactortaken".ToIdentifier(), minDurationBetweenSimilar: 30f);
             return true;
         }
-        if (!objective.Override && LastUserWasPlayer && LastUser?.TeamID == bot.TeamID) { return true; }
+        if (!objective.Override && !objective.objectiveManager.IsOrder(objective) && LastUserWasPlayer && LastUser?.TeamID == bot.TeamID) { return true; }
         if (objective.Option == "shutdown")
         {
             if (Plant is { ReactorTripped: false }) { Stopping = true; AutoTemp = false; }
             return true;
         }
-        if (Timing.TotalTime - BotRefuelAt > 60 && Rods().FirstOrDefault(r => r.Condition <= 0f) is Item dead && !objective.SubObjectives.Any(o => o is NucBotRefuel))
+        if (objective.SubObjectives.Any(o => o is NucBotRefuel or NucBotLoad or NucBotRepair)) { return false; }
+        // Reassigned or fresh operator bot: clear stale retry lockouts so it acts right away.
+        if (LastAIUser != bot)
+        {
+            BotRefuelAt = -999;
+            BotLoadAt = -999;
+        }
+        // If this bot was interrupted mid-refuel while holding tongs with used fuel, finish casking it first.
+        if (bot.Inventory.FindItem(i => i.GetComponent<NucTongs>()?.Held?.GetComponent<NucFuel>() is { Fissioned: true }, recursive: true) is Item loadedTongs &&
+            loadedTongs.GetComponent<NucTongs>()?.Held is Item carriedUsed)
+        {
+            objective.AddSubObjective(new NucBotRefuel(bot, objective.objectiveManager, null, carriedUsed));
+            return false;
+        }
+        if (Timing.TotalTime - BotRefuelAt > 60 && Rods().FirstOrDefault(r => r.Condition <= 0f) is Item dead)
         {
             objective.AddSubObjective(new NucBotRefuel(bot, objective.objectiveManager, this, dead));
             return false;
         }
         LastUser = LastAIUser = bot;
         PowerOn = true;
-        // A dark plant gets power first: the sub's batteries through the breaker, else the diesel.
-        if (PowerSource == "NONE")
+        // A shut-down core short of fuel (a cold start, or after a refuel): the operator loads fresh canisters by hand, up to
+        // what the boat needs and the rods can hold, before anything else. AUTO stays off meanwhile so the rods stay in.
+        if (Timing.TotalTime - BotLoadAt > 60 && ShutDown && WantsFuel)
         {
-            if (!ShipPower && SubBatteries().Any(b => b.Charge > 1f)) { ShipPower = true; Log($"SHIP POWER BREAKER SHUT BY {bot.Name.ToUpperInvariant()}"); }
-            else if (!GeneratorRunning) { CrankGenerator(); }
+            if (AutoTemp) { AutoTemp = false; }
+            objective.AddSubObjective(new NucBotLoad(bot, objective.objectiveManager, this, NucBotLoad.Job.Fuel));
+            return false;
+        }
+        if (Live(Rods()).Count == 0)
+        {
+            bot.Speak("The core is empty and there's no fresh fuel aboard.", identifier: "nuc_nofuel".ToIdentifier(), minDurationBetweenSimilar: 60f);
+            return false;
+        }
+        // No good diesel can in the generator: put one in, so the plant has its backup.
+        if (Timing.TotalTime - BotLoadAt > 60 && !GeneratorTanks.Any() && GeneratorSlotFree() >= 0 &&
+            Item.ItemList.Any(i => i.Submarine == item.Submarine && NucBotLoad.GoodDiesel(i, this)))
+        {
+            objective.AddSubObjective(new NucBotLoad(bot, objective.objectiveManager, this, NucBotLoad.Job.Diesel));
+            return false;
+        }
+        // Operator bot handles fault diagnostics, radio callouts, Engineer spare-part swaps, and post-repair TEST.
+        if (FaultList.FirstOrDefault(f => f.State == 'R') is { Code: not null } repaired)
+        {
+            TestSystem(repaired.Code[0]);
+            bot.Speak($"Reactor {repaired.Code} tested and back in service.", identifier: "nuc_fault_ok".ToIdentifier(), minDurationBetweenSimilar: 30f);
+        }
+        else if (FaultList.FirstOrDefault(f => f.State == 'D') is { Code: not null } detected && Timing.TotalTime - BotDiagAt > 5)
+        {
+            BotDiagAt = Timing.TotalTime;
+            TestSystem(detected.Code[0]);
+            Identify(detected.Code);
+            AnnounceFault(bot, detected.Code);
+        }
+        else if (Timing.TotalTime - BotRepairAt > 60 && FaultList.FirstOrDefault(f => f.State == 'I' && NeedsPart(f.Code) &&
+            Orders.TryGetValue(f.Code, out var ord) && ord.Trade == "ENGINEER") is { Code: not null } engPart)
+        {
+            objective.AddSubObjective(new NucBotRepair(bot, objective.objectiveManager, this, engPart.Code));
+            return false;
         }
         if (!AutoTemp)
         {
@@ -536,9 +601,28 @@ public partial class NucReactor
         return false;
     }
 
-    // The bot's fuel change (NucBotRefuel): when it last gave up, and when it takes MAINT off again.
-    public double BotRefuelAt = -999;
+    // The bot's fuel change (NucBotRefuel): when it last gave up, and when it takes MAINT off again. BotLoadAt / BotRepairAt:
+    // when a load or repair job last gave up. BotDiagAt: rate-limit automatic fault diagnosis.
+    public double BotRefuelAt = -999, BotLoadAt = -999, BotRepairAt = -999, BotDiagAt = -999;
     public float BotMaintOff;
+    double botResetAt = -999;
+    string botResetCause = "";
+    bool botResetHeld;
+
+    // Every rod in: the central rod and the bank. Fuel can go in by hand.
+    public bool ShutDown => Plant is Plant p && p.ShutdownBank <= 0.01 && p.ControlBank <= 0.01;
+
+    // The core still wants a canister: its live ones can't carry the boat's full output, and a channel is free.
+    public bool WantsFuel => Live(Rods()).Sum(r => Specs[FuelOf(r)].KW) < GetMaxOutput() && FreeCoreSlot() >= 0;
+
+    // This canister fits the rods' margin on top of the live ones (burnt-out ones don't count).
+    public bool HasMarginFor(Item fresh) => Live(Rods()).Sum(r => 1.0 / MarginOf(r)) + 1.0 / MarginOf(fresh) <= 1.0001;
+
+    public int FreeCoreSlot() => Enumerable.Range(0, FuelSlots).FirstOrDefault(i => !SlotLocked(i) && item.OwnInventory?.GetItemAt(i) == null, -1);
+
+    // A generator slot that's open and empty, or holds an empty can.
+    public int GeneratorSlotFree() => Enumerable.Range(GeneratorSlot, 1 + GeneratorLevel)
+        .FirstOrDefault(i => !SlotLocked(i) && (item.OwnInventory?.GetItemAt(i) is not Item can || can.Condition <= 0f), -1);
 
     // The nearest sound cask on this boat with room for the canister, not past the fissile limit, not being carried.
     public static Item? CaskFor(Item fuel, Vector2 from) => Item.ItemList
