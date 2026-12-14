@@ -135,15 +135,14 @@ public partial class NucReactor
         else if (Plant == null) { return; }  // a client waits for the server's plant
         var p = Plant;
 
-        // AUTO needs the regulator upgrade. A bot at the console gets it anyway: it looks busy, but AUTO runs the plant.
-        // The moment a player takes over without the regulator, AUTO drops off so the controls unlock at once.
+        // AUTO needs the regulator upgrade. A bot at the console (or ordered to operate it) gets it anyway:
+        // while a player opens the console without the regulator, p.Automation drops off so manual controls unlock immediately,
+        // and resumes seamlessly once the player closes the console (unless they hit STOP or SCRAM).
         bool playerAtConsole = Character.CharacterList.Any(c => c.IsPlayer && c.SelectedItem == item);
-        if (playerAtConsole && !HasRegulator && AutoTemp && Net.Authority) { AutoTemp = false; }
         bool botAtConsole = !playerAtConsole && LastAIUser?.SelectedItem == item && !LastAIUser.IsDead;
-        // Keep AUTO alive during round start or while an ordered operator bot is walking back to the console.
         bool botOrderedOnSub = !playerAtConsole && Character.CharacterList.Any(c =>
             c.IsBot && !c.IsDead && c.Submarine == item.Submarine &&
-            c.CurrentOrders?.Any(o => o.Identifier == "operatereactor") == true);
+            c.CurrentOrders?.Any(o => o.Identifier == "operatereactor" && o.Option != "shutdown") == true);
         p.Automation = AutoTemp && (HasRegulator || botAtConsole || botOrderedOnSub);
         // A bot with no power for the pumps cranks the diesel, or failing that shuts the ship power breaker. Not for an empty
         // core: there's nothing to cool, and it would only drain the diesel or the sub's batteries.
@@ -156,13 +155,24 @@ public partial class NucReactor
         if (!p.Automation) { p.AutoRods = false; }  // manual: only the lever moves the rods (a fresh plant starts with them on)
         p.PumpBoost = 1 + 0.15 * CoolantPumps;
         p.AccumulatorSize = 60 * AccumulatorLevel;
-        if (!PowerOn) { p.ScramButton = true; }
+        if (!PowerOn && !p.ReactorTripped) { p.ScramButton = true; }
         if (Stopping) { Stop(p, deltaTime); }
-        // Bots: competent. One at the console resets a trip as soon as the core could restart.
-        // Not the same trip again right after it reset it: that's a fault tripping the core, and resetting it only cycles the plant.
-        if (Net.Authority && LastAIUser?.SelectedItem == item && p.ReactorTripped && !p.Melted && p.SpareReactivity > 300 && p.TripCause != "manual scram")
+        tripAge = p.ReactorTripped ? tripAge + deltaTime : 0f;
+        // Bots: competent. One at the console resets a trip once the rods are seated, power is up, and cooldowns have passed.
+        // Hard 5 s post-trip wait + 15 s minimum between any two resets prevents 60 Hz ping-pong SCRAM loops;
+        // a repeated identical cause is held for 120 s so faults don't cycle the plant.
+        if (Net.Authority && botAtConsole && p.ReactorTripped && !p.Melted && p.HasPower &&
+            p.ShutdownBank <= 0.01 && p.ControlBank <= 0.01 && tripAge >= 5f && Timing.TotalTime - botResetAt >= 15)
         {
-            if (p.TripCause == botResetCause && Timing.TotalTime - botResetAt < 120)
+            if (p.SpareReactivity <= 300)
+            {
+                LastAIUser?.Speak("Reactor in xenon pit, waiting for spare reactivity to restart.", identifier: "nuc_xenon_wait".ToIdentifier(), minDurationBetweenSimilar: 60f);
+            }
+            else if (p.TripCause == "manual scram" && !botOrderedOnSub)
+            {
+                // Manual SCRAM with no active power-up order stays tripped until ordered or reset by a player.
+            }
+            else if (p.TripCause == botResetCause && Timing.TotalTime - botResetAt < 120)
             {
                 if (!botResetHeld) { botResetHeld = true; Log($"BOT RESET HELD: {p.TripCause.ToUpperInvariant()} AGAIN"); }
             }
@@ -171,6 +181,7 @@ public partial class NucReactor
                 botResetCause = p.TripCause;
                 botResetAt = Timing.TotalTime;
                 botResetHeld = false;
+                PowerOn = true;
                 p.ResetTrip();
             }
         }
@@ -522,10 +533,10 @@ public partial class NucReactor
         bot.AIController.SteeringManager.Reset();
         if (Character.CharacterList.Any(c => c.IsPlayer && c.SelectedItem == item && c.TeamID == bot.TeamID))
         {
-            if (!HasRegulator && AutoTemp) { AutoTemp = false; }
             if (bot.SelectedItem == item) { bot.SelectedItem = null; }
             bot.Speak("You have the reactor.", identifier: "nuc_reactortaken".ToIdentifier(), minDurationBetweenSimilar: 30f);
-            return true;
+            // If explicitly ordered to operate the reactor, wait politely instead of abandoning the order so the bot resumes when the player closes the console.
+            return !objective.objectiveManager.IsOrder(objective);
         }
         if (!objective.Override && !objective.objectiveManager.IsOrder(objective) && LastUserWasPlayer && LastUser?.TeamID == bot.TeamID) { return true; }
         if (objective.Option == "shutdown")
@@ -553,7 +564,7 @@ public partial class NucReactor
             return false;
         }
         LastUser = LastAIUser = bot;
-        PowerOn = true;
+        if (Plant is not { ReactorTripped: true }) { PowerOn = true; }
         // A shut-down core short of fuel (a cold start, or after a refuel): the operator loads fresh canisters by hand, up to
         // what the boat needs and the rods can hold, before anything else. AUTO stays off meanwhile so the rods stay in.
         if (Timing.TotalTime - BotLoadAt > 60 && ShutDown && WantsFuel)
@@ -606,6 +617,7 @@ public partial class NucReactor
     public double BotRefuelAt = -999, BotLoadAt = -999, BotRepairAt = -999, BotDiagAt = -999;
     public float BotMaintOff;
     double botResetAt = -999;
+    float tripAge;
     string botResetCause = "";
     bool botResetHeld;
 

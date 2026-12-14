@@ -18,7 +18,7 @@ static class MachineNoise
         public float Hear = 1f, Heard = 1f, HearIn, NextHiss = 15f, NextRelease = 150f, ReleaseIn = -1f, RodsMoving;
         public bool Muffled;
         public bool TurbineTripped, Venting, Tripped, CtrOut;
-        public double Rods;
+        public double Rods, LastRodInAt = -999;
     }
 
     static readonly Dictionary<NucReactor, Running> running = [];
@@ -150,8 +150,9 @@ static class MachineNoise
         }
         bool wasOut = r.CtrOut;
         if (Rising(ref r.CtrOut, p.ShutdownBank >= 1) && p.Canisters > 0) { ShipAlarms.Play("reactor_start", 1f, at, 2400f); }  // a start-up begins
-        if ((wasOut && !r.CtrOut) || (trippedNow && !wasOut && (p.ShutdownBank > 0.05 || p.ControlBank > 0.05)))
+        if (((wasOut && !r.CtrOut) || (trippedNow && !wasOut && (p.ShutdownBank > 0.05 || p.ControlBank > 0.05))) && Timing.TotalTime - r.LastRodInAt > 1.5)
         {
+            r.LastRodInAt = Timing.TotalTime;
             ShipAlarms.Play("ctr_rod_in", 1f, at, 2500f);
         }
 
