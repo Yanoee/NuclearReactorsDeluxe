@@ -206,12 +206,13 @@ public partial class NucReactor
         if (burnt > 0.05)
         {
             float talent = item.StatManager.GetAdjustedValueMultiplicative(ItemTalentStats.ReactorFuelConsumption, 1f);  // Cruisin': -20 %
+            float upgradeFuel = Math.Clamp(FuelConsumptionRate / 0.2f, 0.2f, 2f);  // Vanilla "Upgraded Cooling Rods" (-20 %/lvl)
             // Prefab health, not MaxCondition: the campaign's fuel multiplier raises a canister's condition, and so its life.
             var rods = Live(Rods());
             float kW = rods.Sum(r => Specs[FuelOf(r)].KW);
             foreach (Item rod in rods)
             {
-                rod.Condition -= (float)burnt * GetMaxOutput() / Math.Max(kW, 1f) / (Specs[FuelOf(rod)].Minutes * 60f) * talent * rod.Prefab.Health / (1f + 0.1f * rod.Quality);
+                rod.Condition -= (float)burnt * GetMaxOutput() / Math.Max(kW, 1f) / (Specs[FuelOf(rod)].Minutes * 60f) * talent * upgradeFuel * rod.Prefab.Health / (1f + 0.1f * rod.Quality);
             }
             burnt = 0;
         }

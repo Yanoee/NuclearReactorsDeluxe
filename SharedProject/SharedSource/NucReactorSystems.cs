@@ -474,7 +474,9 @@ public partial class NucReactor
             Log($"FIELD REPAIR DONE: LIMP MODE, 20 % MAX");
         }
         // Running above the rating, or with hot fuel, wears the vessel. So does more fuel than the rods are made for.
-        if (p.Power > 1.02 || p.HotCladTemp > 500) { item.Condition -= (float)Math.Max(p.Power - 1, (p.HotCladTemp - 500) / 300) * 0.5f * deltaTime; }
+        // Vanilla "Upgraded Cooling Rods" increases MeltdownDelay (+20 %/lvl), slowing high-temperature wear.
+        float heatMargin = 120f / Math.Clamp(MeltdownDelay, 60f, 360f);
+        if (p.Power > 1.02 || p.HotCladTemp > 500) { item.Condition -= (float)Math.Max(p.Power - 1, (p.HotCladTemp - 500) / 300) * 0.5f * heatMargin * deltaTime; }
         if (p.MarginUsed > 1.01 && p.Power > 0.1) { item.Condition -= (float)(p.MarginUsed - 1) * 0.15f * deltaTime; }
     }
 

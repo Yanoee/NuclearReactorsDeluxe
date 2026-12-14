@@ -1,69 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Reactor upgrades. NucReactor reads their levels (ReadUpgrades). The vanilla "Reactor" upgrades keep working on our reactor too. -->
+<!-- Reactor upgrades. NucReactor reads their levels (ReadUpgrades). Vanilla Reactor upgrades also apply. -->
 <UpgradeModules>
   <UpgradeModule identifier="nuc_coolantpumps" maxlevel="3" categories="reactors"
-                 name="Coolant pumps" description="Bigger coolant pumps: more flow, more margin before boiling, faster cooldown.">
+                 name="Coolant pumps" description="Bigger primary pumps: +15% coolant flow per level, higher boil margin, faster cooldown.">
     <Price baseprice="4000" increaselow="+0%" increasehigh="+200%" />
     <MaxLevel tier="1" level="1" />
     <MaxLevel tier="2" level="2" />
-    <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="512,640,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
   </UpgradeModule>
   <UpgradeModule identifier="nuc_leadshielding" maxlevel="3" categories="reactors"
-                 name="Lead shielding" description="Lead bricks and plates around the reactor: halves the radiation in the reactor room per level.">
+                 name="Shielding: Lead lining" description="Lead bricks and plating around the vessel: halves reactor room radiation per level.">
     <Price baseprice="3000" increaselow="+0%" increasehigh="+200%" />
     <MaxLevel tier="1" level="1" />
     <MaxLevel tier="2" level="2" />
-    <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="256,640,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="128,0,128,128" origin="0.5,0.5" />
   </UpgradeModule>
   <UpgradeModule identifier="nuc_regulator" maxlevel="1" categories="reactors"
-                 name="Automatic regulator" description="A rod controller that holds the core temperature on its own: unlocks the AUTO switch.">
+                 name="Automatic regulator" description="Servo rod controller that holds core temperature automatically. Unlocks AUTO mode.">
     <Price baseprice="2500" increaselow="+0%" increasehigh="+0%" />
-    <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="384,640,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="256,0,128,128" origin="0.5,0.5" />
   </UpgradeModule>
   <UpgradeModule identifier="nuc_breeder" maxlevel="1" categories="reactors"
-                 name="Breeder blanket" description="Two slots around the core for depleted uranium blankets: spare neutrons breed plutonium in them.">
+                 name="Fuel: Breeder blanket" description="Adds 2 depleted uranium blanket slots around the core to breed plutonium while running.">
     <Price baseprice="7000" increaselow="+0%" increasehigh="+0%" />
     <MaxLevel tier="1" level="0" />
-    <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="128,640,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="384,0,128,128" origin="0.5,0.5" />
   </UpgradeModule>
   <UpgradeModule identifier="nuc_generator" maxlevel="2" categories="reactors"
-                 name="Bigger generator" description="A second and third fuel tank for the emergency generator.">
+                 name="Generator: Extra fuel tanks" description="Adds a 2nd and 3rd diesel canister slot to the emergency generator.">
     <Price baseprice="2000" increaselow="+0%" increasehigh="+100%" />
-    <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="0,640,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="0,128,128,128" origin="0.5,0.5" />
   </UpgradeModule>
   <UpgradeModule identifier="nuc_autostart" maxlevel="1" categories="reactors"
-                 name="Generator auto start" description="Starts the emergency generator by itself when the turbine drops out, and stops it when the turbine is back. Needs diesel in the tank.">
+                 name="Generator: Auto start" description="Auto-starts the emergency diesel when the turbine trips, and stops it on recovery.">
     <Price baseprice="3000" increaselow="+0%" increasehigh="+0%" />
-    <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="0,640,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="128,128,128,128" origin="0.5,0.5" />
   </UpgradeModule>
   <UpgradeModule identifier="nuc_accumulator" maxlevel="3" categories="reactors"
-                 name="Steam accumulator" description="A pressure tank that stores spare steam: after a scram, a shutdown or with no fuel the turbine keeps running on it for 60 s of full power per level (longer at low load).">
+                 name="Steam accumulator" description="Pressurized reserve tank: runs the turbine for 60 s/lvl at full load after a scram.">
     <Price baseprice="3500" increaselow="+0%" increasehigh="+150%" />
     <MaxLevel tier="1" level="1" />
     <MaxLevel tier="2" level="2" />
-    <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="640,640,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="256,128,128,128" origin="0.5,0.5" />
   </UpgradeModule>
   <UpgradeModule identifier="nuc_hafnium" maxlevel="1" categories="reactors"
-                 name="Hafnium control rods" description="Opens the 4th fuel channel, and the rods hold one more canister of any kind before the core runs past its margin.">
+                 name="Fuel: Hafnium control rods" description="Opens the 4th fuel channel and adds +1 canister margin per fuel type.">
     <Price baseprice="9000" increaselow="+0%" increasehigh="+0%" />
-    <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="384,640,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="384,128,128,128" origin="0.5,0.5" />
   </UpgradeModule>
   <UpgradeModule identifier="nuc_heavywater" maxlevel="1" categories="reactors"
-                 name="Heavy water slots" description="Two slots beside the core for heavy water canisters: a livelier core and shorter xenon pits. They slowly make tritium.">
+                 name="Fuel: Heavy water slots" description="Adds 2 heavy water moderator slots: livelier core, shorter xenon pits, breeds tritium.">
     <Price baseprice="6000" increaselow="+0%" increasehigh="+0%" />
-    <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="128,640,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="0,256,128,128" origin="0.5,0.5" />
   </UpgradeModule>
   <UpgradeModule identifier="nuc_fuellicence" maxlevel="2" categories="reactors"
-                 name="Fuel licence" description="Rods, trip settings and paperwork for richer fuel. Level 1: MOX fuels. Level 2: HEU. Unlicensed fuel runs away.">
+                 name="Fuel: Reactor licence" description="Certifies the core for hotter fuels. Lv 1: MOX fuels. Lv 2: HEU.">
     <Price baseprice="7000" increaselow="+0%" increasehigh="+100%" />
     <MaxLevel tier="1" level="0" />
     <MaxLevel tier="2" level="1" />
     <MaxLevel tier="3" level="2" />
-    <Sprite texture="Content/UI/CampaignUIAtlas2.png" sourcerect="256,640,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="128,256,128,128" origin="0.5,0.5" />
   </UpgradeModule>
   <UpgradeModule identifier="nuc_ventfilter" maxlevel="1" categories="reactors"
-                 name="Air vent radiation dust filter" description="HEPA and charcoal filters fitted to the sub's ventilation ducts: reduces radioactive dust spreading through the ship's vents by 65 %.">
+                 name="Shielding: Vent dust filter" description="HEPA and charcoal duct filters: reduces airborne radioactive dust spread by 65%.">
     <Price baseprice="3500" increaselow="+0%" increasehigh="+0%" />
-    <Sprite texture="%ModDir%/Content/Upgrades/vent_filter.png" sourcerect="0,0,128,128" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Content/Upgrades/upgrade_icons.png" sourcerect="256,256,128,128" origin="0.5,0.5" />
   </UpgradeModule>
 </UpgradeModules>
