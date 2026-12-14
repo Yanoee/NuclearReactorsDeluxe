@@ -12,7 +12,7 @@ namespace NuclearReactorsDeluxe;
 // the cooling chamber sheds dust that contaminates the boat; a burnt-out canister becomes a spent fuel canister, which only
 // research outposts buy. A partly used one can't be sold at all (design/33). Once it has been in a running core it can only be
 // moved with the fuel tongs (design/43): on a person anywhere else it drops at their feet and burns the hand.
-public partial class NucFuel : ItemComponent
+public partial class NucFuel : ItemComponent, INucFx
 {
     const float CoreHalfLife = 90f, ChamberHalfLife = 45f, AirHalfLife = 600f, ActivityHalfLife = 300f;
     const float StrengthAtFull = 1e7f;  // radiation strength of a canister pulled from a core at full power: ~100 Sv/h at 1 m
@@ -96,6 +96,7 @@ public partial class NucFuel : ItemComponent
     // the canisters see each other. A criticality flash doses everyone near and makes the lot hot again.
     public const float CaskLimit = 6f;
     static readonly Dictionary<Item, double> flashed = [];
+    static readonly HashSet<Item> warnedCasks = [];
 
     public static float Fissile(Item cask) => cask.OwnInventory?.AllItems.Sum(FissileOf) ?? 0f;
 
@@ -116,10 +117,29 @@ public partial class NucFuel : ItemComponent
         foreach (Character c in Character.CharacterList.Where(c => !c.IsDead))
         {
             float near = 1f - Vector2.Distance(c.WorldPosition, cask.WorldPosition) / 800f;
-            if (near > 0f) { Radiation.Expose(c, 3000f * 3600f * near * near, 1f, uncapped: true); }  // 3 Sv beside it
+            if (near > 0f)
+            {
+                Radiation.Expose(c, 3000f * 3600f * near * near, 1f, uncapped: true);  // 3 Sv beside it
+                Note.Show(c, "CRITICALITY FLASH! Spent Fuel Cask overloaded past fissile limit (6)!", true);
+            }
         }
         if (cask.CurrentHull is Hull room) { Radiation.Contaminate(room, 50f); }
+        if (cask.Submarine != null && Item.ItemList.Select(i => i.GetComponent<NucReactor>()).FirstOrDefault(r => r is { FullMode: true } && r.Item.Submarine == cask.Submarine) is NucReactor reactor)
+        {
+            reactor.Log("CRITICALITY FLASH IN SPENT FUEL CASK (OVERLOADED)");
+        }
+        if (cask.OwnInventory?.AllItems.FirstOrDefault(i => i.GetComponent<NucFuel>() != null) is Item emitter)
+        {
+            Net.Fx(emitter, 1);
+        }
     }
+
+    public void Fx(byte kind)
+    {
+        if (kind == 1) { FlashFx(); }
+    }
+
+    partial void FlashFx();
 
     public override void Update(float deltaTime, Camera cam)
     {
@@ -127,10 +147,13 @@ public partial class NucFuel : ItemComponent
         if (item.Condition <= 0f && Reactor == null && item.Prefab.Identifier != SpentCanister && item.Prefab.Identifier.Value.StartsWith("nuc_fuel_") &&
             !Net.IsClient && ItemPrefab.FindByIdentifier(SpentCanister) is ItemPrefab spent)
         {
-            float heat = Heat, activity = Activity;
+            float heat = Heat, activity = Activity, outT = OutTime;
+            bool wasFouled = fouled;
+            Item oldItem = item;
             NucReactor.Replace(item, spent, spent.Health, fresh =>
             {
-                if (fresh.GetComponent<NucFuel>() is NucFuel f) { f.Heat = heat; f.Activity = activity; }
+                if (fresh.GetComponent<NucFuel>() is NucFuel f) { f.Heat = heat; f.Activity = activity; f.OutTime = outT; f.fouled = wasFouled; }
+                foreach (var b in MetalFire.Blazes.Where(b => b.Source == oldItem)) { b.Source = fresh; }
             });
         }
         if (DecayPerMinute > 0f && !Net.IsClient) { item.Condition -= item.MaxCondition * DecayPerMinute / 100f * deltaTime / 60f; }
@@ -190,7 +213,16 @@ public partial class NucFuel : ItemComponent
         // A hot canister in the cask cooks the cask.
         if (Heat > 0.4f && item.Container is Item cask && cask.HasTag("nuc_cask".ToIdentifier()))
         {
+            float before = cask.Condition;
             cask.Condition -= (Heat - 0.4f) * 2f * deltaTime;
+            if (before > 10f && cask.Condition <= 10f && warnedCasks.Add(cask))
+            {
+                foreach (Character c in Character.CharacterList.Where(c => !c.IsDead && c.Submarine == cask.Submarine && Vector2.Distance(c.WorldPosition, cask.WorldPosition) < 800f))
+                {
+                    Note.Show(c, "Spent Fuel Cask shielding failed! Repair with a wrench!", true);
+                }
+            }
+            else if (cask.Condition > 20f) { warnedCasks.Remove(cask); }
         }
         // Too hot for air: the cladding fails and the canister leaks into the room.
         if (Leaking && GameMain.NetworkMember is not { IsClient: true } && Hull.FindHull(RadiationPosition, item.CurrentHull) is Hull hull)

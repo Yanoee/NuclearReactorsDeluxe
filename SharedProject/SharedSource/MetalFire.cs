@@ -56,6 +56,12 @@ public static partial class MetalFire
             if (b.Source is Item canister)
             {
                 if (canister.Removed) { b.Source = null; }
+                else if (canister.GetComponent<NucFuel>() is { Shielded: true })
+                {
+                    // Dunked into the water-filled cask, cooling chamber, or sealed reactor: extinguishes the cladding blaze.
+                    Blazes.Remove(b);
+                    continue;
+                }
                 else if (Hull.FindHull((canister.GetRootInventoryOwner() ?? canister).WorldPosition, canister.CurrentHull) is Hull now)
                 {
                     b.Hull = now;

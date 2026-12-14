@@ -243,9 +243,57 @@ public partial class NucDecon
     }
 }
 
-// The sprayer: the pack's gauges under your character while you hold the lance, the hiss and the mist.
-public partial class NucSprayer
+// The sprayer: the pack's gauges under your character while you hold the lance, the hiss, the mist, and the hose to the pack.
+public partial class NucSprayer : IDrawableComponent
 {
+    public Vector2 DrawSize => new Vector2(400, 400);
+
+    public void Draw(SpriteBatch spriteBatch, bool editing, float itemDepth = -1, Color? overrideColor = null)
+    {
+        if (item.ParentInventory?.Owner is not Character holder || !holder.HeldItems.Contains(item) || item.body is not { Enabled: true } body) { return; }
+        if (Pack(holder) == null || holder.AnimController.GetLimb(LimbType.Torso) is not Limb torso) { return; }
+
+        float s = item.Scale;
+        float dir = holder.AnimController.Dir;
+        float depth = Math.Min(0.99f, item.GetDrawDepth() + 0.015f);
+
+        // Start at the lower manifold of the sprayer pack on the character's back.
+        Vector2 packOffset = Vector2.Transform(new Vector2(-16f * dir, -12f), Matrix.CreateRotationZ(torso.body.DrawRotation));
+        Vector2 from = torso.DrawPosition + packOffset;
+
+        // End at the rear hose barb of the decon lance.
+        Vector2 lanceOffset = Vector2.Transform(new Vector2(-66f * body.Dir * s, -3f * s), Matrix.CreateRotationZ(body.DrawRotation));
+        Vector2 to = item.DrawPosition + lanceOffset;
+
+        float dist = Vector2.Distance(from, to);
+        if (dist < 2f || dist > 350f) { return; }
+
+        // Smooth catenary curve with natural downward slack.
+        float sag = Math.Clamp(26f + dist * 0.26f, 18f, 72f);
+        Vector2 ctrl = (from + to) * 0.5f - new Vector2(0f, sag);
+        bool active = Timing.TotalTime - lastSprayed < 0.15;
+
+        Color outerCol = new Color(18, 22, 22);
+        Color innerCol = active ? new Color(76, 138, 128) : new Color(54, 64, 62);
+        Color collarCol = new Color(138, 132, 110);
+
+        const int steps = 18;
+        Vector2 prev = from;
+        for (int i = 1; i <= steps; i++)
+        {
+            float t = i / (float)steps;
+            float u = 1f - t;
+            Vector2 p = u * u * from + 2f * u * t * ctrl + t * t * to;
+            Vector2 a = new(prev.X, -prev.Y), b = new(p.X, -p.Y);
+            GUI.DrawLine(spriteBatch, a, b, outerCol, depth + 0.002f, 5);
+            GUI.DrawLine(spriteBatch, a, b, innerCol, depth + 0.001f, 2);
+            if (i == 1 || i == steps)
+            {
+                GUI.DrawLine(spriteBatch, a, b, collarCol, depth, 6);
+            }
+            prev = p;
+        }
+    }
     Barotrauma.Sounds.SoundChannel? sprayChannel;
     double lastSprayed;
 
@@ -291,6 +339,12 @@ public partial class NucSprayer
     }
 
     static Sprite? o2Icon;
+
+    public static void DisposeIcon()
+    {
+        o2Icon?.Remove();
+        o2Icon = null;
+    }
 
     public override void DrawHUD(SpriteBatch spriteBatch, Character character)
     {
@@ -414,13 +468,29 @@ public partial class NucTongs : IDrawableComponent
     }
 }
 
+public partial class NucFuel
+{
+    partial void FlashFx()
+    {
+        Vector2 at = RadiationPosition;
+        ShipAlarms.Play("reactor_start", 1f, at, 2200f);
+        if (GameMain.ParticleManager == null) { return; }
+        for (int i = 0; i < 18; i++)
+        {
+            float a = Rand.Range(0f, MathF.PI * 2f);
+            float spd = Rand.Range(120f, 380f);
+            GameMain.ParticleManager.CreateParticle("whitespark", at, new Vector2(MathF.Cos(a), MathF.Sin(a)) * spd, hullGuess: item.CurrentHull);
+        }
+    }
+}
+
 public partial class NucSprayBottle
 {
-    partial void Squirt(Character target)
+    partial void Squirt(Character? target)
     {
         ShipAlarms.Play("sprayer_spray", 0.35f, item.WorldPosition);
         if (GameMain.ParticleManager == null) { return; }
-        Vector2 dir = target.WorldPosition - item.WorldPosition;
+        Vector2 dir = target != null ? target.WorldPosition - item.WorldPosition : Vector2.UnitY;
         dir = dir.LengthSquared() > 1f ? Vector2.Normalize(dir) : Vector2.UnitY;
         for (int i = 0; i < 6; i++)
         {

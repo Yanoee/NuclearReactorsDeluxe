@@ -103,8 +103,8 @@ public partial class NucTongs : ItemComponent, INucActor
         static bool Prefix(Item __instance, Character user, ref bool __result)
         {
             if (user == null || !(__instance.HasTag("nuc_cask".ToIdentifier()) || __instance.HasTag("nuc_coolchamber".ToIdentifier())) || __instance.OwnInventory == null) { return true; }
-            NucTongs? tongs = user.HeldItems.Select(i => i.GetComponent<NucTongs>()).FirstOrDefault(t => t?.Held?.GetComponent<NucFuel>() is { Fissioned: true });
-            if (tongs?.Held is not Item canister) { return true; }
+            NucTongs? tongs = user.HeldItems.Select(i => i.GetComponent<NucTongs>()).FirstOrDefault(t => t?.Held != null);
+            if (tongs?.Held is not Item canister || !__instance.OwnInventory.CanBePut(canister)) { return true; }
             if (Net.IsClient)
             {
                 if (__instance.OwnInventory.CanBePut(canister))
@@ -362,7 +362,7 @@ public partial class NucSuitLocker : ItemComponent
 
 // Soap spray bottle (design/44): the middle step between wipes and the lance. Each squirt takes half the dust off skin and
 // suit of whoever you're looking at, or yourself; five squirts to a bottle.
-public partial class NucSprayBottle : ItemComponent
+public partial class NucSprayBottle : ItemComponent, INucFx
 {
     double next;
 
@@ -373,15 +373,17 @@ public partial class NucSprayBottle : ItemComponent
         if (character == null || item.Condition <= 0f || Timing.TotalTime < next) { return false; }
         next = Timing.TotalTime + 1.5;
         Character target = character.FocusedCharacter ?? character;
-        Squirt(target);
         if (Net.IsClient) { return true; }
+        Net.Fx(item, 0);
         Radiation.Wash(target, Radiation.Carried(target) * 0.5f);
         Radiation.WashSuit(target, 0.5f);
         item.Condition -= item.MaxCondition * 0.2f;
         return true;
     }
 
-    partial void Squirt(Character target);
+    public void Fx(byte kind) => Squirt(item.GetRootInventoryOwner() as Character);
+
+    partial void Squirt(Character? target);
 }
 
 // A used decon wipe (design/54 G3): the dust it took off sits on it. Lying about or in a pocket it dirties the room a little;
