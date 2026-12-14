@@ -7,12 +7,8 @@
     <Price baseprice="120" minavailable="1" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
       <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
-      <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="15">
       <RequiredItem identifier="steel" />
@@ -32,11 +28,11 @@
 
   <Item name="" identifier="nuc_ki" category="Medical" tags="smallitem,medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="mediccrate" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_soft" RequireAimToUse="True">
     <PreferredContainer primary="medcab" />
-    <Price baseprice="45" minavailable="2">
-      <Price storeidentifier="merchantoutpost" />
-      <Price storeidentifier="merchantcity" />
-      <Price storeidentifier="merchantmedical" multiplier="0.9" />
-      <Price storeidentifier="merchantresearch" />
+    <Price baseprice="45" minavailable="2" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantmedical" multiplier="0.9" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
     </Price>
     <Fabricate suitablefabricators="medicalfabricator" requiredtime="10" amount="2">
       <RequiredSkill identifier="medical" level="15" />
@@ -69,12 +65,8 @@
     <Price baseprice="475" minavailable="1" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
-      <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
       <Price storeidentifier="merchantarmory" sold="true" />
-      <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="25">
       <RequiredItem identifier="organicfiber" amount="2" />
@@ -228,12 +220,7 @@
     <Price baseprice="300" minavailable="1" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
-      <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
-      <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="40">
       <RequiredSkill identifier="mechanical" level="30" />
@@ -262,7 +249,6 @@
   <Item name="" identifier="nuc_radmonitor" category="Electrical" tags="smallitem,sensor" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" isshootable="true" GrabWhenSelected="true">
     <PreferredContainer primary="reactorcab" />
     <Price baseprice="200" minavailable="1" sold="false">
-      <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
       <Price storeidentifier="merchantresearch" sold="true" />
@@ -315,10 +301,10 @@
     <Holdable slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect" />
   </Item>
   <Item name="" identifier="nuc_agent_novec" category="Equipment" tags="smallitem,nuc_agent" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
-    <Price baseprice="450" minavailable="1">
-      <Price storeidentifier="merchantcity" />
-      <Price storeidentifier="merchantresearch" />
-      <Price storeidentifier="merchantengineering" />
+    <Price baseprice="450" minavailable="1" sold="false">
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
     </Price>
     <Deconstruct time="10">
       <Item identifier="steel" />
@@ -333,7 +319,6 @@
     <Price baseprice="120" minavailable="2" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
       <Price storeidentifier="merchantmilitary" sold="true" />
       <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />

@@ -10,12 +10,8 @@
     <Price baseprice="175" minavailable="1" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
       <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
-      <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="20">
       <RequiredSkill identifier="electrical" level="20" />
@@ -49,12 +45,7 @@
     <Price baseprice="70" minavailable="1" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
-      <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
-      <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="15">
       <RequiredSkill identifier="electrical" level="30" />
@@ -74,14 +65,8 @@
   <Item name="" identifier="nuc_fuelbox" category="Equipment" tags="nuc_fuelbox,container" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy" showcontentsintooltip="true">
     <PreferredContainer primary="reactorcab" />
     <Price baseprice="250" minavailable="1" sold="false">
-      <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
-      <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
-      <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="15">
       <RequiredSkill identifier="mechanical" level="15" />
@@ -141,7 +126,6 @@
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
       <Price storeidentifier="merchantmedical" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="10">
       <RequiredItem identifier="sodium" />
@@ -158,10 +142,7 @@
        8 second wash of everyone standing inside. The monitor on the left post lights green (clean) or red (still dirty). -->
   <Item name="" identifier="nuc_decon" category="Equipment" tags="nuc_decon" cargocontaineridentifier="metalcrate" scale="0.55" impactsoundtag="impact_metal_heavy" isshootable="true" GrabWhenSelected="true">
     <Price baseprice="1345" minavailable="1" sold="false">
-      <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantengineering" sold="true" />
       <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="35">
@@ -204,13 +185,7 @@
   <Item name="" identifier="nuc_sprayer" category="Equipment" tags="mediumitem,nuc_sprayer,tool" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light">
     <PreferredContainer primary="reactorcab" />
     <Price baseprice="500" minavailable="1" sold="false">
-      <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
-      <Price storeidentifier="merchantmine" sold="true" />
-      <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
       <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="20">
@@ -234,13 +209,7 @@
   <Item name="" identifier="nuc_sprayerpack" category="Equipment" tags="nuc_sprayerpack" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy" showcontentsintooltip="true">
     <PreferredContainer primary="reactorcab" />
     <Price baseprice="750" minavailable="1" sold="false">
-      <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
-      <Price storeidentifier="merchantmine" sold="true" />
-      <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
       <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="30">
@@ -276,12 +245,10 @@
     <Price baseprice="475" minavailable="1" displaynonempty="true" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
       <Price storeidentifier="merchantmilitary" sold="true" />
       <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
       <Price storeidentifier="merchantarmory" sold="true" />
-      <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="20">
       <RequiredSkill identifier="mechanical" level="25" />

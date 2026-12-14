@@ -33,12 +33,8 @@
     <Price baseprice="110" minavailable="2" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
-      <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
       <Price storeidentifier="merchantarmory" sold="true" />
-      <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="15" outcondition="0.0">
       <RequiredItem identifier="oxygentank" />
@@ -60,12 +56,8 @@
     <Price baseprice="130" minavailable="1" maxavailable="4" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
       <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
-      <Price storeidentifier="merchantmedical" sold="true" />
       <Price storeidentifier="merchanttutorial" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="20">
@@ -85,11 +77,6 @@
     <Price baseprice="70" minavailable="2" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
-      <Price storeidentifier="merchantmine" sold="true" />
-      <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
       <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="10">
@@ -110,8 +97,6 @@
     <Price baseprice="25" minavailable="3" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
       <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
       <Price storeidentifier="merchantarmory" sold="true" />

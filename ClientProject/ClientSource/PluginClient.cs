@@ -25,6 +25,7 @@ public partial class Plugin
         NucReactor.DisposeClientResources();
         NucTongs.DisposeKit();
         NucSprayer.DisposeIcon();
+        StoreReactorTab.DisposeResources();
         NucHandbook.DisposeResources();
         NucPart.ResetGame();
         NavBridge.Reset();

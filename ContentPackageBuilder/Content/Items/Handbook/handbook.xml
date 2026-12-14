@@ -7,11 +7,7 @@
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
       <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
-      <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
-      <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="10">
       <RequiredItem identifier="organicfiber" amount="2" />
@@ -50,11 +46,7 @@
     <Price baseprice="50" minavailable="1" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />
-      <Price storeidentifier="merchantresearch" sold="true" />
-      <Price storeidentifier="merchantmilitary" sold="true" />
-      <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchantengineering" sold="true" />
-      <Price storeidentifier="merchantarmory" sold="true" />
       <Price storeidentifier="merchantmedical" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="10">

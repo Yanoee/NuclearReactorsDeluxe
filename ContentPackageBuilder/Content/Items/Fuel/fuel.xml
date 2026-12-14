@@ -6,14 +6,14 @@
 <Items>
   <Item name="" identifier="nuc_fuel_leu" category="Fuel" tags="smallitem,nuc_fuel,reactorfuel" maxstacksize="4" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_heavy">
     <PreferredContainer primary="reactorcab,outpostreactorcab" />
-    <Price baseprice="196" displaynonempty="true" minavailable="1">
-      <Price storeidentifier="merchantoutpost" />
-      <Price storeidentifier="merchantcity" />
-      <Price storeidentifier="merchantresearch" />
-      <Price storeidentifier="merchantmilitary" />
-      <Price storeidentifier="merchantmine" />
-      <Price storeidentifier="merchantengineering" />
-      <Price storeidentifier="merchanttutorial" />
+    <Price baseprice="196" displaynonempty="true" minavailable="1" sold="false">
+      <Price storeidentifier="merchantoutpost" sold="true" />
+      <Price storeidentifier="merchantcity" sold="true" />
+      <Price storeidentifier="merchantresearch" sold="true" />
+      <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantmine" sold="true" />
+      <Price storeidentifier="merchantengineering" sold="true" />
+      <Price storeidentifier="merchanttutorial" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="30">
       <RequiredSkill identifier="electrical" level="25" />
@@ -328,6 +328,7 @@
     <Price baseprice="250" minavailable="1" displaynonempty="true" sold="false">
       <Price storeidentifier="merchantcity" sold="true" />
       <Price storeidentifier="merchantmilitary" sold="true" />
+      <Price storeidentifier="merchantarmory" sold="true" />
     </Price>
     <Fabricate suitablefabricators="fabricator" requiredtime="30">
       <RequiredSkill identifier="electrical" level="25" />
