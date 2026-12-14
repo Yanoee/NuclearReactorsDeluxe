@@ -69,7 +69,8 @@ static class StoreReactorTab
             var st = GetState(__instance);
             st.Active = false;
 
-            // Match Barotrauma's exact Point(width, width) sizing for store category buttons.
+            // Match Barotrauma's exact Point(width, width) sizing and CategoryButton tint colors.
+            GUIButton sample = buttons.Count > 1 ? buttons[1] : buttons[0];
             container.RelativeSpacing = 0.01f;
             int side = Math.Max(24, container.Rect.Width);
             var btn = new GUIButton(new RectTransform(new Point(side, side), container.RectTransform), style: null)
@@ -86,14 +87,14 @@ static class StoreReactorTab
                 btn.RectTransform.NonScaledSize = new Point(s, s);
             };
 
-            var img = new GUIImage(new RectTransform(new Vector2(0.86f), btn.RectTransform, Anchor.Center), iconSprite, scaleToFit: true)
+            var img = new GUIImage(new RectTransform(Vector2.One, btn.RectTransform, Anchor.Center), iconSprite, scaleToFit: true)
             {
                 CanBeFocused = false,
-                Color = new Color(135, 145, 140, 200),
-                HoverColor = Color.White,
-                PressedColor = new Color(245, 184, 46),
-                SelectedColor = Color.White,
-                DisabledColor = new Color(70, 75, 72, 110),
+                Color = sample.Color,
+                HoverColor = sample.HoverColor,
+                PressedColor = sample.PressedColor,
+                SelectedColor = sample.SelectedColor,
+                DisabledColor = sample.DisabledColor,
             };
 
             btn.OnClicked = (_, _) =>
