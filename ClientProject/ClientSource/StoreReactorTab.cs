@@ -69,13 +69,10 @@ static class StoreReactorTab
             var st = GetState(__instance);
             st.Active = false;
 
-            // Match the exact dimensions and styling of the vanilla category sidebar buttons.
-            GUIButton sample = buttons[0];
-            var btn = new GUIButton(new RectTransform(sample.RectTransform.RelativeSize, container.RectTransform, scaleBasis: ScaleBasis.Smallest)
-            {
-                MinSize = sample.RectTransform.MinSize,
-                MaxSize = sample.RectTransform.MaxSize,
-            }, style: null)
+            // Match Barotrauma's exact Point(width, width) sizing for store category buttons.
+            container.RelativeSpacing = 0.01f;
+            int side = Math.Max(24, container.Rect.Width);
+            var btn = new GUIButton(new RectTransform(new Point(side, side), container.RectTransform), style: null)
             {
                 ToolTip = "Nuclear / Reactor",
                 Color = Color.Transparent,
@@ -83,8 +80,13 @@ static class StoreReactorTab
                 PressedColor = Color.Transparent,
                 SelectedColor = Color.Transparent,
             };
+            container.RectTransform.ScaleChanged += () =>
+            {
+                int s = Math.Max(24, container.Rect.Width);
+                btn.RectTransform.NonScaledSize = new Point(s, s);
+            };
 
-            var img = new GUIImage(new RectTransform(new Vector2(0.82f), btn.RectTransform, Anchor.Center), iconSprite, scaleToFit: true)
+            var img = new GUIImage(new RectTransform(new Vector2(0.86f), btn.RectTransform, Anchor.Center), iconSprite, scaleToFit: true)
             {
                 CanBeFocused = false,
                 Color = new Color(135, 145, 140, 200),
