@@ -427,9 +427,9 @@ public class NucBotRepair : AIObjective
     [HarmonyPatch(typeof(AIObjectiveRepairItem), "Act")]
     static class BotRepairReactorFault
     {
-        static bool Prefix(AIObjectiveRepairItem __instance, Item ___item)
+        static bool Prefix(AIObjectiveRepairItem __instance)
         {
-            if (Net.IsClient || ___item?.GetComponent<NucReactor>() is not { FullMode: true, Wrecked: false } reactor) { return true; }
+            if (Net.IsClient || __instance.Item?.GetComponent<NucReactor>() is not { FullMode: true, Wrecked: false } reactor) { return true; }
             if (__instance.SubObjectives.Any(o => o is NucBotRepair)) { return false; }
             if (Timing.TotalTime - reactor.BotRepairAt <= 60) { return true; }
             var job = reactor.FaultList.FirstOrDefault(f => f.State == 'I' && (NucReactor.NeedsPart(f.Code) || NucReactor.AtPipe(f.Code)));
