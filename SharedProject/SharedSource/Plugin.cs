@@ -1,7 +1,9 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Barotrauma;
 using Barotrauma.Items.Components;
 using Barotrauma.Plugins;
+using HarmonyLib;
 using Microsoft.Xna.Framework;
 
 namespace NuclearReactorsDeluxe;
@@ -9,6 +11,17 @@ namespace NuclearReactorsDeluxe;
 public partial class Plugin : IBarotraumaPlugin
 {
     public static readonly IDebugConsole DebugConsole = PluginServiceProvider.GetService<IDebugConsole>();
+
+    static readonly Action<string, Color?, bool>? RawConsoleMessage =
+        AccessTools.Method(typeof(GameMain).Assembly.GetType("Barotrauma.DebugConsole"), "NewMessage", [typeof(string), typeof(Color?), typeof(bool)]) is { } m
+            ? AccessTools.MethodDelegate<Action<string, Color?, bool>>(m)
+            : null;
+
+    static void LogRaw(string msg, Color color)
+    {
+        if (RawConsoleMessage != null) { RawConsoleMessage(msg, color, false); }
+        else { DebugConsole.NewMessage(msg, color); }
+    }
 
     public void Init()
     {
@@ -65,13 +78,13 @@ public partial class Plugin : IBarotraumaPlugin
         string side = "‖color:#5EC8FF‖SERVER‖color:end‖";
 #endif
         const string bar = "‖color:#3D6B5E‖============================================================‖color:end‖";
-        DebugConsole.NewMessage(bar, Color.White);
-        DebugConsole.NewMessage($"  ‖color:#F5B82E‖NuclearReactors Deluxe‖color:end‖  ‖color:#F3F8F6‖v{ver}‖color:end‖  [{build} | {side}]", Color.White);
-        DebugConsole.NewMessage("  ‖color:#9BB2A8‖Components:‖color:end‖ ‖color:#70D6AE‖21‖color:end‖  |  ‖color:#9BB2A8‖Harmony:‖color:end‖ ‖color:#70D6AE‖OK‖color:end‖  |  ‖color:#9BB2A8‖Net:‖color:end‖ ‖color:#70D6AE‖Ready‖color:end‖", Color.White);
+        LogRaw(bar, Color.White);
+        LogRaw($"  ‖color:#F5B82E‖NuclearReactors Deluxe‖color:end‖  ‖color:#F3F8F6‖v{ver}‖color:end‖  [{build} | {side}]", Color.White);
+        LogRaw("  ‖color:#9BB2A8‖Components:‖color:end‖ ‖color:#70D6AE‖21‖color:end‖  |  ‖color:#9BB2A8‖Harmony:‖color:end‖ ‖color:#70D6AE‖OK‖color:end‖  |  ‖color:#9BB2A8‖Net:‖color:end‖ ‖color:#70D6AE‖Ready‖color:end‖", Color.White);
 #if DEBUG
-        DebugConsole.NewMessage("  ‖color:#88A499‖Dev commands: nuc_reactors, nuc_radiation, nuc_test‖color:end‖", Color.White);
+        LogRaw("  ‖color:#88A499‖Dev commands: nuc_reactors, nuc_radiation, nuc_test‖color:end‖", Color.White);
 #endif
-        DebugConsole.NewMessage(bar, Color.White);
+        LogRaw(bar, Color.White);
     }
 
     public partial void InitProjectSpecific();
@@ -105,13 +118,13 @@ public partial class Plugin : IBarotraumaPlugin
                 string ord = orderOk ? "‖color:#70D6AE‖ok‖color:end‖" : "‖color:#F0564A‖MISSING‖color:end‖";
                 var upgs = item.GetUpgrades().Select(u => $"{u.Identifier}:{u.Level}").ToList();
                 string upgStr = upgs.Count > 0 ? string.Join(", ", upgs) : "none";
-                DebugConsole.NewMessage(
+                LogRaw(
                     $"‖color:#F5B82E‖[NUC]‖color:end‖ ‖color:#5EC8FF‖{sub}‖color:end‖ ({item.Prefab.Identifier}) | {mode} | ‖color:#F3F8F6‖{r.MaxPowerOutput:0} kW‖color:end‖ | order {ord} | placed: {nuc.Placement} | upgrades: {upgStr}",
                     Color.White);
             }
             else
             {
-                DebugConsole.NewMessage(
+                LogRaw(
                     $"‖color:#9BB2A8‖[NUC] {sub} ({item.Prefab.Identifier}) | vanilla | {r.MaxPowerOutput:0} kW‖color:end‖",
                     Color.Orange);
             }
