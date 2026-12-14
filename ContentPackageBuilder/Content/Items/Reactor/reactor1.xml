@@ -25,7 +25,7 @@
         </DecorativeSprite>
       </UpgradeOverride>
       <UpgradeOverride identifier="nuc_leadshielding">
-        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="118,0,208,55" origin="0.5,0.5" offset="-144.0,-58.3" depth="0.785">
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="118,0,208,53" origin="0.5,0.5" offset="-144.0,-57.3" depth="0.785">
           <IsActiveConditional targetitemcomponent="Reactor" leadshielding="gte 1" />
         </DecorativeSprite>
         <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="328,0,33,33" origin="0.5,0.5" offset="-233.5,2.7" depth="0.785">
@@ -51,7 +51,7 @@
         </DecorativeSprite>
       </UpgradeOverride>
       <UpgradeOverride identifier="nuc_breeder">
-        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="0,96,43,15" origin="0.5,0.5" offset="-165.5,-79.3" depth="0.79">
+        <DecorativeSprite texture="%ModDir%/Content/Items/Reactor/upgrades.png" sourcerect="0,96,43,14" origin="0.5,0.5" offset="-165.5,-78.8" depth="0.79">
           <IsActiveConditional condition="gte 0" />
         </DecorativeSprite>
       </UpgradeOverride>
