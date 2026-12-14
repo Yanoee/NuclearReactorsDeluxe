@@ -310,7 +310,7 @@ public partial class NucPowder : ItemComponent
 
     public override bool Use(float deltaTime, Character? character = null)
     {
-        if (character == null || !character.IsKeyDown(InputType.Aim) || item.Condition <= 0f || Net.IsClient) { return false; }
+        if (character == null || item.Condition <= 0f || Net.IsClient) { return false; }
         Vector2 dir = character.CursorWorldPosition - item.WorldPosition;
         dir = dir.LengthSquared() > 1f ? Vector2.Normalize(dir) : Vector2.UnitX;
         foreach (var blaze in MetalFire.Blazes)

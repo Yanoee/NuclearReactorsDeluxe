@@ -119,7 +119,7 @@
     <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="320,448,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="0,70,120,150" depth="0.8" origin="0.5,0.5" />
     <Body width="110" height="140" density="40" />
-    <Holdable selectkey="Select" pickkey="Select" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="8.0" aimpos="65,-10" handle1="-20,0" handle2="20,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true">
+    <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" MsgWhenDropped="ItemMsgPickupSelect" PickingTime="8.0" aimpos="65,-10" handle1="-20,0" handle2="20,0" attachable="true" AllowInGameSpriteDepthEditing="true" aimable="true">
       <RequiredItem items="wrench,deattachtool" excludeditems="multitool" type="Equipped" />
     </Holdable>
     <NucCoolChamber />
@@ -220,7 +220,6 @@
     </Fabricate>
     <Deconstruct time="10">
       <Item identifier="steel" />
-      <Item identifier="rubber" />
     </Deconstruct>
     <InventoryIcon texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="256,448,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Content/Items/Gear/radgear.png" sourcerect="260,0,160,40" depth="0.55" origin="0.5,0.5" />
@@ -310,6 +309,7 @@
   <Item name="" identifier="nuc_pblue" category="Medical" tags="smallitem,medical" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="mediccrate" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_soft" RequireAimToUse="True">
     <PreferredContainer primary="medcab" />
     <SuitableTreatment identifier="radiationsickness" suitability="60" />
+    <SuitableTreatment identifier="nuc_int_caesium" suitability="80" />
     <Price baseprice="120" minavailable="1" sold="false">
       <Price storeidentifier="merchantoutpost" sold="true" />
       <Price storeidentifier="merchantcity" sold="true" />

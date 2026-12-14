@@ -228,8 +228,9 @@ public partial class NucReactor
         item.SendSignal(((int)(Temperature * 100f)).ToString(), "temperature_out");
         item.SendSignal(((int)(p.GridOutput * Scale)).ToString(), "power_value_out");
         item.SendSignal(((int)Load).ToString(), "load_value_out");
-        item.SendSignal(((int)((1 - p.Burnup) * 100)).ToString(), "fuel_out");
+        item.SendSignal(((int)Rods().Sum(r => r.Condition)).ToString(), "fuel_out");
         item.SendSignal(((int)((1 - p.Burnup) * 100)).ToString(), "fuel_percentage_left");
+        item.SendSignal(((int)item.ConditionPercentage).ToString(), "condition_out");
         item.SendSignal(TemperatureCritical ? "1" : "0", "meltdown_warning");
 
         if ((logTimer -= deltaTime) <= 0f)

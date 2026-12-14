@@ -24,6 +24,10 @@ public static partial class Net
             foreach (var fx in item.Components.OfType<INucFx>()) { fx.Fx(msg.Kind); }
         });
         Game.RegisterHandler<NucHeader, TestMsg>(NucHeader.Test, msg => AutoTest.ServerSaid(msg.Text));
+        Game.RegisterHandler<NucHeader, NoteMsg>(NucHeader.Note, msg =>
+        {
+            if (InRound && Character.Controlled?.ID == msg.Character) { GUI.AddMessage(msg.Text, msg.Bad ? GUIStyle.Orange : GUIStyle.Green); }
+        });
     }
 
     static partial void SendAct(Item item, byte action, float value)

@@ -10,10 +10,6 @@ namespace NuclearReactorsDeluxe;
 
 public partial class NucReactor : IDrawableComponent
 {
-    static partial void Tell(Character who, string text)
-    {
-        if (who == Character.Controlled) { GUI.AddMessage(text, GUIStyle.Orange); }
-    }
 
     static Texture2D? look;
     static readonly string LookFile = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(typeof(NucReactor).Assembly.Location)!, "..", "..", "Content", "Items", "Reactor", "reactor.png"));

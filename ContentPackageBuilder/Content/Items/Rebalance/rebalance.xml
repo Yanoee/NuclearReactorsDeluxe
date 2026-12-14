@@ -161,7 +161,6 @@
     </Fabricate>
     <Deconstruct time="10">
       <Item identifier="steel" />
-      <Item identifier="steel" />
     </Deconstruct>
     <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="320,64,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="320,0,28,28" depth="0.6" origin="0.5,0.5" />
@@ -235,7 +234,6 @@
     </Fabricate>
     <Deconstruct time="10">
       <Item identifier="rubber" />
-      <Item identifier="plastic" />
     </Deconstruct>
     <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="448,64,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="448,0,20,36" depth="0.6" origin="0.5,0.5" />
@@ -264,13 +262,12 @@
       <Price storeidentifier="merchantmine" sold="true" />
       <Price storeidentifier="merchanttutorial" sold="true" />
     </Price>
-    <Fabricate suitablefabricators="medicalfabricator" requiredtime="20">
+    <Fabricate suitablefabricators="fabricator,medicalfabricator" requiredtime="20">
       <RequiredSkill identifier="mechanical" level="20" />
       <RequiredItem identifier="chlorine" />
       <RequiredItem identifier="sodium" />
     </Fabricate>
     <Deconstruct time="10">
-      <Item identifier="chlorine" />
       <Item identifier="sodium" />
     </Deconstruct>
     <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="0,192,64,64" origin="0.5,0.5" />
@@ -309,7 +306,6 @@
     <Deconstruct time="10">
       <Item identifier="steel" />
       <Item identifier="copper" />
-      <Item identifier="fpgacircuit" />
     </Deconstruct>
     <InventoryIcon texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="64,192,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Content/Items/Rebalance/rebalance.png" sourcerect="64,128,36,32" depth="0.6" origin="0.5,0.5" />
@@ -345,7 +341,6 @@
       <RequiredItem identifier="plastic" />
     </Fabricate>
     <Deconstruct time="10">
-      <Item identifier="fpgacircuit" />
       <Item identifier="copper" />
       <Item identifier="plastic" />
     </Deconstruct>
@@ -452,7 +447,7 @@
         <SpawnItem identifiers="nuc_usedwipe" spawnposition="SameInventory" spawnifinventoryfull="true" spawnifnotininventory="true" />
       </StatusEffect>
       <StatusEffect statuseffecttags="medical" type="OnSuccess" target="UseTarget">
-        <ReduceAffliction identifier="nuc_contaminated" amount="10" />
+        <ReduceAffliction identifier="nuc_contaminated" amount="50" />
       </StatusEffect>
       <StatusEffect type="OnBroken" target="This">
         <Remove />

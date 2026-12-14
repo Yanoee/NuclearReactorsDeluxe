@@ -9,7 +9,10 @@ namespace NuclearReactorsDeluxe;
 // Clients send what their player did (Act) and get the state back: each reactor's plant about once a second, and one
 // "world" message with room contamination, canister heat, doses and metal fires. Sounds and pictures go out as Fx.
 // In singleplayer there's no network: Act and Fx just run here.
-public enum NucHeader { Plant, World, Act, Fx, Test }
+public enum NucHeader { Plant, World, Act, Fx, Test, Note }
+
+[NetworkSerialize]
+public readonly record struct NoteMsg(ushort Character, string Text, bool Bad) : INetSerializableStruct;
 
 [NetworkSerialize]
 public readonly record struct PlantMsg(ushort Item, string State, bool FullMode, bool Wrecked, bool LimpMode, bool Generator, bool CircleWilliam,
@@ -82,6 +85,14 @@ public static partial class Net
     }
 
     static partial void Broadcast(Item item, byte kind);
+
+    public static void SendNote(Character? who, string text, bool bad = false)
+    {
+        if (who == null || IsClient) { return; }
+        BroadcastNote(who.ID, text, bad);
+    }
+
+    static partial void BroadcastNote(ushort characterId, string text, bool bad);
 
     // Whoever asks must be alive, awake and next to it (or carrying it).
     public static bool CanReach(Character? who, Item item) =>

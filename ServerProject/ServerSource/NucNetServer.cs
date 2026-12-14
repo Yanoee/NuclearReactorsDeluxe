@@ -32,6 +32,8 @@ public static partial class Net
 
     static partial void Broadcast(Item item, byte kind) => Game.Broadcast(NucHeader.Fx, new FxMsg(item.ID, kind));
 
+    static partial void BroadcastNote(ushort characterId, string text, bool bad) => Game.Broadcast(NucHeader.Note, new NoteMsg(characterId, text, bad));
+
     static void Update(float deltaTime)
     {
         if (GameMain.Server == null || GameMain.GameSession is not { IsRunning: true }) { return; }

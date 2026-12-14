@@ -37,6 +37,7 @@
       <GuiFrame relativesize="0.3,0.58" minsize="380,470" maxsize="620,760" anchor="CenterLeft" relativeoffset="0.006,-0.01" />
     </NucPda>
     <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorslot="0" containedstateindicatorstyle="battery">
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="128,448,64,64" origin="0.5,0.5" />
       <Containable items="mobilebattery" />
       <SubContainer capacity="1" maxstacksize="1">
         <Containable items="nuc_pdachip" />

@@ -34,8 +34,11 @@ public partial class NucRadMonitor : ItemComponent
         bool alarm = Rate >= AlarmLevel || Alarm && Rate > AlarmLevel * 0.8f;  // clears 20 % below the setpoint, so it doesn't chatter
         if (alarm && !Alarm) { AlarmStarted(); }
         Alarm = alarm;
-        item.SendSignal(((int)(Rate * 1000f)).ToString(), "rate_out");
-        item.SendSignal(Alarm ? "1" : "0", "alarm_out");
+        if (!Net.IsClient)
+        {
+            item.SendSignal(((int)(Rate * 1000f)).ToString(), "rate_out");
+            item.SendSignal(Alarm ? "1" : "0", "alarm_out");
+        }
     }
 
     partial void AlarmStarted();

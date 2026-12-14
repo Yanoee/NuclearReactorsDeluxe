@@ -784,7 +784,7 @@ public partial class NucReactor
         }
     }
 
-    static partial void Tell(Character who, string text);
+    static void Tell(Character who, string text) => Note.Show(who, text, bad: true);
 
     // ---- Breeder blanket (design/25, 42): depleted uranium (U-238) beside the core catches its spare neutrons and breeds
     // plutonium. Each one costs the core 600 pcm while it sits there. At full power one is done in 40 minutes (its condition

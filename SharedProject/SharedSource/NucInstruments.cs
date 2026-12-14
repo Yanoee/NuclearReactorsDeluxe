@@ -8,7 +8,11 @@ namespace NuclearReactorsDeluxe;
 // A line of text for whoever is at this screen.
 static partial class Note
 {
-    public static void Show(Character? who, string text, bool bad = false) => ShowSide(who, text, bad);
+    public static void Show(Character? who, string text, bool bad = false)
+    {
+        ShowSide(who, text, bad);
+        if (Net.IsServer) { Net.SendNote(who, text, bad); }
+    }
     static partial void ShowSide(Character? who, string text, bool bad);
 }
 
@@ -38,9 +42,12 @@ public partial class NucDosimeter : ItemComponent, INucActor
         float now = holder == null ? 0f : Radiation.Dose.GetValueOrDefault(holder);
         if (holder != wearer) { (wearer, last) = (holder, now); }
         float before = Reading;
-        Reading += Math.Max(0f, now - last);
+        if (!Net.IsClient)
+        {
+            Reading += Math.Max(0f, now - last);
+            item.Condition = item.MaxCondition * Math.Clamp(1f - Reading / Deadly, 0.01f, 1f);
+        }
         last = now;
-        if (!Net.IsClient) { item.Condition = item.MaxCondition * Math.Clamp(1f - Reading / Deadly, 0.01f, 1f); }
 
         // The rate over the last 2 s (doses reach clients about once a second).
         if ((window += deltaTime) >= 2f)
